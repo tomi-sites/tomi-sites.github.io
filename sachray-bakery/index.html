@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Sachray Bakery | מאפייה בכיכר נוימן, בית שמש</title>
+<meta name="description" content="אצלנו בכיכר נוימן תמצאו מאפים מתוקים ומלוחים, חלות, עוגות, עוגיות וסמבוסק. הכשרות בהשגחת הרבנות בית שמש.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sachray Bakery | מאפייה בכיכר נוימן, בית שמש">
+<meta property="og:description" content="אצלנו בכיכר נוימן תמצאו מאפים מתוקים ומלוחים, חלות, עוגות, עוגיות וסמבוסק. הכשרות בהשגחת הרבנות בית שמש.">
+<meta property="og:image" content="https://imageproxy.wolt.com/assets/69947fbbc7fede311b1aa93f?w=1200">
+<meta name="theme-color" content="#1C2433">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Bellefair&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+:root{ --bg:#F1F3F6;--ink:#1C2433;--accent:#2D63C8;--second:#F0B429;--display:"Secular One",serif;--on-accent:#fff; }
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 "Assistant",system-ui,sans-serif;padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+img{display:block;max-width:100%}
+a{color:inherit}
+ul{list-style:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+.ribbon{background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;text-align:center;padding:7px 16px}
+
+/* hero: the business's own photo, its name set as large as the width allows */
+.hero{position:relative;min-height:74svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--ink);color:#fff;isolation:isolate}
+.hero__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(0,0,0,.82) 0%,rgba(0,0,0,.35) 42%,rgba(0,0,0,0) 72%)}
+.hero__text{width:100%;max-width:980px;margin:0 auto;padding:0 22px 30px}
+.hero__logo{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.85);margin-bottom:14px;background:#fff}
+.hero__name{display:inline-block;font-family:var(--display);font-weight:400;line-height:.98;white-space:nowrap;font-size:64px;letter-spacing:-.005em}
+.hero__name.wrap{white-space:normal}
+.hero__tag{font-size:clamp(18px,4.6vw,22px);line-height:1.4;margin-top:12px;max-width:30ch;color:rgba(255,255,255,.92)}
+.status{display:inline-flex;align-items:center;gap:9px;margin-top:18px;font-weight:700;font-size:15px;padding:7px 14px 7px 16px;border-radius:999px;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.status::before{content:"";width:9px;height:9px;border-radius:50%;background:#C9CDD3}
+.status.open::before{background:#5EE38B;box-shadow:0 0 0 4px rgba(94,227,139,.25)}
+@media (prefers-reduced-motion:no-preference){
+  .hero__img{animation:settle 1.6s cubic-bezier(.2,.7,.2,1) both}
+  .hero__name{animation:rise .9s .15s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes settle{from{transform:scale(1.07)}}
+  @keyframes rise{from{transform:translateY(35%);opacity:0}}
+}
+
+.wrap{max-width:720px;margin:0 auto;padding:0 22px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;padding:20px 0 4px;font-size:15.5px}
+.facts b{color:var(--accent);font-weight:800}
+section{padding:40px 0 8px}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(32px,8.4vw,46px);line-height:1.05;margin-bottom:20px}
+.about p{font-size:clamp(19px,4.8vw,22px);line-height:1.6;max-width:34ch}
+
+/* menu */
+.chips{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:12px 22px;margin:0 -22px 6px;background:var(--bg);scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;text-decoration:none;font-weight:700;font-size:15px;padding:7px 15px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--ink) 30%,transparent);transition:background .2s,color .2s,border-color .2s}
+.chips a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cat{padding-top:18px;scroll-margin-top:64px}
+.cat h3{font-family:var(--display);font-weight:400;font-size:26px;line-height:1.2;color:var(--accent);padding-bottom:6px;border-bottom:3px solid var(--second)}
+.item{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.item__txt{flex:1;min-width:0}
+.item__name{font-weight:800;font-size:17.5px;line-height:1.35}
+.item__desc{font-size:15px;line-height:1.5;color:color-mix(in srgb,var(--ink) 72%,transparent);margin-top:3px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.item__price{display:block;margin-top:6px;font-weight:800;font-size:16px;color:var(--accent)}
+.item img{width:100px;height:100px;flex:none;object-fit:cover;border-radius:16px;background:color-mix(in srgb,var(--second) 30%,var(--bg))}
+
+/* beauty */
+.services{display:flex;flex-wrap:wrap;gap:9px}
+.services li{font-weight:600;font-size:16px;padding:9px 16px;border-radius:999px;background:color-mix(in srgb,var(--accent) 13%,var(--bg));border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;background:color-mix(in srgb,var(--second) 30%,var(--bg))}
+.gallery img:first-child{grid-column:1/-1;aspect-ratio:16/10}
+
+/* hours + location */
+.hours li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent);font-size:16.5px}
+.hours li.today{font-weight:800;color:var(--accent)}
+.hours span:last-child{direction:ltr;unicode-bidi:isolate}
+.addr{font-size:18px;margin-bottom:14px}
+.map{width:100%;height:270px;border:0;border-radius:18px;display:block;background:color-mix(in srgb,var(--second) 25%,var(--bg))}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:15.5px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--ink)}
+
+.foot{text-align:center;font-size:13.5px;padding:48px 22px 28px;color:color-mix(in srgb,var(--ink) 65%,transparent)}
+.foot .by{direction:ltr;margin-top:4px}
+.foot .by b{letter-spacing:.06em}
+
+/* bottom action bar */
+.bar{position:fixed;inset:auto 0 0 0;z-index:10;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--ink)}
+.bar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;border-radius:14px;color:var(--bg);text-decoration:none;font-size:13px;font-weight:700}
+.bar a.main{background:var(--accent);color:var(--on-accent)}
+.bar svg{width:22px;height:22px}
+@media (min-width:760px){
+  .bar{left:50%;right:auto;bottom:16px;transform:translateX(-50%);width:min(560px,92vw);border-radius:22px;padding:8px}
+  .item img{width:120px;height:120px}
+  .gallery{grid-template-columns:1fr 1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>window.SITE = {"kind": "shop", "name": "Sachray Bakery", "tagline": "מאפייה בכיכר נוימן, בית שמש", "about": "אצלנו בכיכר נוימן תמצאו מאפים מתוקים ומלוחים, חלות, עוגות, עוגיות וסמבוסק. הכשרות בהשגחת הרבנות בית שמש.", "phone": "0503344811", "whatsapp": "0503344811", "address": "כיכר נוימן 6 בית שמש", "lat": 31.749074346440324, "lon": 34.987115838104046, "hours": [[[420, 1230]], [[420, 1230]], [[420, 1230]], [[420, 1230]], [[420, 1230]], [[420, 930]], []], "cover": "https://imageproxy.wolt.com/assets/69947fbbc7fede311b1aa93f?w=1600", "logo": null, "rating": {"score": 8.6, "count": 10, "src": "וולט"}, "menu": [{"name": "טוסטים וסמבוסק", "items": [{"name": "סמבוסק פיצה", "desc": "", "price": 30.0, "img": "https://imageproxy.wolt.com/assets/699486efc7fede311b1aad7e"}, {"name": "סמבוסק בולגרית", "desc": "", "price": 30.0, "img": "https://imageproxy.wolt.com/assets/699486f1c7fede311b1aad7f"}, {"name": "פיצה אישית זיתים", "desc": "", "price": 15.0, "img": "https://imageproxy.wolt.com/assets/69948705c7fede311b1aad84"}, {"name": "בורקס פינוקים גבינה", "desc": "", "price": 35.0, "img": "https://imageproxy.wolt.com/assets/699486e17d64a09374d89635"}, {"name": "בורקס פינוקים תפוח אדמה", "desc": "", "price": 35.0, "img": "https://imageproxy.wolt.com/assets/699486df7d64a09374d89634"}, {"name": "טוסט הבית", "desc": "רוטב פיצה גבינה צהובה בולגרית וחריף", "price": 45.0, "img": "https://imageproxy.wolt.com/assets/6995b3c0c7fede311b1ae94c"}, {"name": "טוסט בהרכבה אישית", "desc": "טוסט גודל שליש בגט", "price": 45.0, "img": "https://imageproxy.wolt.com/assets/699486dcb353386403c22b89"}, {"name": "מארז פוקאצ׳ה בצל | 3 יחידות", "desc": "", "price": 20.0, "img": "https://imageproxy.wolt.com/assets/699480f5b353386403c226dd"}, {"name": "מארז פוקאצ׳ה זעתר | 3 יחידות", "desc": "", "price": 20.0, "img": "https://imageproxy.wolt.com/assets/699480f8b353386403c226de"}]}, {"name": "עוגות פס", "items": [{"name": "פס שוקולד שיש פרווה | ללא סוכר", "desc": "piece of cake", "price": 59.0, "img": "https://imageproxy.wolt.com/assets/69948984b353386403c22e26"}, {"name": "פס קוקוס תפוז פרווה | ללא סוכר", "desc": "piece of cake", "price": 59.0, "img": "https://imageproxy.wolt.com/assets/699488a57d64a09374d896c6"}, {"name": "בחושה שוקולד פרווה", "desc": "מרסי", "price": 45.0, "img": "https://imageproxy.wolt.com/assets/699489747d64a09374d89706"}, {"name": "בחושה וניל ברוטב פירות יער ותות פרווה", "desc": "מרסי", "price": 45.0, "img": "https://imageproxy.wolt.com/assets/699489bec7fede311b1aae72"}, {"name": "שמרים קראנצ׳ חמאה קינדר חלבי", "desc": "piece of cake", "price": 75.0, "img": "https://imageproxy.wolt.com/assets/699489cec7fede311b1aae76"}, {"name": "קראנצ׳ פררו רושה חלבי", "desc": "piece of cake", "price": 75.0, "img": "https://imageproxy.wolt.com/assets/699489d7c7fede311b1aae78"}, {"name": "פס גבינה פירורים חלבי | ללא סוכר", "desc": "piece of cake", "price": 85.0, "img": "https://imageproxy.wolt.com/assets/69948a37b353386403c22ff6"}, {"name": "פס שוקולטה חלבי | ללא סוכר", "desc": "", "price": 85.0, "img": "https://imageproxy.wolt.com/assets/69948a3bc7fede311b1aae8c"}, {"name": "פס הוואנה חלבי | ללא סוכר", "desc": "", "price": 85.0, "img": "https://imageproxy.wolt.com/assets/69948a3ec7fede311b1aae8e"}, {"name": "פס תפוחים חלבי | ללא סוכר", "desc": "", "price": 85.0, "img": "https://imageproxy.wolt.com/assets/69948ac0c7fede311b1aaea9"}, {"name": "פס מקופלת טבעוני", "desc": "איתנס", "price": 85.0, "img": "https://imageproxy.wolt.com/assets/69948ae0c7fede311b1aaeb1"}, {"name": "פס קרמשניט טבעוני", "desc": "איתנס", "price": 85.0, "img": "https://imageproxy.wolt.com/assets/69948ae77d64a09374d897e4"}, {"name": "פס שוקולד פרווה קר", "desc": "איתנס", "price": 85.0, "img": "https://imageproxy.wolt.com/assets/69948aebc7fede311b1aaeb5"}, {"name": "פס קרם שניט קר חלבי", "desc": "רוחלה", "price": 79.0, "img": "https://imageproxy.wolt.com/assets/69948aefc7fede311b1aaeb9"}, {"name": "פס קינדר בואנו חלבי", "desc": "", "price": 85.0, "img": "https://imageproxy.wolt.com/assets/69948afeb353386403c23017"}, {"name": "פס פררו רושה חלבי", "desc": "", "price": 85.0, "img": "https://imageproxy.wolt.com/assets/69948b97c7fede311b1aaeec"}, {"name": "פס גבינה פירורים חלבי", "desc": "רוחלה", "price": 79.0, "img": "https://imageproxy.wolt.com/assets/69948badc7fede311b1aaeef"}, {"name": "פס גבינה ואוכמניות חלבי", "desc": "רוחלה", "price": 79.0, "img": "https://imageproxy.wolt.com/assets/69948bb0c7fede311b1aaef0"}, {"name": "פס עקיצת הדבורה חלבי", "desc": "piece of cake", "price": 85.0, "img": "https://imageproxy.wolt.com/assets/69948bb47d64a09374d89866"}, {"name": "פס טירמיסו חלבי", "desc": "איתנס", "price": 85.0, "img": "https://imageproxy.wolt.com/assets/69948bbac7fede311b1aaef4"}, {"name": "פס ריבת חלב חלבי", "desc": "רוחלה", "price": 79.0, "img": "https://imageproxy.wolt.com/assets/69948bca7d64a09374d89880"}, {"name": "פס יער שחור חלבי", "desc": "רוחלה", "price": 80.0, "img": "https://imageproxy.wolt.com/assets/69948be77d64a09374d89887"}, {"name": "עוגת פס רד וולט חלבי", "desc": "שכבות רולדת אדומה , קונפיטורת תותים ומוס גבינת שמנת", "price": 85.0, "img": "https://imageproxy.wolt.com/assets/6b097ce2549ddc27e5106998"}]}, {"name": "שבת המלכה", "items": [{"name": "חלת כוסמין", "desc": "", "price": 21.0, "img": "https://imageproxy.wolt.com/assets/6995b3c0c7fede311b1ae95a"}, {"name": "מיקס ממולאים", "desc": "עלי גפן, בצל וכרוב\n1 קילו", "price": 120.0, "img": "https://imageproxy.wolt.com/assets/69a16be896d75d61e246e017"}, {"name": "מארז ג׳חנון | 4 יחידות", "desc": "", "price": 45.0, "img": "https://imageproxy.wolt.com/assets/699487987d64a09374d8967b"}]}, {"name": "עונג שבת", "items": [{"name": "פלטה גן עדן", "desc": "פס עוגה עשירה בגבינה ושמנת חמוצה ומעל פירות יער", "price": 100.0, "img": "https://imageproxy.wolt.com/assets/69a0c71714f2a96f9777d33e"}, {"name": "פלטה גבינה אפויה", "desc": "פס עוגת גבינה קלאסית אוורירית וקלילה", "price": 100.0, "img": "https://imageproxy.wolt.com/assets/69a0c6ed14f2a96f9777d33c"}, {"name": "פלטה גבינה ובראוניס", "desc": "פס עוגת גבינה קטיפתית על בסיס בראוניס משובח", "price": 100.0, "img": "https://imageproxy.wolt.com/assets/69a0c79e14f2a96f9777d342"}, {"name": "פלטה גבינת פרורים", "desc": "פס עוגה עשירה בגבינה ושמנת חמוצה בציפוי פרורי פריך חמאת", "price": 100.0, "img": "https://imageproxy.wolt.com/assets/69a0c87714f2a96f9777d346"}, {"name": "פלטה תפוחים פרווה", "desc": "פרווה\nפס עוגה תפוחי עץ מתובלים בקינמון על בצק פרי", "price": 100.0, "img": "https://imageproxy.wolt.com/assets/69a82f867d25f60394a144fb"}, {"name": "פלטה שוקולד פרווה", "desc": "פס עוגת סאכר במילוי קרם שוקולד ובמילוי גאנז' שוקולד", "price": 100.0, "img": "https://imageproxy.wolt.com/assets/69a82f7e7d25f60394a144f7"}, {"name": "פלטה אגוזים פרווה", "desc": "פס עוגת אגוזי מלך אורירית במילוי קרם שוקולד", "price": 100.0, "img": "https://imageproxy.wolt.com/assets/69a82f6d7d25f60394a144ef"}, {"name": "פס עוגה  טייגר ציז", "desc": "עוגת גבינה טייגר ציז\nגבינת שמנת אפויה בשילוב שוקולד לבן בציפוי מרנג איטלקי", "price": 100.0, "img": "https://imageproxy.wolt.com/assets/69a82f767d25f60394a144f3"}, {"name": "שושני קינמון במילוי קרם ברולה (פרווה)", "desc": "עוגת שמרים שושנים בטעם קינמון עם ליבת קרם וניל", "price": 75.0, "img": "https://imageproxy.wolt.com/assets/6b096a0a27e4ff1b026c635e"}]}, {"name": "מאפים", "items": [{"name": "מיקס מאפים מתוקים | 500 גרם", "desc": "מבחר מאפים מתוקים", "price": 38.0, "img": "https://imageproxy.wolt.com/assets/6994844b7d64a09374d89331"}, {"name": "מיקס מאפים מתוקים | 1 ק״ג", "desc": "", "price": 69.0, "img": "https://imageproxy.wolt.com/assets/6994844d7d64a09374d89333"}, {"name": "מיקס מאפים מלוחים | 500 גרם", "desc": "", "price": 38.0, "img": "https://imageproxy.wolt.com/assets/699484737d64a09374d89340"}, {"name": "מיקס מאפים מלוחים | 1 ק״ג", "desc": "", "price": 69.0, "img": "https://imageproxy.wolt.com/assets/699484757d64a09374d89341"}]}, {"name": "עוגיות", "items": [{"name": "עוגיות לבבות חמאה וריבה חלבי", "desc": "piece of cake", "price": 59.0, "img": "https://imageproxy.wolt.com/assets/69948d087d64a09374d898ed"}, {"name": "עוגיות מעמול תמרים חלבי", "desc": "piece of cake", "price": 59.0, "img": "https://imageproxy.wolt.com/assets/69948d0fb353386403c230a8"}, {"name": "מארז קאפקייקס | 6 יחידות", "desc": "piece of cake", "price": 69.0, "img": "https://imageproxy.wolt.com/assets/69948d1fb353386403c230ae"}, {"name": "מארז סינבון ממכר חלבי 3 יחידות", "desc": "piece of cake סינבון מארז חדש 3 יחידות", "price": 65.0, "img": "https://imageproxy.wolt.com/assets/6995b81f0f9a6738a8f74317"}, {"name": "עוגיות חלבה פרווה", "desc": "ללוש פרווה", "price": 30.0, "img": "https://imageproxy.wolt.com/assets/6995b53ec7fede311b1aea84"}, {"name": "עוגיות לוקום פרווה", "desc": "ללוש פרווה", "price": 30.0, "img": "https://imageproxy.wolt.com/assets/6995b56c0f9a6738a8f7420c"}, {"name": "עוגיות שוקולד מתפוצץ פרווה", "desc": "ללוש פרווה", "price": 30.0, "img": "https://imageproxy.wolt.com/assets/6995b8320f9a6738a8f74336"}, {"name": "עוגיות שערות קוקוס פרווה", "desc": "ללוש פרווה", "price": 30.0, "img": "https://imageproxy.wolt.com/assets/6995b8b30f9a6738a8f74377"}, {"name": "עוגיות סיגר תמרים פרווה", "desc": "ללוש פרווה", "price": 30.0, "img": "https://imageproxy.wolt.com/assets/6995b8bfb353386403c26e82"}, {"name": "עוגיות כעכי שומשום מלוחים בעבודת יד", "desc": "מרסי", "price": 35.0, "img": "https://imageproxy.wolt.com/assets/6995b8530f9a6738a8f74366"}, {"name": "עוגיות אלפחורס", "desc": "מרסי", "price": 45.0, "img": "https://imageproxy.wolt.com/assets/6995b85ec7fede311b1aebf0"}, {"name": "עוגיות רולדת תמרים פרווה", "desc": "ללוש פרווה", "price": 30.0, "img": "https://imageproxy.wolt.com/assets/6995b8c40f9a6738a8f7437b"}, {"name": "מארז עוגיות שוקו צ'יפס", "desc": "מארז עוגיות שוקו צ'יפס בעבודת יד", "price": 30.0, "img": "https://imageproxy.wolt.com/assets/6995b3c0c7fede311b1ae993"}, {"name": "מארז עוגיות אוזני פיל", "desc": "מארז עוגיות אוזני פיל בעבודת יד", "price": 30.0, "img": "https://imageproxy.wolt.com/assets/6995b3c0c7fede311b1ae93f"}, {"name": "מארז בקלאווה", "desc": "בקלאווה סושי במארז", "price": 45.0, "img": "https://imageproxy.wolt.com/assets/6994804f7d64a09374d89197"}, {"name": "עוגיות במילוי בוטנים", "desc": "", "price": 45.0, "img": "https://imageproxy.wolt.com/assets/699484617d64a09374d8933d"}, {"name": "מה קשור? סינבון בטעמים", "desc": "שלישיית  מאפי חמאה בטעמים: פיסטוק דובאי, קקאו ואגוזי לוז, קינמון (סינבון)", "price": 70.0, "img": "https://imageproxy.wolt.com/assets/6b0969c327e4ff1b026c634b"}, {"name": "מגולגלות קינדר בואנו חלבי", "desc": "", "price": 65.0, "img": "https://imageproxy.wolt.com/assets/6b0969b927e4ff1b026c6344"}, {"name": "מגולגלות דובאי חלבי", "desc": "", "price": 65.0, "img": "https://imageproxy.wolt.com/assets/6b0969fc549ddc27e5105db2"}, {"name": "דובשניות שקדים והדרים חלבי", "desc": "עוגיות שקדים עשירות עם תמצית תפוז ולימון טעים מאוד", "price": 59.0, "img": "https://imageproxy.wolt.com/assets/6b0969ad549ddc27e5105d96"}, {"name": "עוגיות אלפחורס | ללא סוכר", "desc": "מרסי", "price": 45.0, "img": "https://imageproxy.wolt.com/assets/6995b8fdc7fede311b1aec29"}, {"name": "עוגיות חמנייה ושקדים | ללא סוכר", "desc": "מרסי", "price": 45.0, "img": "https://imageproxy.wolt.com/assets/6995b91c0f9a6738a8f74394"}, {"name": "עוגיות קשיו ושומשום | ללא סוכר", "desc": "", "price": 45.0, "img": "https://imageproxy.wolt.com/assets/6995b924c7fede311b1aec39"}]}, {"name": "עוגות יום הולדת פרווה", "items": [{"name": "עוגה לוטוס פרווה | קוטר 16", "desc": "", "price": 150.0, "img": "https://imageproxy.wolt.com/assets/69948bf57d64a09374d8988b"}, {"name": "עוגה לוטוס פרווה | קוטר 24", "desc": "", "price": 180.0, "img": "https://imageproxy.wolt.com/assets/69948bf77d64a09374d8988c"}, {"name": "עוגה ריבת חלב פרווה | קוטר 16", "desc": "", "price": 150.0, "img": "https://imageproxy.wolt.com/assets/69948c007d64a09374d8988f"}, {"name": "עוגה ריבת חלב פרווה | קוטר 24", "desc": "", "price": 180.0, "img": "https://imageproxy.wolt.com/assets/69948c02b353386403c23036"}, {"name": "עוגה מקופלת פרווה | קוטר 16", "desc": "", "price": 150.0, "img": "https://imageproxy.wolt.com/assets/69948c0bb353386403c23038"}, {"name": "עוגה מקופלת פרווה | קוטר 24", "desc": "", "price": 180.0, "img": "https://imageproxy.wolt.com/assets/69948c0fb353386403c2303c"}, {"name": "עוגה קליק פרווה | קוטר 24", "desc": "", "price": 180.0, "img": "https://imageproxy.wolt.com/assets/69948c17c7fede311b1aaefc"}, {"name": "עוגה אוריאו פרווה | קוטר 16", "desc": "", "price": 150.0, "img": "https://imageproxy.wolt.com/assets/69948c1bb353386403c2303e"}, {"name": "עוגה אוריאו פרווה | קוטר 24", "desc": "", "price": 180.0, "img": "https://imageproxy.wolt.com/assets/69948c1eb353386403c2303f"}, {"name": "עוגה פררו רושה פרווה | קוטר 16", "desc": "", "price": 150.0, "img": "https://imageproxy.wolt.com/assets/69948c24b353386403c23042"}, {"name": "עוגה קונפי סוכריות וניל פרווה | קוטר 16", "desc": "", "price": 150.0, "img": "https://imageproxy.wolt.com/assets/69948c2bb353386403c23044"}, {"name": "עוגה קונפי סוכריות וניל פרווה | קוטר 24", "desc": "", "price": 180.0, "img": "https://imageproxy.wolt.com/assets/69948c2db353386403c2304a"}]}, {"name": "עוגות יום הולדת חלבי", "items": [{"name": "עוגה מוס גלידה קפוצ׳ינו | קוטר 24", "desc": "", "price": 180.0, "img": "https://imageproxy.wolt.com/assets/69948c427d64a09374d8989b"}, {"name": "עוגה מוס גליליות חלבי | קוטר 24", "desc": "", "price": 190.0, "img": "https://imageproxy.wolt.com/assets/69948c4c7d64a09374d8989f"}, {"name": "עוגה מוס שוקולד בלגי חלבי | קוטר 24", "desc": "", "price": 190.0, "img": "https://imageproxy.wolt.com/assets/69948c52b353386403c23080"}, {"name": "טורט לוטוס חלבי | קוטר 24", "desc": "", "price": 190.0, "img": "https://imageproxy.wolt.com/assets/69948c66b353386403c23084"}, {"name": "טורט לוטוס חלבי | קוטר 16", "desc": "", "price": 160.0, "img": "https://imageproxy.wolt.com/assets/69948c647d64a09374d898ab"}, {"name": "טורט פררו רושה חלבי | קוטר 16", "desc": "", "price": 160.0, "img": "https://imageproxy.wolt.com/assets/69948cd5b353386403c230a0"}, {"name": "טורט פררו רושה חלבי | קוטר 24", "desc": "", "price": 190.0, "img": "https://imageproxy.wolt.com/assets/69948cd7b353386403c230a1"}, {"name": "טורט קליק חלבי | קוטר 16", "desc": "", "price": 160.0, "img": "https://imageproxy.wolt.com/assets/69948cdb7d64a09374d898dc"}, {"name": "טורט קליק חלבי | קוטר 24", "desc": "", "price": 190.0, "img": "https://imageproxy.wolt.com/assets/69948cdd7d64a09374d898dd"}, {"name": "טורט ריבת חלב חלבי | קוטר 16", "desc": "", "price": 160.0, "img": "https://imageproxy.wolt.com/assets/69948ce6b353386403c230a5"}, {"name": "טורט ריבת חלב חלבי | קוטר 24", "desc": "", "price": 190.0, "img": "https://imageproxy.wolt.com/assets/69948ce87d64a09374d898e0"}, {"name": "עוגה מוס ריבת חלב חלבי | קוטר 24", "desc": "", "price": 190.0, "img": "https://imageproxy.wolt.com/assets/69948cbec7fede311b1aaf2f"}, {"name": "עוגת אוראו חלבי", "desc": "", "price": 190.0, "img": "https://imageproxy.wolt.com/assets/69948c1eb353386403c2303f"}, {"name": "עוגת  קינדר בואנו חלבית", "desc": "", "price": 220.0, "img": "https://imageproxy.wolt.com/assets/6b0969dc6d3c71ceec5d06e9"}]}, {"name": "סלטים", "items": [{"name": "סלט חומוס ביתי | האחים סחראי", "desc": "", "price": 18.0, "img": "https://imageproxy.wolt.com/assets/6995ba310f9a6738a8f7442c"}, {"name": "מטבוחה | האחים סחראי", "desc": "", "price": 30.0, "img": "https://imageproxy.wolt.com/assets/6995ba480f9a6738a8f7443d"}, {"name": "סלסלה | האחים סחראי", "desc": "", "price": 30.0, "img": "https://imageproxy.wolt.com/assets/6995ba4ec7fede311b1aec97"}, {"name": "פלפל מרוקאי | האחים סחראי", "desc": "", "price": 30.0, "img": "https://imageproxy.wolt.com/assets/6995ba550f9a6738a8f7445b"}, {"name": "סלט טורכי | האחים סחראי", "desc": "", "price": 25.0, "img": "https://imageproxy.wolt.com/assets/6995ba5b0f9a6738a8f7446a"}, {"name": "חציל קלוי | האחים סחראי", "desc": "", "price": 25.0, "img": "https://imageproxy.wolt.com/assets/6995ba660f9a6738a8f7448c"}, {"name": "חציל במיונז | האחים סחראי", "desc": "", "price": 25.0, "img": "https://imageproxy.wolt.com/assets/6995ba7e0f9a6738a8f744cb"}, {"name": "חציל על האש | האחים סחראי", "desc": "", "price": 25.0, "img": "https://imageproxy.wolt.com/assets/6995ba700f9a6738a8f744a3"}, {"name": "חציל מרוקאי | האחים סחראי", "desc": "", "price": 25.0, "img": "https://imageproxy.wolt.com/assets/6995ba7a0f9a6738a8f744be"}, {"name": "סלט תפוח אדמה | האחים סחראי", "desc": "", "price": 20.0, "img": "https://imageproxy.wolt.com/assets/6995ba8ab353386403c26f5c"}, {"name": "כרוב אדום | האחים סחראי", "desc": "", "price": 18.0, "img": "https://imageproxy.wolt.com/assets/6995ba93b353386403c26f70"}, {"name": "לימון כבוש | האחים סחראי", "desc": "", "price": 30.0, "img": "https://imageproxy.wolt.com/assets/6995bac4b353386403c26fd8"}, {"name": "סלק אדום | האחים סחראי", "desc": "", "price": 18.0, "img": "https://imageproxy.wolt.com/assets/6995bacbb353386403c26fe4"}, {"name": "עמבה | האחים סחראי", "desc": "", "price": 18.0, "img": "https://imageproxy.wolt.com/assets/6995bad0c7fede311b1aecc6"}, {"name": "גזר מרוקאי | האחים סחראי", "desc": "", "price": 18.0, "img": "https://imageproxy.wolt.com/assets/6995bad6b353386403c26fe8"}, {"name": "גזר חריף בלימון | האחים סחראי", "desc": "", "price": 18.0, "img": "https://imageproxy.wolt.com/assets/6995bad9b353386403c26ff1"}, {"name": "חילבה | מאפיית האחים ידעי", "desc": "", "price": 18.0, "img": "https://imageproxy.wolt.com/assets/6995badfb353386403c26ffd"}, {"name": "סחוג ירוק | האחים סחראי", "desc": "", "price": 30.0, "img": "https://imageproxy.wolt.com/assets/6995bae5b353386403c2700e"}, {"name": "סחוג ירוק קטן | מאפיית האחים ידעי", "desc": "", "price": 18.0, "img": "https://imageproxy.wolt.com/assets/6995baf50f9a6738a8f745f7"}]}, {"name": "לחמים", "items": [{"name": "מארז פיתות עבודת יד | 10 יחידות", "desc": "", "price": 18.0, "img": "https://imageproxy.wolt.com/assets/699481b9b353386403c229a8"}, {"name": "מארז פיתות כוסמין | 10 יחידות", "desc": "", "price": 18.0, "img": "https://imageproxy.wolt.com/assets/699481c1b353386403c229de"}, {"name": "מארז פיתות כוסמין גדולות בעבודת יד | 8 יחידות", "desc": "", "price": 20.0, "img": "https://imageproxy.wolt.com/assets/699481dac7fede311b1aa9e3"}, {"name": "מארז לחמניות אצבע | 10 יחידות", "desc": "התמונה להמחשה בלבד", "price": 18.0, "img": "https://imageproxy.wolt.com/assets/699481dfc7fede311b1aa9e4"}, {"name": "לחמנייה שמינייה מתוק", "desc": "", "price": 3.0, "img": "https://imageproxy.wolt.com/assets/6994820e7d64a09374d89282"}, {"name": "מארז לחמנייה שמינייה מתוק | 10 יחידות", "desc": "", "price": 25.0, "img": "https://imageproxy.wolt.com/assets/69948259c7fede311b1aaa00"}, {"name": "לחמנייה שמינייה", "desc": "", "price": 3.0, "img": "https://imageproxy.wolt.com/assets/6994826bc7fede311b1aaa02"}, {"name": "מארז לחמניות המבורגר | 5 יחידות", "desc": "", "price": 18.0, "img": "https://imageproxy.wolt.com/assets/69948290b353386403c22aa2"}, {"name": "מארז יחידות ביס פיתה | 10 יחידות", "desc": "", "price": 18.0, "img": "https://imageproxy.wolt.com/assets/699482e8c7fede311b1aaa25"}, {"name": "לחם לבן פרוס ללא קשה", "desc": "סמנזטו", "price": 23.0, "img": "https://imageproxy.wolt.com/assets/699482f3c7fede311b1aaa2b"}, {"name": "מארז בייגל טוסט | 5 יחידות", "desc": "", "price": 18.0, "img": "https://imageproxy.wolt.com/assets/69948304c7fede311b1aaa36"}, {"name": "בגט מחמצת לבן", "desc": "", "price": 15.0, "img": "https://imageproxy.wolt.com/assets/6994830ec7fede311b1aaa38"}, {"name": "בגט מחמצת שיפון כפרי", "desc": "", "price": 15.0, "img": "https://imageproxy.wolt.com/assets/69948331c7fede311b1aaa41"}, {"name": "רוסטיק", "desc": "", "price": 10.0, "img": "https://imageproxy.wolt.com/assets/69948347c7fede311b1aaa49"}, {"name": "לחם מחמצת אגוזים", "desc": "", "price": 27.0, "img": "https://imageproxy.wolt.com/assets/6994835e7d64a09374d892f9"}, {"name": "מארז לחמיות אצבע שומשום | 10 יחידות", "desc": "", "price": 18.0, "img": "https://imageproxy.wolt.com/assets/699483be7d64a09374d89315"}, {"name": "מארז לאפות | 5 יחידות", "desc": "לאפות בעבודת יד", "price": 28.0, "img": "https://imageproxy.wolt.com/assets/699f04143eb3341f036fbeed"}, {"name": "מארז פרנה | 4 יחידות", "desc": "", "price": 18.0, "img": null}]}, {"name": "שתיה קלה", "items": [{"name": "קולה | 500 מ״ל", "desc": "", "price": 12.0, "img": "https://imageproxy.wolt.com/assets/6995befe0f9a6738a8f748e8"}, {"name": "קולה זירו | 500 מ״ל", "desc": "", "price": 12.0, "img": "https://imageproxy.wolt.com/assets/6995bf0a0f9a6738a8f748f3"}, {"name": "נסטי אפרסק | 500 מ״ל", "desc": "", "price": 12.0, "img": "https://imageproxy.wolt.com/assets/6995bf1f0f9a6738a8f748ff"}, {"name": "פריגת תפוזים | 330 מ״ל", "desc": "", "price": 12.0, "img": "https://imageproxy.wolt.com/assets/6995bf37c7fede311b1aefa1"}, {"name": "פריגת ענבים | 330 מ״ל", "desc": "", "price": 12.0, "img": "https://imageproxy.wolt.com/assets/6995bf3cc7fede311b1aefa5"}, {"name": "קולה פחית", "desc": "", "price": 10.0, "img": "https://imageproxy.wolt.com/assets/6995bf46c7fede311b1aefad"}, {"name": "זירו פחית", "desc": "", "price": 10.0, "img": "https://imageproxy.wolt.com/assets/6995bf4ec7fede311b1aefb3"}, {"name": "ספרייט זירו פחית", "desc": "", "price": 10.0, "img": "https://imageproxy.wolt.com/assets/6995bf65c7fede311b1aefc8"}, {"name": "פאנטה פחית", "desc": "", "price": 10.0, "img": "https://imageproxy.wolt.com/assets/6995bf6bc7fede311b1aefcc"}, {"name": "אקסל פחית", "desc": "", "price": 10.0, "img": "https://imageproxy.wolt.com/assets/6995bf75c7fede311b1aefd2"}, {"name": "סודה שוופס | 250 מ״ל", "desc": "", "price": 9.0, "img": "https://imageproxy.wolt.com/assets/6995bf9e0f9a6738a8f74935"}, {"name": "מים עין גדי | 500 מ״ל", "desc": "", "price": 9.0, "img": "https://imageproxy.wolt.com/assets/6995bfab0f9a6738a8f7493a"}, {"name": "מים בטעמים שוופס תפוח | 500 מ״ל", "desc": "", "price": 12.0, "img": "https://imageproxy.wolt.com/assets/6995bfb70f9a6738a8f74943"}, {"name": "מים בטעמים שוופס ענבים | 500 מ״ל", "desc": "", "price": 12.0, "img": "https://imageproxy.wolt.com/assets/6995bfcb0f9a6738a8f7494f"}, {"name": "קולה | 1.5 ליטר", "desc": "", "price": 15.0, "img": "https://imageproxy.wolt.com/assets/6995bfd7b353386403c27290"}, {"name": "זירו | 1.5 ליטר", "desc": "", "price": 15.0, "img": "https://imageproxy.wolt.com/assets/6995bfe5b353386403c27295"}, {"name": "נסטי אפרסק | 1.5 ליטר", "desc": "", "price": 15.0, "img": "https://imageproxy.wolt.com/assets/6995bfedb353386403c2729c"}, {"name": "מים נביעות | 1.5 ליטר", "desc": "", "price": 10.0, "img": "https://imageproxy.wolt.com/assets/6995bff4b353386403c2729f"}, {"name": "שוקו יטבתה", "desc": "", "price": 10.0, "img": null}]}], "menu_title": "המוצרים", "services": [], "gallery": [], "order_url": "https://wolt.com/he/isr/beit-shemesh-area/venue/sachray-bakery"};</script>
+<script>
+(function(){
+const S = window.SITE;
+const esc = t => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const DAYS = ["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
+const hm = m => { m = ((m % 1440) + 1440) % 1440; return String(Math.floor(m/60)).padStart(2,"0") + ":" + String(m%60).padStart(2,"0"); };
+const ICON = {
+  phone:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.12.37 2.33.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>',
+  wa:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>',
+  nav:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 3 3 10.6l7.4 2.9L13.4 21z"/></svg>',
+  bag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8h14l-1 13H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>',
+  menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/></svg>',
+  pics:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m3 16 5-5 5 5 3-3 5 5"/></svg>'
+};
+
+function nowIL(){
+  const p = new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Jerusalem",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
+  const g = t => p.find(x => x.type === t).value;
+  return { d: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday")), m: (+g("hour")) * 60 + (+g("minute")) };
+}
+function status(){
+  const H = S.hours; if (!H) return null;
+  const {d, m} = nowIL();
+  for (const [a,b] of H[d] || []) { const end = b <= a ? b + 1440 : b; if (m >= a && m < end) return {open:true, text:"פתוח עכשיו, עד " + hm(b)}; }
+  for (const [a,b] of H[(d+6)%7] || []) if (b <= a && m < b) return {open:true, text:"פתוח עכשיו, עד " + hm(b)};
+  for (let i = 0; i < 7; i++) {
+    const rs = (H[(d+i)%7] || []).filter(([a]) => i > 0 || a > m).sort((x,y) => x[0]-y[0]);
+    if (rs.length) {
+      const when = i === 0 ? "היום" : i === 1 ? "מחר" : "ביום " + DAYS[(d+i)%7];
+      return {open:false, text:"סגור עכשיו, נפתח " + when + " ב-" + hm(rs[0][0])};
+    }
+  }
+  return null;
+}
+
+const st = status();
+const waLink = S.whatsapp ? "https://wa.me/972" + S.whatsapp.replace(/^0/,"") : "";
+const tel = S.phone ? "tel:" + S.phone.replace(/[^\d+]/g,"") : "";
+const waze = S.lat ? "https://waze.com/ul?ll=" + S.lat + "," + S.lon + "&navigate=yes" : "";
+const gmaps = S.lat ? "https://www.google.com/maps/search/?api=1&query=" + S.lat + "," + S.lon : "";
+let h = "";
+
+h += '<p class="ribbon">אתר הדגמה ש-TOMI הכינו עבור ' + esc(S.name) + '</p>';
+h += '<header class="hero">' + (S.cover ? '<img class="hero__img" src="' + esc(S.cover) + '" alt="" fetchpriority="high">' : '') +
+     '<div class="hero__text">' + (S.logo ? '<img class="hero__logo" src="' + esc(S.logo) + '" alt="">' : '') +
+     '<h1 class="hero__name">' + esc(S.name) + '</h1>' +
+     (S.tagline ? '<p class="hero__tag">' + esc(S.tagline) + '</p>' : '') +
+     (st ? '<p class="status' + (st.open ? ' open' : '') + '">' + esc(st.text) + '</p>' : '') +
+     '</div></header>';
+
+h += '<main class="wrap">';
+const facts = [];
+if (S.rating && S.rating.score) facts.push('<span>דירוג <b>' + esc(S.rating.score) + '</b> ב' + esc(S.rating.src) + (S.rating.count ? ', ' + esc(S.rating.count) + ' מדרגים' : '') + '</span>');
+if (S.address) facts.push('<span>' + esc(S.address) + '</span>');
+if (facts.length) h += '<div class="facts">' + facts.join("") + '</div>';
+if (S.about) h += '<section class="about"><p>' + esc(S.about) + '</p></section>';
+
+if (S.menu && S.menu.length) {
+  h += '<section id="menu"><h2>' + esc(S.menu_title || "התפריט") + '</h2><nav class="chips" aria-label="קטגוריות">' +
+       S.menu.map((c,i) => '<a href="#c' + i + '">' + esc(c.name) + '</a>').join("") + '</nav>';
+  S.menu.forEach((c,i) => {
+    h += '<div class="cat" id="c' + i + '"><h3>' + esc(c.name) + '</h3><ul>';
+    for (const it of c.items) {
+      h += '<li class="item"><div class="item__txt"><div class="item__name">' + esc(it.name) + '</div>' +
+           (it.desc ? '<p class="item__desc">' + esc(it.desc) + '</p>' : '') +
+           '<span class="item__price">' + esc(String(it.price).replace(/\.0+$/,"")) + ' ₪</span></div>' +
+           (it.img ? '<img loading="lazy" src="' + esc(it.img) + '?w=360" alt="' + esc(it.name) + '" onerror="this.remove()">' : '') + '</li>';
+    }
+    h += '</ul></div>';
+  });
+  h += '</section>';
+}
+if (S.services && S.services.length)
+  h += '<section id="services"><h2>הטיפולים שלנו</h2><ul class="services">' + S.services.map(s => '<li>' + esc(s) + '</li>').join("") + '</ul></section>';
+if (S.gallery && S.gallery.length)
+  h += '<section id="gallery"><h2>מהסטודיו</h2><div class="gallery">' + S.gallery.map(g => '<img loading="lazy" src="' + esc(g) + '" alt="" onerror="this.remove()">').join("") + '</div></section>';
+
+if (S.hours) {
+  const today = nowIL().d;
+  h += '<section id="hours"><h2>שעות פתיחה</h2><ul class="hours">' + DAYS.map((name,i) => {
+    const r = S.hours[i] || [];
+    return '<li' + (i === today ? ' class="today"' : '') + '><span>יום ' + name + '</span><span>' +
+      (r.length ? r.map(([a,b]) => hm(a) + "–" + hm(b)).join(", ") : "סגור") + '</span></li>';
+  }).join("") + '</ul></section>';
+}
+if (S.lat) {
+  h += '<section id="where"><h2>איך מגיעים</h2>' + (S.address ? '<p class="addr">' + esc(S.address) + '</p>' : '') +
+       '<iframe class="map" loading="lazy" title="מפה" src="https://maps.google.com/maps?q=' + S.lat + ',' + S.lon + '&z=16&hl=iw&output=embed"></iframe>' +
+       '<div class="links"><a class="btn" href="' + waze + '">' + ICON.nav + 'ניווט ב-Waze</a><a class="btn" href="' + gmaps + '">Google Maps</a></div></section>';
+}
+h += '</main>';
+h += '<footer class="foot"><div>© ' + new Date().getFullYear() + ' ' + esc(S.name) + ', כל הזכויות שמורות</div><div class="by">Website by <b>TOMI</b></div></footer>';
+
+const bar = [];
+if (tel) bar.push('<a href="' + tel + '"' + (S.kind === "beauty" && !waLink ? ' class="main"' : '') + '>' + ICON.phone + 'התקשרו</a>');
+if (waLink) bar.push('<a href="' + waLink + '"' + (S.kind === "beauty" ? ' class="main"' : '') + '>' + ICON.wa + 'וואטסאפ</a>');
+if (S.menu && S.menu.length) bar.push('<a href="#menu">' + ICON.menu + (S.kind === "shop" ? 'מוצרים' : 'תפריט') + '</a>');
+if (S.gallery && S.gallery.length) bar.push('<a href="#gallery">' + ICON.pics + 'תמונות</a>');
+if (waze) bar.push('<a href="' + waze + '">' + ICON.nav + 'ניווט</a>');
+if (S.order_url) bar.push('<a class="main" href="' + esc(S.order_url) + '">' + ICON.bag + 'להזמנה</a>');
+h += '<nav class="bar" aria-label="פעולות מהירות">' + bar.join("") + '</nav>';
+
+document.getElementById("app").innerHTML = h;
+
+// fit the name to the width of the hero
+const nm = document.querySelector(".hero__name");
+function fit(){
+  const cs = getComputedStyle(nm.parentElement);
+  const box = nm.parentElement.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  nm.classList.remove("wrap");
+  let size = Math.min(150, window.innerHeight * 0.16);
+  nm.style.fontSize = size + "px";
+  while (nm.offsetWidth > box && size > 34) { size -= 2; nm.style.fontSize = size + "px"; }
+  if (nm.offsetWidth > box) { nm.classList.add("wrap"); nm.style.fontSize = "40px"; }
+}
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(fit);
+fit(); addEventListener("resize", fit);
+
+// highlight the menu category in view
+const chips = [...document.querySelectorAll(".chips a")];
+if (chips.length && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    chips.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+    const on = chips.find(a => a.classList.contains("on"));
+    if (on) on.scrollIntoView({block:"nearest", inline:"center", behavior:"smooth"});
+  }), {rootMargin:"-30% 0px -60% 0px"});
+  document.querySelectorAll(".cat").forEach(c => io.observe(c));
+}
+})();
+</script>
+</body>
+</html>
