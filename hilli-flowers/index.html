@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>הילי פרחים | חנות פרחים בקניון חוצות אלונים</title>
+<meta name="description" content="אצלנו בקניון חוצות אלונים תמצאו זרי פרחים, כמו זר חמניות וזר גיבסנית, לצד צמחים בכלי חרסינה. יש אצלנו גם פמפס במגוון צבעים וגלגלי אבל.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="הילי פרחים | חנות פרחים בקניון חוצות אלונים">
+<meta property="og:description" content="אצלנו בקניון חוצות אלונים תמצאו זרי פרחים, כמו זר חמניות וזר גיבסנית, לצד צמחים בכלי חרסינה. יש אצלנו גם פמפס במגוון צבעים וגלגלי אבל.">
+<meta property="og:image" content="https://imageproxy.wolt.com/assets/67320707cdb5690c3083665d?w=1200">
+<meta name="theme-color" content="#22331F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Bellefair&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+:root{ --bg:#F3F5F0;--ink:#22331F;--accent:#B8436A;--second:#8DB07A;--display:"Bellefair",serif;--on-accent:#fff; }
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 "Assistant",system-ui,sans-serif;padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+img{display:block;max-width:100%}
+a{color:inherit}
+ul{list-style:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+.ribbon{background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;text-align:center;padding:7px 16px}
+
+/* hero: the business's own photo, its name set as large as the width allows */
+.hero{position:relative;min-height:74svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--ink);color:#fff;isolation:isolate}
+.hero__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(0,0,0,.82) 0%,rgba(0,0,0,.35) 42%,rgba(0,0,0,0) 72%)}
+.hero__text{width:100%;max-width:980px;margin:0 auto;padding:0 22px 30px}
+.hero__logo{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.85);margin-bottom:14px;background:#fff}
+.hero__name{display:inline-block;font-family:var(--display);font-weight:400;line-height:.98;white-space:nowrap;font-size:64px;letter-spacing:-.005em}
+.hero__name.wrap{white-space:normal}
+.hero__tag{font-size:clamp(18px,4.6vw,22px);line-height:1.4;margin-top:12px;max-width:30ch;color:rgba(255,255,255,.92)}
+.status{display:inline-flex;align-items:center;gap:9px;margin-top:18px;font-weight:700;font-size:15px;padding:7px 14px 7px 16px;border-radius:999px;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.status::before{content:"";width:9px;height:9px;border-radius:50%;background:#C9CDD3}
+.status.open::before{background:#5EE38B;box-shadow:0 0 0 4px rgba(94,227,139,.25)}
+@media (prefers-reduced-motion:no-preference){
+  .hero__img{animation:settle 1.6s cubic-bezier(.2,.7,.2,1) both}
+  .hero__name{animation:rise .9s .15s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes settle{from{transform:scale(1.07)}}
+  @keyframes rise{from{transform:translateY(35%);opacity:0}}
+}
+
+.wrap{max-width:720px;margin:0 auto;padding:0 22px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;padding:20px 0 4px;font-size:15.5px}
+.facts b{color:var(--accent);font-weight:800}
+section{padding:40px 0 8px}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(32px,8.4vw,46px);line-height:1.05;margin-bottom:20px}
+.about p{font-size:clamp(19px,4.8vw,22px);line-height:1.6;max-width:34ch}
+
+/* menu */
+.chips{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:12px 22px;margin:0 -22px 6px;background:var(--bg);scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;text-decoration:none;font-weight:700;font-size:15px;padding:7px 15px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--ink) 30%,transparent);transition:background .2s,color .2s,border-color .2s}
+.chips a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cat{padding-top:18px;scroll-margin-top:64px}
+.cat h3{font-family:var(--display);font-weight:400;font-size:26px;line-height:1.2;color:var(--accent);padding-bottom:6px;border-bottom:3px solid var(--second)}
+.item{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.item__txt{flex:1;min-width:0}
+.item__name{font-weight:800;font-size:17.5px;line-height:1.35}
+.item__desc{font-size:15px;line-height:1.5;color:color-mix(in srgb,var(--ink) 72%,transparent);margin-top:3px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.item__price{display:block;margin-top:6px;font-weight:800;font-size:16px;color:var(--accent)}
+.item img{width:100px;height:100px;flex:none;object-fit:cover;border-radius:16px;background:color-mix(in srgb,var(--second) 30%,var(--bg))}
+
+/* beauty */
+.services{display:flex;flex-wrap:wrap;gap:9px}
+.services li{font-weight:600;font-size:16px;padding:9px 16px;border-radius:999px;background:color-mix(in srgb,var(--accent) 13%,var(--bg));border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;background:color-mix(in srgb,var(--second) 30%,var(--bg))}
+.gallery img:first-child{grid-column:1/-1;aspect-ratio:16/10}
+
+/* hours + location */
+.hours li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent);font-size:16.5px}
+.hours li.today{font-weight:800;color:var(--accent)}
+.hours span:last-child{direction:ltr;unicode-bidi:isolate}
+.addr{font-size:18px;margin-bottom:14px}
+.map{width:100%;height:270px;border:0;border-radius:18px;display:block;background:color-mix(in srgb,var(--second) 25%,var(--bg))}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:15.5px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--ink)}
+
+.foot{text-align:center;font-size:13.5px;padding:48px 22px 28px;color:color-mix(in srgb,var(--ink) 65%,transparent)}
+.foot .by{direction:ltr;margin-top:4px}
+.foot .by b{letter-spacing:.06em}
+
+/* bottom action bar */
+.bar{position:fixed;inset:auto 0 0 0;z-index:10;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--ink)}
+.bar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;border-radius:14px;color:var(--bg);text-decoration:none;font-size:13px;font-weight:700}
+.bar a.main{background:var(--accent);color:var(--on-accent)}
+.bar svg{width:22px;height:22px}
+@media (min-width:760px){
+  .bar{left:50%;right:auto;bottom:16px;transform:translateX(-50%);width:min(560px,92vw);border-radius:22px;padding:8px}
+  .item img{width:120px;height:120px}
+  .gallery{grid-template-columns:1fr 1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>window.SITE = {"kind": "shop", "name": "הילי פרחים", "tagline": "חנות פרחים בקניון חוצות אלונים", "about": "אצלנו בקניון חוצות אלונים תמצאו זרי פרחים, כמו זר חמניות וזר גיבסנית, לצד צמחים בכלי חרסינה. יש אצלנו גם פמפס במגוון צבעים וגלגלי אבל.", "phone": "0504644443", "whatsapp": "0504644443", "address": "קניון חוצות אלונים", "lat": 32.7104215, "lon": 35.1439381, "hours": [[[600, 1110]], [[600, 1110]], [[600, 1110]], [[600, 1110]], [[600, 1110]], [[480, 780]], []], "cover": "https://imageproxy.wolt.com/assets/67320707cdb5690c3083665d?w=1600", "logo": null, "rating": {"score": 8.2, "count": 10, "src": "וולט"}, "menu": [{"name": "זרים 💐", "items": [{"name": "זר חמניות", "desc": "זר חמניות צהוב ושמח - חמניות טריות וגדולות בשילוב פרחי מילוי תואמים. זר שמכניס אור ושמש לכל חדר.", "price": 139.0, "img": "https://wolt-menu-images-cdn.wolt.com/menu-images/shared/4e36c368-1973-11ee-b3be-1668db33469d__________.jpg"}, {"name": "זר גיבסנית", "desc": "זר גיבסנית לבן, גדול, אוורירי ומרשים . ענן שלם של פרחים קטנים. מראה חלומי, עדין וסופר פוטוגני.", "price": 149.0, "img": "https://wolt-menu-images-cdn.wolt.com/menu-images/shared/0c8e232e-1974-11ee-ac1e-0e16c440731d___________.jpg"}, {"name": "פריחה סגולה", "desc": "זר סגול-לבן רך, רומנטי ומלא סטייל. שילוב של פריחה סגולה עמוקה עם נגיעות לבנות ועדינות. זר אלגנטי, רגוע ומאוד פוטוגני.", "price": 179.0, "img": "https://wolt-menu-images-cdn.wolt.com/menu-images/shared/ef2a8df4-1973-11ee-aa18-7a65e8eae1d7____________.jpg"}, {"name": "חגיגה צבעונית", "desc": "זר שמח, צבעוני ומלא אנרגיה טובה - חגיגה של צבעים עזים וקיציים שמכניסה מלא אור ושמחה לכל חדר. הכי כיף לקבל אותו.", "price": 225.0, "img": "https://wolt-menu-images-cdn.wolt.com/menu-images/shared/63a91098-1973-11ee-a01b-4a83b4a0202e_________.jpg"}, {"name": "אהבה לבנה", "desc": "זר לבן, קלאסי, נקי ומרגש. שילוב של פריחה לבנה יוקרתית ועדינה עם ירוק טבעי. זר אלגנטי ועל-זמני שמתאים לכל רגע מרגש.", "price": 229.0, "img": "https://wolt-menu-images-cdn.wolt.com/menu-images/shared/676d746c-1973-11ee-86d8-76746e288223_________.jpg"}, {"name": "שמש צהובה", "desc": "זר צהוב, שמח ומלא אור - כמו קרן שמש באמצע היום. פריחה צהובה עזה ומרשימה שמכניסה מלא אנרגיה, שמחה ואופטימיות לכל חדר.", "price": 179.0, "img": "https://wolt-menu-images-cdn.wolt.com/menu-images/shared/5f53f846-1973-11ee-baba-76bbb06f6b95_______________.jpg"}, {"name": "זר ליזיאנטוס עמוק", "desc": "זר בוטיק מסודר, שופע פריחת ליזיאנטוס עשירה ויוקרתית. רומנטי, דרמטי ומלא נוכחות. הכי מיוחד, הכי מצטלם.", "price": 229.0, "img": "https://wolt-menu-images-cdn.wolt.com/menu-images/shared/f33f5ca8-1973-11ee-b12c-02b69a28e605_________________.jpg"}, {"name": "חלום ורוד | 30 ס״מ", "desc": "ה-best seller! ליזיאנטוס בייבי רך ורומנטי, מסודר ומוכן באגרטל קרמיקה ורוד. מתנה מושלמת שנשארת לאורך זמן.", "price": 189.0, "img": "https://wolt-menu-images-cdn.wolt.com/menu-images/shared/9e6ef2c4-1973-11ee-a0e7-9e9321d06c5d__________.jpg"}, {"name": "גן החלומות", "desc": "סידור בוטיק רומנטי בגווני ורוד ולבן, עם שילוב עדין של טקסטורות יוקרתיות. אלגנטי, רך ומלא סטייל - מתנה יפהפייה שמשאירה חותם.", "price": 259.0, "img": "https://wolt-menu-images-cdn.wolt.com/menu-images/shared/f9cfe51a-1973-11ee-bbc2-9e8245ab27c9___________.jpg"}, {"name": "זר כפרי", "desc": "זר כפרי - זר בוטיק שופע, שמח ומלא שמש. פריחה עשירה וצבעונית בסידור כפרי משוחרר, מלא נוכחות ושמחה. הכי כיף לקבל הביתה.", "price": 219.0, "img": "https://wolt-menu-images-cdn.wolt.com/menu-images/shared/4ffe1d18-1973-11ee-aa05-bebff72916e1________.jpg"}, {"name": "לבן רומנטי", "desc": "סידור לבן אלגנטי ורומנטי במיוחד, מוגש בואזה שקופה. מראה נקי, יוקרתי ומלא סטייל - מתנה מושלמת לאוהבי הלבן. מגיע מוכן להגשה, פריחה טרייה ויפהפייה שנבחרת במיוחד עבורך.", "price": 199.0, "img": "https://wolt-menu-images-cdn.wolt.com/menu-images/shared/bad5fcb4-1973-11ee-8a22-fa9247be605d_____________________.jpg"}, {"name": "צבעוני ושמח", "desc": "הזר האהוב והשמח שלנו. סידור עליז ומלא חיים של פרחים צבעוניים טריים מהיום, בשילוב ירק רענן. מתנה קלילה וכיפית שמכניסה המון שמחה וצבע לכל בית. הרכב הפרחים משתנה לפי הפריחה היומית הטרייה ביותר.", "price": 149.0, "img": "https://imageproxy.wolt.com/assets/6798c72e68839465740a8347"}, {"name": "בוקר טוב", "desc": "סידור רענן ומואר שפותח את היום בחיוך. שילוב עליז של פרחים טריים ומלאי אופטימיות עם ירק רענן. מתנה קלילה ומשמחת שמכניסה אנרגיה טובה ואווירה נעימה לכל בית. ההרכב משתנה מדי יום לפי הפריחה היפה והטרייה ביותר.", "price": 165.0, "img": "https://imageproxy.wolt.com/assets/6798c74568839465740a834d"}, {"name": "זר גרברות צבעוני", "desc": "חגיגה של צבעים עם גרברות טריות וגדולות. מתנה צבעונית, משמחת ומלאת אור שמכניסה אנרגיה טובה לבית.", "price": 95.0, "img": "https://imageproxy.wolt.com/assets/6798c74f68839465740a8350"}, {"name": "זר שמחה", "desc": "זר רענן ומשמח בעיצוב קליל וטבעי, עם ירוקים טריים ופרחים צבעוניים מהבוקר. מתנה צבעונית שמכניסה אור ואווירה טובה.", "price": 129.0, "img": "https://imageproxy.wolt.com/assets/6798c75468839465740a8351"}, {"name": "זר אלסטרומריה", "desc": "זר רענן ועדין של אלסטרומריות צבעוניות. פרחים יפים שמחזיקים לאורך זמן וממשיכים לשמח גם אחרי כמה ימים. מתנה מושלמת עם הרבה נוכחות.", "price": 120.0, "img": "https://imageproxy.wolt.com/assets/6798c75c68839465740a8352"}, {"name": "גן חורף", "desc": "זר עשיר ומיוחד מהפריחה הכי יפה של החורף. נוריות, כלניות ופרחי עונה נדירים בצבעים עמוקים ועשירים. זר יוקרתי, עונתי ומוגבל לתקופה הקרה.", "price": 209.0, "img": "https://imageproxy.wolt.com/assets/6798c88f68839465740a8388"}, {"name": "גן טוליפים", "desc": "זר טוליפים חגיגי ונדיב בשלל צבעים אביביים. הרכב עשיר של טוליפים טריים ורעננים בעיצוב יוקרתי ומלא שמחה. הזר המושלם לחגיגה אמיתית של צבע.", "price": 349.0, "img": "https://imageproxy.wolt.com/assets/6798c795db68145dcd76702c"}, {"name": "זר נוריות", "desc": "זר נוריות טריות ורעננות בצבעים רכים ומשגעים. פרחי חורף עדינים ומלאי שכבות שנפתחים לאט ומחזיקים לאורך זמן. זר רומנטי, עדין ושמח במיוחד.", "price": 169.0, "img": "https://imageproxy.wolt.com/assets/6798c7bf68839465740a8366"}, {"name": "סגול חורפי", "desc": "זר חורפי מיוחד במינו, בגווני סגול ולבן, אלגנטי ומלא נוכחות. מושלם כמתנה שמשאירה חותם.", "price": 220.0, "img": "https://imageproxy.wolt.com/assets/6ae32a5354222e5130143fd9"}, {"name": "זר בהפתעה - קלאסי", "desc": "השוזר בוחר את הפרחים הכי טריים של היום ומרכיב זר צבעוני ומשמח בהפתעה. מושלם לשמח מישהו בלי סיבה.", "price": 199.0, "img": "https://imageproxy.wolt.com/assets/6ae8523ed9edf4f739be0957"}, {"name": "זר בהפתעה - גדול", "desc": "השוזר הולך על הפרחים הכי שווים שהגיעו הבוקר ומרכיב זר עשיר, מלא ומרשים בהפתעה. זה הגודל המושלם למתנה - מפנק, צבעוני ונראה מיליון דולר. כל יום הרכב אחר, תמיד הכי טרי והכי משתלם.", "price": 289.0, "img": "https://imageproxy.wolt.com/assets/6ae855e751fdd0fdbcf5fe90"}, {"name": "זר בהפתעה - ענק", "desc": "למי שרוצה להפיל מהרגליים!\nהגרסה הכי מפנקת - השוזר מרכיב זר ענק, עשיר ומטורף מהפרחים הכי מיוחדים ונדירים שיש היום בחנות. נכנסים איתו בדלת וכולם אומרים וואו. ליום הולדת עגול, יום נישואים, או כשפשוט רוצים להגזים באהבה.", "price": 319.0, "img": "https://imageproxy.wolt.com/assets/6ae8603923810598d1b9325f"}, {"name": "זר שדה - זר בהפתעה", "desc": "זר שדה - זר בהפתעה שופע, פראי ומלא אופי, מלוקט ממה שהכי טרי ויפה היום. לא בוחרים, פשוט מקבלים שדה - בכל יום הרכב אחר, למי שאוהב פשטות וטבע.", "price": 199.0, "img": "https://imageproxy.wolt.com/assets/6ae99f505e5bc955a431648a"}]}, {"name": "עציצים 🪴", "items": [{"name": "ניצנית צהובה בכלי חרסינה", "desc": "עציץ מלא פריחה צפופה בצבעים משגעים. מגיע בתוך כלי חרסינה מעוצב.ניצנית זה צמח חזק שלא מתפנק, פורח בלי הפסקה גם בחורף וגם בבית, וכל פעם מחדש מוציא ענפי פריחה חדשים.", "price": 99.0, "img": "https://imageproxy.wolt.com/assets/6ae3474254222e5130144d19"}, {"name": "ניצנית ורודה בכלי חרסינה", "desc": "עציץ ניצנית ורודה מלא בפריחה, מגיע בתוך כלי חרסינה מעוצב. הוורוד שלה עדין, נשי, לא צעקני - בדיוק מה שפותח את הלב.\n\nצמח חזק בטירוף, פורח חודשים, בלי דרמות. השקיה פעם בשבוע ויש לך פינת צבע משמחת על השולחן, במטבח או במשרד.", "price": 99.0, "img": "https://imageproxy.wolt.com/assets/6ae349d6673c6929321ad7e9"}, {"name": "רקפת בכלי חרסינה", "desc": "עציץ רקפת מלא פריחה, עלים ירוקים עם דוגמת לב ופרחים עדינים שמרחפים מעל . מגיעה בתוך כלי חרסינה יוקרתי, מוכנה למתנה.\n\nרקפת אוהבת קור, אוהבת בית, פורחת בלי הפסקה כל החורף. קצת אור, קצת מים קרים, והיא מחזירה אהבה בענק.", "price": 99.0, "img": "https://imageproxy.wolt.com/assets/6ae34b4f063f2f95344b061a"}]}, {"name": "פרחים יבשים 🌷", "items": [{"name": "פמפס במגוון צבעים", "desc": "ורוד, צהוב, סגול, כתום וטבעי", "price": 99.0, "img": "https://wolt-menu-images-cdn.wolt.com/menu-images/shared/ec4f2a36-1973-11ee-b1ac-528dedf2975d__________________.jpg"}]}, {"name": "פרחים בתפזורת 🌻", "items": [{"name": "אלסטרומריה", "desc": "מגיע  טרי מהבוקר, פתוח ורענן - ימלא לך את הבית באושר,  ויפרח לאורך זמן.", "price": 75.0, "img": "https://wolt-menu-images-cdn.wolt.com/menu-images/shared/98fa67c4-1973-11ee-aefd-d6f28202b327________________.jpg"}, {"name": "חרציות", "desc": "מגיע טרי מהבוקר, ומוסיף צבע לבית לאורך זמן.", "price": 75.0, "img": "https://wolt-menu-images-cdn.wolt.com/menu-images/shared/83d0a64c-1973-11ee-a410-12e04e1c76ab_____________.jpg"}, {"name": "שושן צחור", "desc": "שושן צחור לבן ואלגנטי עם ריח משכר שממלא את כל הבית. הפרחים מגיעים סגורים ויפתחו אצלך אחד אחד לפריחה ענקית", "price": 75.0, "img": "https://wolt-menu-images-cdn.wolt.com/menu-images/shared/92992028-1973-11ee-a11d-42f10c2ee195________________.jpg"}, {"name": "ליזיאנטוס", "desc": "ליזיאנטוס, פרח אחד שנותן תחושה של זר שלם. רך, עדין, רומנטי ופשוט יפהפה באגרטל.", "price": 75.0, "img": "https://wolt-menu-images-cdn.wolt.com/menu-images/shared/89c0825c-1973-11ee-ab6b-02b69a28e605________________.jpg"}, {"name": "חמניות", "desc": "צרור שמח ומאיר של חמניות צהובות גדולות. אי אפשר להישאר אדישים אליהן - הן מיד מכניסות אנרגיה טובה ומצב רוח לבית.", "price": 75.0, "img": "https://wolt-menu-images-cdn.wolt.com/menu-images/shared/7c9be602-1973-11ee-a0f2-d6f28202b327_____________.jpg"}, {"name": "ליליות", "desc": "ליליות צבעוניות ומרשימות, הפרחים הכי גדולים ודרמטיים שיש. מגיעות סגורות ויפתחו אצלך לפרחים ענקיים ומלאי נוכחות.", "price": 75.0, "img": "https://wolt-menu-images-cdn.wolt.com/menu-images/shared/8e0e46c8-1973-11ee-aa90-32bb2a3a412a_____________.jpg"}, {"name": "גיבסנית", "desc": "גיבסנית לבנה עדינה, כמו ענן באגרטל. מושלם לבד - רך ורומנטי, או כתוספת שמקפיצה כל זר .", "price": 60.0, "img": "https://wolt-menu-images-cdn.wolt.com/menu-images/shared/7923fd02-1973-11ee-a267-728705da2bc0_______________.jpg"}, {"name": "נוריות", "desc": "צרור חורפי של נוריות עגולות ומתוקות, כמו קטיפה באגרטל. שכבות על שכבות של עלי כותרת שנפתחים לפרח מושלם.\n\nמגיע במגוון צבעים מטריף", "price": 65.0, "img": "https://imageproxy.wolt.com/assets/6798c770db68145dcd767021"}, {"name": "טוליפ", "desc": "צרור אלגנטי ונקי של טוליפים טריים. מינימליסטי, מעוצב, ויפה בצורה לא מתאמצת. הפרח  שכל מעצבת אוהבת.", "price": 120.0, "img": "https://imageproxy.wolt.com/assets/6798c77768839465740a8359"}, {"name": "בבונג", "desc": "צרור  אוורירי ומשמח של פרחי קמומיל לבנים עם מרכז צהוב-שמש. הכי כפרי, הכי טבעי, נראה כמו שדה באגרטל.", "price": 65.0, "img": "https://imageproxy.wolt.com/assets/6798c8b7db1fd457dbd4b48a"}, {"name": "גרברות", "desc": "צרור עליז ושמח של גרברות גדולות ומלאות אור. פרח עגול, צבעוני ובולט - כמו חיוך באגרטל.", "price": 65.0, "img": "https://imageproxy.wolt.com/assets/6798c8a768839465740a8398"}, {"name": "מנטור", "desc": "מנטור ריחני בצבעי קרם, ורוד, סגול ולבן. פרחים קטנים ועדינים שיושבים בצפיפות על גבעול ארוך, כמו סולם של פרחים.", "price": 70.0, "img": "https://imageproxy.wolt.com/assets/6799f02568839465740a9a18"}, {"name": "כלניות", "desc": "צרור שדה של כלניות אדומות, סגולות, ורודות ולבנות. פרח עדין, דקיק ומלא תנועה - כמו ריקוד בשדה.", "price": 65.0, "img": "https://imageproxy.wolt.com/assets/6799f029db68145dcd768691"}]}, {"name": "גלגלי אבל", "items": [{"name": "גלגל אבל", "desc": "גלגל אבל מפרחי גרברות ועלים ירוקים לקישוט", "price": 250.0, "img": "https://imageproxy.wolt.com/assets/6798c7b9db68145dcd767033"}]}], "menu_title": "המוצרים", "services": [], "gallery": [], "order_url": "https://wolt.com/he/isr/yokneam/venue/hilli-flowers"};</script>
+<script>
+(function(){
+const S = window.SITE;
+const esc = t => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const DAYS = ["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
+const hm = m => { m = ((m % 1440) + 1440) % 1440; return String(Math.floor(m/60)).padStart(2,"0") + ":" + String(m%60).padStart(2,"0"); };
+const ICON = {
+  phone:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.12.37 2.33.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>',
+  wa:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>',
+  nav:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 3 3 10.6l7.4 2.9L13.4 21z"/></svg>',
+  bag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8h14l-1 13H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>',
+  menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/></svg>',
+  pics:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m3 16 5-5 5 5 3-3 5 5"/></svg>'
+};
+
+function nowIL(){
+  const p = new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Jerusalem",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
+  const g = t => p.find(x => x.type === t).value;
+  return { d: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday")), m: (+g("hour")) * 60 + (+g("minute")) };
+}
+function status(){
+  const H = S.hours; if (!H) return null;
+  const {d, m} = nowIL();
+  for (const [a,b] of H[d] || []) { const end = b <= a ? b + 1440 : b; if (m >= a && m < end) return {open:true, text:"פתוח עכשיו, עד " + hm(b)}; }
+  for (const [a,b] of H[(d+6)%7] || []) if (b <= a && m < b) return {open:true, text:"פתוח עכשיו, עד " + hm(b)};
+  for (let i = 0; i < 7; i++) {
+    const rs = (H[(d+i)%7] || []).filter(([a]) => i > 0 || a > m).sort((x,y) => x[0]-y[0]);
+    if (rs.length) {
+      const when = i === 0 ? "היום" : i === 1 ? "מחר" : "ביום " + DAYS[(d+i)%7];
+      return {open:false, text:"סגור עכשיו, נפתח " + when + " ב-" + hm(rs[0][0])};
+    }
+  }
+  return null;
+}
+
+const st = status();
+const waLink = S.whatsapp ? "https://wa.me/972" + S.whatsapp.replace(/^0/,"") : "";
+const tel = S.phone ? "tel:" + S.phone.replace(/[^\d+]/g,"") : "";
+const waze = S.lat ? "https://waze.com/ul?ll=" + S.lat + "," + S.lon + "&navigate=yes" : "";
+const gmaps = S.lat ? "https://www.google.com/maps/search/?api=1&query=" + S.lat + "," + S.lon : "";
+let h = "";
+
+h += '<p class="ribbon">אתר הדגמה ש-TOMI הכינו עבור ' + esc(S.name) + '</p>';
+h += '<header class="hero">' + (S.cover ? '<img class="hero__img" src="' + esc(S.cover) + '" alt="" fetchpriority="high">' : '') +
+     '<div class="hero__text">' + (S.logo ? '<img class="hero__logo" src="' + esc(S.logo) + '" alt="">' : '') +
+     '<h1 class="hero__name">' + esc(S.name) + '</h1>' +
+     (S.tagline ? '<p class="hero__tag">' + esc(S.tagline) + '</p>' : '') +
+     (st ? '<p class="status' + (st.open ? ' open' : '') + '">' + esc(st.text) + '</p>' : '') +
+     '</div></header>';
+
+h += '<main class="wrap">';
+const facts = [];
+if (S.rating && S.rating.score) facts.push('<span>דירוג <b>' + esc(S.rating.score) + '</b> ב' + esc(S.rating.src) + (S.rating.count ? ', ' + esc(S.rating.count) + ' מדרגים' : '') + '</span>');
+if (S.address) facts.push('<span>' + esc(S.address) + '</span>');
+if (facts.length) h += '<div class="facts">' + facts.join("") + '</div>';
+if (S.about) h += '<section class="about"><p>' + esc(S.about) + '</p></section>';
+
+if (S.menu && S.menu.length) {
+  h += '<section id="menu"><h2>' + esc(S.menu_title || "התפריט") + '</h2><nav class="chips" aria-label="קטגוריות">' +
+       S.menu.map((c,i) => '<a href="#c' + i + '">' + esc(c.name) + '</a>').join("") + '</nav>';
+  S.menu.forEach((c,i) => {
+    h += '<div class="cat" id="c' + i + '"><h3>' + esc(c.name) + '</h3><ul>';
+    for (const it of c.items) {
+      h += '<li class="item"><div class="item__txt"><div class="item__name">' + esc(it.name) + '</div>' +
+           (it.desc ? '<p class="item__desc">' + esc(it.desc) + '</p>' : '') +
+           '<span class="item__price">' + esc(String(it.price).replace(/\.0+$/,"")) + ' ₪</span></div>' +
+           (it.img ? '<img loading="lazy" src="' + esc(it.img) + '?w=360" alt="' + esc(it.name) + '" onerror="this.remove()">' : '') + '</li>';
+    }
+    h += '</ul></div>';
+  });
+  h += '</section>';
+}
+if (S.services && S.services.length)
+  h += '<section id="services"><h2>הטיפולים שלנו</h2><ul class="services">' + S.services.map(s => '<li>' + esc(s) + '</li>').join("") + '</ul></section>';
+if (S.gallery && S.gallery.length)
+  h += '<section id="gallery"><h2>מהסטודיו</h2><div class="gallery">' + S.gallery.map(g => '<img loading="lazy" src="' + esc(g) + '" alt="" onerror="this.remove()">').join("") + '</div></section>';
+
+if (S.hours) {
+  const today = nowIL().d;
+  h += '<section id="hours"><h2>שעות פתיחה</h2><ul class="hours">' + DAYS.map((name,i) => {
+    const r = S.hours[i] || [];
+    return '<li' + (i === today ? ' class="today"' : '') + '><span>יום ' + name + '</span><span>' +
+      (r.length ? r.map(([a,b]) => hm(a) + "–" + hm(b)).join(", ") : "סגור") + '</span></li>';
+  }).join("") + '</ul></section>';
+}
+if (S.lat) {
+  h += '<section id="where"><h2>איך מגיעים</h2>' + (S.address ? '<p class="addr">' + esc(S.address) + '</p>' : '') +
+       '<iframe class="map" loading="lazy" title="מפה" src="https://maps.google.com/maps?q=' + S.lat + ',' + S.lon + '&z=16&hl=iw&output=embed"></iframe>' +
+       '<div class="links"><a class="btn" href="' + waze + '">' + ICON.nav + 'ניווט ב-Waze</a><a class="btn" href="' + gmaps + '">Google Maps</a></div></section>';
+}
+h += '</main>';
+h += '<footer class="foot"><div>© ' + new Date().getFullYear() + ' ' + esc(S.name) + ', כל הזכויות שמורות</div><div class="by">Website by <b>TOMI</b></div></footer>';
+
+const bar = [];
+if (tel) bar.push('<a href="' + tel + '"' + (S.kind === "beauty" && !waLink ? ' class="main"' : '') + '>' + ICON.phone + 'התקשרו</a>');
+if (waLink) bar.push('<a href="' + waLink + '"' + (S.kind === "beauty" ? ' class="main"' : '') + '>' + ICON.wa + 'וואטסאפ</a>');
+if (S.menu && S.menu.length) bar.push('<a href="#menu">' + ICON.menu + (S.kind === "shop" ? 'מוצרים' : 'תפריט') + '</a>');
+if (S.gallery && S.gallery.length) bar.push('<a href="#gallery">' + ICON.pics + 'תמונות</a>');
+if (waze) bar.push('<a href="' + waze + '">' + ICON.nav + 'ניווט</a>');
+if (S.order_url) bar.push('<a class="main" href="' + esc(S.order_url) + '">' + ICON.bag + 'להזמנה</a>');
+h += '<nav class="bar" aria-label="פעולות מהירות">' + bar.join("") + '</nav>';
+
+document.getElementById("app").innerHTML = h;
+
+// fit the name to the width of the hero
+const nm = document.querySelector(".hero__name");
+function fit(){
+  const cs = getComputedStyle(nm.parentElement);
+  const box = nm.parentElement.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  nm.classList.remove("wrap");
+  let size = Math.min(150, window.innerHeight * 0.16);
+  nm.style.fontSize = size + "px";
+  while (nm.offsetWidth > box && size > 34) { size -= 2; nm.style.fontSize = size + "px"; }
+  if (nm.offsetWidth > box) { nm.classList.add("wrap"); nm.style.fontSize = "40px"; }
+}
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(fit);
+fit(); addEventListener("resize", fit);
+
+// highlight the menu category in view
+const chips = [...document.querySelectorAll(".chips a")];
+if (chips.length && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    chips.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+    const on = chips.find(a => a.classList.contains("on"));
+    if (on) on.scrollIntoView({block:"nearest", inline:"center", behavior:"smooth"});
+  }), {rootMargin:"-30% 0px -60% 0px"});
+  document.querySelectorAll(".cat").forEach(c => io.observe(c));
+}
+})();
+</script>
+</body>
+</html>
