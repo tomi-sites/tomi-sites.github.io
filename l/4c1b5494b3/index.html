@@ -213,7 +213,11 @@ function card(l) {
   }
   if (st === "out") h += '<p class="when">' + OUT[s.s] + (l.deleted ? '. 🗑 האתר נמחק (עבר שבוע). הבוט לא יפנה אליהם שוב.'
                           : '. 🔒 הקישור לאתר נסגר. אם לא תחזיר אותו תוך שבוע, הוא יימחק.') + '</p>';
+  const autoMoved = s.auto && s.auto.t === s.t;          // the bot moved it and Tom hasn't touched it since
+  if (autoMoved) h += '<p class="when">🤖 הבוט העביר לבד: ' + esc(s.auto.why) + '</p>';
   if (st === "replied" || st === "won") h += chatBlock(l, s);
+  else if (autoMoved && chatOf(s).length)              // just the chat, so Tom can check the bot's call
+    h += '<details><summary>הצ\'אט</summary><div class="chat">' + chatOf(s).map(m => '<p class="b ' + (m.w === "me" ? "me" : "them") + '">' + esc(m.x) + '</p>').join("") + '</div></details>';
   if (st === "won" || st === "out" && s.s === "lost")
     h += '<textarea class="note" data-note="' + esc(l.id) + '" placeholder="הערות: מחיר שסגרתם, מה ביקש לשנות… (נשמר לבד)">' + esc(s.note || "") + '</textarea>';
   if (st === "ready") h += '<details><summary>ההודעה</summary><div class="msg">' + esc(l.message) + '</div></details>';
@@ -235,6 +239,8 @@ function card(l) {
   } else if (st === "won") {
     h += '<a class="wa" href="' + esc(waLink(l, false)) + '">לצ\'אט</a><a href="' + esc(l.site) + '" target="_blank" rel="noopener">האתר</a>' +
          '<button class="soft full" data-set="replied" data-id="' + esc(l.id) + '">החזר ל"ענו"</button>';
+  } else if (autoMoved && !l.deleted) {
+    h += '<button class="go full" data-set="replied" data-id="' + esc(l.id) + '">טעות, החזר ל"ענו"</button>';
   } else if (!l.deleted) {
     h += '<button class="full" data-set="' + (s.sentAt ? "sent" : "ready") + '" data-id="' + esc(l.id) + '">החזר ופתח שוב</button>';
   }
