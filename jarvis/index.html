@@ -54,7 +54,11 @@ button{font:inherit;border:0;color:#fff;cursor:pointer}
     <div><button class="round no" id="hang" aria-label="נתק">✆</button><div class="lbl">נתק</div></div>
   </div>
 </div>
-<div id="paired" class="hide"><div class="row"><button class="wide" id="test">📞 שיחת בדיקה: שג'רוויס יתקשר אליי עכשיו</button></div></div>
+<div id="paired" class="hide">
+  <div class="row"><a class="wide" id="dl" href="jarvis.apk" download style="color:#fff;text-decoration:none">1. 📲 הורד את אפליקציית ג'רוויס</a></div>
+  <div class="row"><a class="wide" id="openApp" href="#" style="color:#fff;text-decoration:none;background:#22c55e">2. פתח באפליקציה (מחבר אותה)</a></div>
+  <div class="lbl" style="margin-top:14px">אחרי ההתקנה חזור לדף הזה (או סרוק שוב את הקוד) ולחץ 2.</div>
+</div>
 
 <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script>
@@ -201,7 +205,6 @@ $("decline").onclick = async () => { await send({ t: "decline", call: callId });
 $("callJ").onclick = () => { callId = Math.random().toString(16).slice(2, 12); startCall("back"); };
 $("hang").onclick = async () => { await send({ t: "bye", call: callId }); finish("ניתקת."); };
 $("talk").onclick = () => { misses = 0; listen(); };
-$("test").onclick = async () => { await send({ t: "test_call" }); setState("ג'רוויס יתקשר אליך תוך כמה שניות…"); };
 
 (async () => {
   const h = new URLSearchParams(location.hash.slice(1));
@@ -210,14 +213,18 @@ $("test").onclick = async () => { await send({ t: "test_call" }); setState("ג'�
     history.replaceState(null, "", location.pathname);           // don't leave the key in the address bar
     await setup(h.get("pair"));
     try { await send({ t: "paired" }); } catch (x) { setState("אין חיבור לאינטרנט כרגע. סרוק שוב.", ""); return; }
-    setState("✓ הטלפון מחובר לג'רוויס", ""); say("j", "מעכשיו ג'רוויס יכול להתקשר אליך. כשהוא מתקשר, תקבל התראה מ-ntfy: לחץ עליה ואז על הכפתור הירוק.");
+    setState("✓ הקוד נקלט", ""); say("j", "עכשיו נחבר את האפליקציה: הורד והתקן אותה, ואז לחץ 'פתח באפליקציה'.");
+    $("openApp").href = "jarvis://pair?k=" + encodeURIComponent(h.get("pair"));
     show("paired"); return;
   }
   const k = localStorage.getItem("jv_key");
   if (!k) { setState(""); $("log").innerHTML = '<p class="big">הטלפון עוד לא מחובר לג\'רוויס.<br>סרוק את הקוד שג\'רוויס מציג במחשב.</p>'; return; }
   await setup(k);
   if (h.get("call")) { callId = h.get("call"); setState("ג'רוויס מתקשר…", "ring"); show("incoming"); if (navigator.vibrate) navigator.vibrate([400, 200, 400, 200, 400]); }
-  else { setState("רוצה עדכון? התקשר לג'רוויס", ""); show("callback"); }
+  else {                                                         // no call: offer the app (key already here)
+    setState("רוצה עדכון? התקשר לג'רוויס", ""); show("callback", "paired");
+    $("openApp").href = "jarvis://pair?k=" + encodeURIComponent(k);
+  }
 })();
 </script>
 </body>
