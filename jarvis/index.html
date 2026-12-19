@@ -56,8 +56,9 @@ button{font:inherit;border:0;color:#fff;cursor:pointer}
 </div>
 <div id="paired" class="hide"><div class="row"><button class="wide" id="test">📞 שיחת בדיקה: שג'רוויס יתקשר אליי עכשיו</button></div></div>
 
+<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
 <script>
-const NTFY = "https://ntfy.sh";
+const BROKERS = ["wss://broker.hivemq.com:8884/mqtt", "wss://broker.emqx.io:8084/mqtt"];
 const $ = id => document.getElementById(id);
 const show = (...ids) => ["incoming", "callback", "incall", "paired"].forEach(i => $(i).classList.toggle("hide", !ids.includes(i)));
 const setState = (t, orb) => { $("state").textContent = t || ""; $("orb").className = "orb" + (orb ? " " + orb : ""); };
@@ -65,52 +66,69 @@ const say = (who, text) => { if (!text) return; const p = document.createElement
 
 // ---------- key + topics (same derivation as phone.py)
 const b64u = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), c => c.charCodeAt(0));
-const b64 = buf => { let s = ""; new Uint8Array(buf).forEach(b => s += String.fromCharCode(b)); return btoa(s); };
-const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 let KEY = null, UP = "", DOWN = "";
 async function setup(k) {
   const raw = b64u(k);
   KEY = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["encrypt", "decrypt"]);
   const h = [...new Uint8Array(await crypto.subtle.digest("SHA-256", raw))].map(b => b.toString(16).padStart(2, "0")).join("");
-  UP = "jv" + h.slice(0, 22) + "u"; DOWN = "jv" + h.slice(22, 44) + "d";
+  UP = "jv/" + h.slice(0, 22) + "/u"; DOWN = "jv/" + h.slice(22, 44) + "/d";
 }
-async function enc(obj) {
+// a packet = encrypted [4-byte JSON length][JSON][optional mp3]
+async function pack(obj) {
+  const j = new TextEncoder().encode(JSON.stringify(obj));
+  const plain = new Uint8Array(4 + j.length); new DataView(plain.buffer).setUint32(0, j.length); plain.set(j, 4);
   const iv = crypto.getRandomValues(new Uint8Array(12));
-  const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, KEY, new TextEncoder().encode(JSON.stringify(obj)));
-  const out = new Uint8Array(12 + ct.byteLength); out.set(iv); out.set(new Uint8Array(ct), 12);
-  return b64(out);
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, KEY, plain));
+  const out = new Uint8Array(12 + ct.length); out.set(iv); out.set(ct, 12);
+  return out;
 }
-async function decBytes(u8) { return new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: u8.slice(0, 12) }, KEY, u8.slice(12))); }
-async function decJson(s) { return JSON.parse(new TextDecoder().decode(await decBytes(unb64(s)))); }
+async function unpack(u8) {
+  const raw = new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: u8.slice(0, 12) }, KEY, u8.slice(12)));
+  const n = new DataView(raw.buffer).getUint32(0);
+  return [JSON.parse(new TextDecoder().decode(raw.slice(4, 4 + n))), raw.slice(4 + n)];
+}
+
+// ---------- the link (MQTT over secure websockets; HiveMQ, EMQX as backup)
+let client = null, linkUp = null;
+function connect() {
+  if (linkUp) return linkUp;
+  linkUp = new Promise((resolve, reject) => {
+    let i = 0;
+    const tryNext = () => {
+      if (i >= BROKERS.length) { linkUp = null; return reject(new Error("no broker")); }
+      const c = mqtt.connect(BROKERS[i++], { clientId: "jv-ph-" + Math.random().toString(16).slice(2, 10), connectTimeout: 6000, reconnectPeriod: 2000, clean: true });
+      let ok = false;
+      const fail = setTimeout(() => { if (!ok) { c.end(true); tryNext(); } }, 7000);
+      c.on("connect", () => {
+        if (!ok) { ok = true; clearTimeout(fail); client = c; c.subscribe(DOWN, { qos: 1 }); resolve(c); }
+        else c.subscribe(DOWN, { qos: 1 });                     // after a reconnect
+      });
+      c.on("message", (topic, payload) => { chain = chain.then(() => handle(new Uint8Array(payload))).catch(() => {}); });
+    };
+    tryNext();
+  });
+  return linkUp;
+}
 async function send(obj) {
-  obj.ts = Math.floor(Date.now() / 1000);
-  await fetch(NTFY + "/" + UP, { method: "POST", body: await enc(obj) });
+  obj.ts = Math.floor(Date.now() / 1000); obj.id = Math.random().toString(16).slice(2, 14);
+  const c = await connect();
+  c.publish(UP, await pack(obj), { qos: 1 });
 }
 
 // ---------- listening to Jarvis
-let es = null, callId = "", heardFromJ = false, chain = Promise.resolve(), queue = [], playing = false, ended = false;
+let callId = "", heardFromJ = false, chain = Promise.resolve(), queue = [], playing = false, ended = false;
+const seenIds = new Set();
 const audio = new Audio();
-function subscribe() {
-  if (es) es.close();
-  es = new EventSource(NTFY + "/" + DOWN + "/sse?since=" + (Math.floor(Date.now() / 1000) - 3));
-  es.onmessage = ev => {
-    let e; try { e = JSON.parse(ev.data); } catch (x) { return; }
-    if (e.event !== "message") return;
-    chain = chain.then(() => handle(e)).catch(() => {});      // keep Jarvis's lines in order
-  };
-}
-async function handle(e) {
-  let m; try { m = await decJson(e.message); } catch (x) { return; }
+async function handle(u8) {
+  let m, mp3;
+  try { [m, mp3] = await unpack(u8); } catch (x) { return; }
+  if (m.id) { if (seenIds.has(m.id)) return; seenIds.add(m.id); }        // the PC sends on both brokers
   if (m.t === "paired_ok") { setState("✓ הטלפון מחובר לג'רוויס"); return; }
   if (m.call && callId && m.call !== callId) return;
   if (m.t === "end") { finish("ג'רוויס סיים את השיחה"); return; }
   if (m.t !== "line") return;
   heardFromJ = true;
-  let url = null;
-  if (e.attachment && e.attachment.url) {
-    const buf = new Uint8Array(await (await fetch(e.attachment.url)).arrayBuffer());
-    url = URL.createObjectURL(new Blob([await decBytes(buf)], { type: "audio/mpeg" }));
-  }
+  const url = mp3 && mp3.length ? URL.createObjectURL(new Blob([mp3], { type: "audio/mpeg" })) : null;
   queue.push({ url, text: m.text, last: m.last, end: m.end });
   if (!playing) playNext();
 }
@@ -170,13 +188,13 @@ function unlockAudio() {                                          // the tap its
 async function startCall(kind) {
   unlockAudio(); ended = false; misses = 0;
   show("incall"); setState("מתחבר…", "think");
-  subscribe();
+  try { await connect(); } catch (x) { setState("אין חיבור לאינטרנט כרגע. נסה שוב.", ""); return; }
   await send({ t: kind, call: callId });
   setTimeout(() => { if (!heardFromJ && !ended) setState("ג'רוויס לא עונה. אולי המחשב כבוי או ישן.", ""); }, 30000);
 }
 function finish(text) {
   ended = true; stopListening(); queue = []; try { audio.pause(); } catch (x) {}
-  setState(text, ""); show(); if (es) { es.close(); es = null; }
+  setState(text, ""); show();
 }
 $("answer").onclick = () => startCall("hello");
 $("decline").onclick = async () => { await send({ t: "decline", call: callId }); finish("דחית את השיחה. ג'רוויס ישאיר לך הודעה."); };
@@ -190,8 +208,8 @@ $("test").onclick = async () => { await send({ t: "test_call" }); setState("ג'�
   if (h.get("pair")) {
     localStorage.setItem("jv_key", h.get("pair"));
     history.replaceState(null, "", location.pathname);           // don't leave the key in the address bar
-    await setup(h.get("pair")); subscribe();
-    await send({ t: "paired" });
+    await setup(h.get("pair"));
+    try { await send({ t: "paired" }); } catch (x) { setState("אין חיבור לאינטרנט כרגע. סרוק שוב.", ""); return; }
     setState("✓ הטלפון מחובר לג'רוויס", ""); say("j", "מעכשיו ג'רוויס יכול להתקשר אליך. כשהוא מתקשר, תקבל התראה מ-ntfy: לחץ עליה ואז על הכפתור הירוק.");
     show("paired"); return;
   }
