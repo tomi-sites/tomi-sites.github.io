@@ -182,12 +182,17 @@ function chatBlock(l, s) {
   const stale = s.redo && (!d || s.redo > d.made);
   if (waitingForMe && d && d.for === last.t && !stale) {
     h += '<p class="lbl">הצעת תשובה מהבוט (אפשר לשנות לפני ששולחים):</p><textarea class="draft" data-draft="' + id + '">' + esc(d.text) + '</textarea>' +
-         '<div class="acts"><a class="wa full" href="#" data-reply="' + id + '">שלח את התשובה בוואטסאפ</a>' +
+         '<div class="acts"><button class="wa full" data-pcsend="' + id + '">שלח מהמחשב (הבוט שולח בשבילך)</button>' +
+         '<a class="soft full" href="#" data-reply="' + id + '">או: פתח וואטסאפ ושלח בעצמך</a>' +
          '<button class="soft full" data-redo="' + id + '">תכתוב לי תשובה אחרת</button></div>';
+  } else if (s.send && !s.send.done && !s.send.err) {
+    h += '<p class="lbl">⏳ הבוט שולח את התשובה מהמחשב… (תוך דקה, כשהמחשב דלוק)</p>';
   } else if (waitingForMe) {
     anyWaiting = true;
     h += '<p class="lbl">⏳ הבוט כותב הצעת תשובה… (עד דקה, כשהמחשב דלוק)</p>';
   }
+  if (s.send && s.send.err) h += '<p class="lbl" style="color:#c0392b">⚠️ התשובה האחרונה לא נשלחה מהמחשב (' + esc(s.send.err) + '). אפשר לשלוח בוואטסאפ בעצמך.</p>';
+  else if (s.send && s.send.done) h += '<p class="lbl">✓ נשלח מהמחשב</p>';
   h += '<textarea class="in" data-in="' + id + '" placeholder="' + (chat.length ? "הם כתבו משהו חדש? הדבק כאן" : "מה הם כתבו לך? הדבק כאן את ההודעה שלהם") + '"></textarea>' +
        '<button class="addbtn" data-add="' + id + '">הוסף, והבוט יציע תשובה</button>';
   return h;
@@ -259,7 +264,15 @@ function render() {
 }
 
 document.addEventListener("click", e => {
-  const t = e.target.closest("[data-tab],[data-set],[data-sent],[data-add],[data-reply],[data-redo],#saveTok"); if (!t) return;
+  const t = e.target.closest("[data-tab],[data-set],[data-sent],[data-add],[data-reply],[data-pcsend],[data-redo],#saveTok"); if (!t) return;
+  if (t.dataset.pcsend) {
+    const id = t.dataset.pcsend, x = document.querySelector('[data-draft="' + id + '"]').value.trim();
+    if (!x) return;
+    const now = new Date().toISOString();
+    status[id] = Object.assign({}, status[id] || {}, {send: {x, t: now}});
+    addChat(id, {w: "me", x, t: now});
+    toast("הבוט ישלח את זה מהמחשב תוך דקה"); render(); return;
+  }
   if (t.dataset.add) {
     const id = t.dataset.add, box = document.querySelector('[data-in="' + id + '"]'), x = box.value.trim();
     if (!x) { box.focus(); return; }
