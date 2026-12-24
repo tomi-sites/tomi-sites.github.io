@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>G U | סושי ומטבח אסייתי באור יהודה</title>
+<meta name="description" content="אצלנו תמצאו סושי ומנות אסייתיות, מסביצה וטטאקי טונה אדומה ועד גיוזה ומרק טום יאם. אנחנו ברחוב כרמל 3 באור יהודה, בכשרות בהשגחת הרבנות והמועצה הדתית אור יהודה.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="G U | סושי ומטבח אסייתי באור יהודה">
+<meta property="og:description" content="אצלנו תמצאו סושי ומנות אסייתיות, מסביצה וטטאקי טונה אדומה ועד גיוזה ומרק טום יאם. אנחנו ברחוב כרמל 3 באור יהודה, בכשרות בהשגחת הרבנות והמועצה הדתית אור יהודה.">
+<meta property="og:image" content="https://imageproxy.wolt.com/assets/6ac78806553064589f05608f?w=1200">
+<meta name="theme-color" content="#2A1C13">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Bellefair&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+:root{ --bg:#F1EADB;--ink:#2A1C13;--accent:#B8381A;--second:#6E8B3D;--display:"Secular One",serif;--on-accent:#fff; }
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 "Assistant",system-ui,sans-serif;padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+img{display:block;max-width:100%}
+a{color:inherit}
+ul{list-style:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+.ribbon{background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;text-align:center;padding:7px 16px}
+
+/* hero: the business's own photo, its name set as large as the width allows */
+.hero{position:relative;min-height:74svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--ink);color:#fff;isolation:isolate}
+.hero__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(0,0,0,.82) 0%,rgba(0,0,0,.35) 42%,rgba(0,0,0,0) 72%)}
+.hero__text{width:100%;max-width:980px;margin:0 auto;padding:0 22px 30px}
+.hero__logo{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.85);margin-bottom:14px;background:#fff}
+.hero__name{display:inline-block;font-family:var(--display);font-weight:400;line-height:.98;white-space:nowrap;font-size:64px;letter-spacing:-.005em}
+.hero__name.wrap{white-space:normal}
+.hero__tag{font-size:clamp(18px,4.6vw,22px);line-height:1.4;margin-top:12px;max-width:30ch;color:rgba(255,255,255,.92)}
+.status{display:inline-flex;align-items:center;gap:9px;margin-top:18px;font-weight:700;font-size:15px;padding:7px 14px 7px 16px;border-radius:999px;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.status::before{content:"";width:9px;height:9px;border-radius:50%;background:#C9CDD3}
+.status.open::before{background:#5EE38B;box-shadow:0 0 0 4px rgba(94,227,139,.25)}
+@media (prefers-reduced-motion:no-preference){
+  .hero__img{animation:settle 1.6s cubic-bezier(.2,.7,.2,1) both}
+  .hero__name{animation:rise .9s .15s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes settle{from{transform:scale(1.07)}}
+  @keyframes rise{from{transform:translateY(35%);opacity:0}}
+}
+
+.wrap{max-width:720px;margin:0 auto;padding:0 22px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;padding:20px 0 4px;font-size:15.5px}
+.facts b{color:var(--accent);font-weight:800}
+section{padding:40px 0 8px}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(32px,8.4vw,46px);line-height:1.05;margin-bottom:20px}
+.about p{font-size:clamp(19px,4.8vw,22px);line-height:1.6;max-width:34ch}
+
+/* menu */
+.chips{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:12px 22px;margin:0 -22px 6px;background:var(--bg);scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;text-decoration:none;font-weight:700;font-size:15px;padding:7px 15px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--ink) 30%,transparent);transition:background .2s,color .2s,border-color .2s}
+.chips a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cat{padding-top:18px;scroll-margin-top:64px}
+.cat h3{font-family:var(--display);font-weight:400;font-size:26px;line-height:1.2;color:var(--accent);padding-bottom:6px;border-bottom:3px solid var(--second)}
+.item{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.item__txt{flex:1;min-width:0}
+.item__name{font-weight:800;font-size:17.5px;line-height:1.35}
+.item__desc{font-size:15px;line-height:1.5;color:color-mix(in srgb,var(--ink) 72%,transparent);margin-top:3px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.item__price{display:block;margin-top:6px;font-weight:800;font-size:16px;color:var(--accent)}
+.item img{width:100px;height:100px;flex:none;object-fit:cover;border-radius:16px;background:color-mix(in srgb,var(--second) 30%,var(--bg))}
+
+/* beauty */
+.services{display:flex;flex-wrap:wrap;gap:9px}
+.services li{font-weight:600;font-size:16px;padding:9px 16px;border-radius:999px;background:color-mix(in srgb,var(--accent) 13%,var(--bg));border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;background:color-mix(in srgb,var(--second) 30%,var(--bg))}
+.gallery img:first-child{grid-column:1/-1;aspect-ratio:16/10}
+
+/* hours + location */
+.hours li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent);font-size:16.5px}
+.hours li.today{font-weight:800;color:var(--accent)}
+.hours span:last-child{direction:ltr;unicode-bidi:isolate}
+.addr{font-size:18px;margin-bottom:14px}
+.map{width:100%;height:270px;border:0;border-radius:18px;display:block;background:color-mix(in srgb,var(--second) 25%,var(--bg))}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:15.5px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--ink)}
+
+.foot{text-align:center;font-size:13.5px;padding:48px 22px 28px;color:color-mix(in srgb,var(--ink) 65%,transparent)}
+.foot .by{direction:ltr;margin-top:4px}
+.foot .by b{letter-spacing:.06em}
+
+/* bottom action bar */
+.bar{position:fixed;inset:auto 0 0 0;z-index:10;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--ink)}
+.bar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;border-radius:14px;color:var(--bg);text-decoration:none;font-size:13px;font-weight:700}
+.bar a.main{background:var(--accent);color:var(--on-accent)}
+.bar svg{width:22px;height:22px}
+@media (min-width:760px){
+  .bar{left:50%;right:auto;bottom:16px;transform:translateX(-50%);width:min(560px,92vw);border-radius:22px;padding:8px}
+  .item img{width:120px;height:120px}
+  .gallery{grid-template-columns:1fr 1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>window.SITE = {"kind": "food", "name": "G U", "tagline": "סושי ומטבח אסייתי באור יהודה", "about": "אצלנו תמצאו סושי ומנות אסייתיות, מסביצה וטטאקי טונה אדומה ועד גיוזה ומרק טום יאם. אנחנו ברחוב כרמל 3 באור יהודה, בכשרות בהשגחת הרבנות והמועצה הדתית אור יהודה.", "phone": "0504481476", "whatsapp": "0504481476", "address": "כרמל 3 אור יהודה", "lat": 32.0349249, "lon": 34.859531, "hours": [[[720, 1380]], [[720, 1380]], [[720, 1380]], [[720, 1380]], [[720, 1410]], [[720, 960]], [[1080, 1440]]], "cover": "https://imageproxy.wolt.com/assets/6ac78806553064589f05608f?w=1600", "logo": "https://imageproxy.wolt.com/assets/6ad0bda7b40dc4b1c66eecab?w=200", "rating": {"score": 8.0, "count": 50, "src": "וולט"}, "menu": [{"name": "קטנות", "items": [{"name": "אדממה 🌱 🌾", "desc": "תרמילי פולי סויה מאודים, מוגשים עם מלח ים גס ופלח לימון, מנה טבעונית ולא מכילה גלוטן", "price": 28.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b994"}, {"name": "קימצ׳י 🌱 🌾", "desc": "ירקות כבושים בסגנון יפני מסורתי, מנה טבעונית ולא מכילה גלוטן", "price": 29.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b9a1"}]}, {"name": "ראשונות מהים", "items": [{"name": "סביצה דג לבן", "desc": "נתחי דג לבן בתיבול רוטב יוזו יפני, מוגש מעל טוויל קריספי, מנה פיקנטית", "price": 66.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b9b5"}, {"name": "טטאקי טונה אדומה", "desc": "פרוסות טונה אדומה צרובות קלות בסגנון יפני מסורתי חריף, בתוספת סלט (אצות, מלפפון, גזר וגרידת לימון), מנה חריפה", "price": 67.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b9a6"}, {"name": "קריספי רייס טונה אדומה וסלמון", "desc": "4 מלבני אורז סושי פריכים ומטוגנים, מעוטרים בטרטר ספייסי טונה אדומה וטרטר סלמון, מנה פיקנטית", "price": 59.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b9c7"}]}, {"name": "ראשונות מאסיה", "items": [{"name": "אגרול ירקות  🌱", "desc": "גלילי סיגר פריכים במילוי ירקות, מוגשים לצד רוטב חמוץ מתוק, צמחוני", "price": 52.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b993"}, {"name": "גיוזה ירקות וטופו  🌱", "desc": "4 כיסונים יפניים מסורתיים מאודים מוגשים לצד רוטב סויה ושומשום, צמחוני", "price": 54.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b999"}, {"name": "גיוזה פטריות כמהין  🌱", "desc": "4 כיסונים יפניים מסורתיים מאודים מוגשים לצד רוטב סויה ושומשום, צמחוני", "price": 54.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b99b"}, {"name": "אגרול עוף", "desc": "גלילי סיגר פריכים במילוי עוף וירקות, מוגשים לצד רוטב חמוץ מתוק", "price": 54.0, "img": "https://imageproxy.wolt.com/assets/6ac788609b347278ffbc0a28"}, {"name": "גיוזה עוף", "desc": "4 כיסונים יפניים מסורתיים מאודים מוגשים לצד רוטב סויה ושומשום", "price": 56.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b99a"}, {"name": "גיוזה בקר", "desc": "4 כיסונים יפניים מסורתיים מאודים מוגשים לצד רוטב סויה ושומשום", "price": 56.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b998"}, {"name": "נאמס ירקות  🌱", "desc": "גלילי דף אורז מוזהבים במילוי ירקות, מוגשים לצד עלי חסה טריים, כוסברה, נענע, צ׳ילי אדום ורוטב נאמס צמחוני, מנה צמחונית", "price": 62.0, "img": "https://imageproxy.wolt.com/assets/6ac78c56d62880f77e8c3528"}, {"name": "פופקורן עוף", "desc": "נתחי עוף עסיסיים עטופים בטמפורה פריכה בתיבול רוטב אסייתי חרפרף, מוגשים על מצע חסה רעננה", "price": 62.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b9c2"}, {"name": "נאמס עוף", "desc": "גלילי דף אורז קריספים במילוי עוף וירקות, מוגשים לצד עלי חסה טריים, כוסברה, נענע, טבעות צ׳ילי ורוטב נאמס אסייתי מסורתי", "price": 65.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b9ae"}]}, {"name": "סלטים", "items": [{"name": "סלט וואקמה ומלפפונים 🌱  🌶️", "desc": "רצועות מלפפון, עגבניות שרי, אצות וואקמה ואטריות שעועית שקופות, אבקת וואסבי בתיבול ויניגרט יפני מעודן, מנה חריפה, טבעוני", "price": 49.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b9ba"}, {"name": "סלט שורשים 🌱", "desc": "רצועות גזר, סלק, נבטים סינים, שאלוט קריספי ונענע בתיבול רוטב פונזו הדרי, מעוטר בשומשום לבן שחור, טבעוני", "price": 52.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b9bc"}, {"name": "סלט סום טאם 🌾  🌶️", "desc": "רצועות פפאיה בוסר, שעועית ירוקה, גזר, עגבניות שרי, בוטנים, כוסברה וצ׳ילי אדום חריף ברוטב סום טאם תאילנדי חריף, מנה חריפה, ללא גלוטן", "price": 57.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b9bb"}]}, {"name": "מרקים", "items": [{"name": "מרק אגאדשי טופו 🌱", "desc": "מרק מציר סויה ומירין מוגש עם צנון מגורד, גזר, פטריות, בצל ירוק וקוביות טופו מטוגנות, טבעוני", "price": 36.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b992"}, {"name": "מרק קארי מי  🌶️", "desc": "מרק מציר ירקות עשיר וחלב קוקוס, אטריות ראמן, ביצה רכה, לימון, באקצ׳וי, כוסברה ונבטים, מנה חריפה", "price": 56.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b9c5"}, {"name": "מרק טום יאם  🌶️", "desc": "מרק מציר ירקות וחלב קוקוס, כוסברה קצוצה, טוגארשי, עגבניות שרי, בצל ירוק, פטריות שימאג׳י ואבקת סוכר, מנה חריפה", "price": 58.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b9a3"}, {"name": "מרק סופ דאמפלינג", "desc": "מרק מציר ירקות ועוף, גזר, ליבת בצל ירוק, באקצ׳וי ונבטים סינים, מוגשים עם 3 יחידות כיסוני בקר", "price": 59.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b9b7"}]}, {"name": "ווק", "items": [{"name": "פרייד רייס", "desc": "אורז תאילנדי מוקפץ עם שום, ג׳ינג׳ר, בצל לבן, גזר, שעועית תאילנדית וזוקיני מעוטר בבצל ירוק, (אפשרות בחירה: עוף | טופו)", "price": 68.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b9c4"}, {"name": "קואטרו אסיה", "desc": "אטריות ביצים בשילוב 4 סוגי פטריות (פטריות פורטבלו, פטריות שמפיניון, פטריות שימאג׳י, פטריות נמקו) מוקפצות עם בצל, שום וג׳ינג׳ר ארומטי, מוגש עם כבד עוף עסיסי ( אפשרות בחירה: כבד עוף | ללא תוספת)", "price": 69.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b9c6"}, {"name": "המזרח הרחוק", "desc": "אטריות ביצים, בצל, כרוב, גזר, שעועית תאילנדית, שום, ג׳ינג׳ר ונבטים סינים מוקפצים ברוטב הבית, מוגש בתוספת בוטנים ובצל ירוק, (אפשרות בחירה: עוף | בקר | טופו)", "price": 72.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b99f"}, {"name": "פאד תאי", "desc": "אטריות אורז מוקפצות עם גזר, נטיפי ביצה, כרוב לבן, נבטים סינים ובצל ירוק, מוגש עם כוסברה, בוטנים קלויים, צ׳ילי אדום חריף ופלח לימון, (אפשרות בחירה: עוף | טופו | בקר | סלמון), מנה פיקנטית", "price": 74.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b9c0"}, {"name": "בנגקוק גרין קארי  🌶️", "desc": "אטריות חיטה ירוקות, זוקיני, שעועית ירוקה ונבטים סינים ברוטב קארי ירוק פיקנטי וקרם קוקוס עשיר, מוגש עם בצל שאלוט קריספי ומיקרו בזיליקום, (אפשרות בחירה: עוף | בקר | טופו), מנה חריפה", "price": 78.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b996"}]}, {"name": "עיקריות", "items": [{"name": "שניצל יפני", "desc": "שניצל פריך בציפוי פנקו מוגש עם אורז לבן ופלח לימון לצד קימצ׳י", "price": 86.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b9d0"}, {"name": "דרקון לבן", "desc": "פילה דג לבן עסיסי מונח על מצע של נודלס ירקות חמצמץ, מוגש לצד פלח לימון", "price": 88.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b99d"}, {"name": "וואקאדורי יפני", "desc": "פרגית יפנית צלויה ברוטב צ׳ילי יפני, מוגשת לצד ירקות מוקפצים | אורז תאילנדי, פיקנטי", "price": 89.0, "img": "https://imageproxy.wolt.com/assets/6ac78c56d62880f77e8c3526"}, {"name": "סלמון טוקיו", "desc": "סטייק סלמון מעושן בזיגוג טריאקי עשיר, מוגש על מצע קרם בטטה לצד אורז תאילנדי", "price": 110.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b9bd"}]}, {"name": "סשימי", "items": [{"name": "סשימי סלמון", "desc": "3 נתחים עסיסיים של סשימי סלמון, מוגש לצד רוטב סויה", "price": 49.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b9bf"}, {"name": "סשימי דג לבן", "desc": "3 נתחים עסיסיים של סשימי דג לבן, מוגש לצד רוטב סויה", "price": 52.0, "img": "https://imageproxy.wolt.com/assets/6ac78c56d62880f77e8c352e"}, {"name": "סשימי טונה אדומה", "desc": "3 נתחים עסיסיים של סשימי טונה אדומה, מוגש לצד רוטב סויה", "price": 56.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b9be"}]}, {"name": "ניגירי", "items": [{"name": "ניגירי סלמון", "desc": "2 יחידות נתחי סלמון על מצע אצבע אורז, מוגש לצד רוטב סויה", "price": 38.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b9b3"}, {"name": "ניגירי דג לבן", "desc": "2 יחידות נתחי דג לבן על מצע אצבע אורז, מוגש לצד רוטב סויה", "price": 42.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b9b1"}, {"name": "ניגירי טונה אדומה", "desc": "2 יחידות נתחי טונה אדומה על מצע אצבע אורז, מוגש לצד רוטב סויה", "price": 45.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b9b2"}, {"name": "ניגירי אבוקדו", "desc": "2 יחידות | אצבע אורז סושי מעוטרת באבוקדו", "price": 26.0, "img": "https://imageproxy.wolt.com/assets/6ac790d69b347278ffbc206c"}]}, {"name": "מאקי", "items": [{"name": "מאקי אבוקדו 🌱", "desc": "רול מאקי במעטפת אצת נורי עם אבוקדו, טבעוני", "price": 28.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b9a8"}, {"name": "מאקי סלמון", "desc": "רול מאקי במעטפת אצת נורי עם סלמון נא | אפוי", "price": 32.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b9ab"}, {"name": "מאקי דג לבן", "desc": "רול מאקי במעטפת אצת נורי עם דג לבן", "price": 34.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b9a9"}, {"name": "מאקי טונה אדומה", "desc": "רול מאקי במעטפת אצת נורי עם טונה אדומה", "price": 36.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b9aa"}]}, {"name": "אינסייד אאוט בהרכבה", "items": [{"name": "רול טבעוני בהרכבה 🌱", "desc": "רול טבעוני בהרכבה, (אינסייד אאוט), עד 2 סוגי ירקות לבחירה ברול, בציפוי שומשום קלוי", "price": 50.0, "img": "https://imageproxy.wolt.com/assets/6ac78c56d62880f77e8c353e"}, {"name": "רול דף סויה בהרכבה", "desc": "רול דף סויה בהרכבה, (אינסייד אאוט), עד 2 סוגי ירקות לבחירה ברול, בציפוי שומשום קלוי", "price": 50.0, "img": "https://imageproxy.wolt.com/assets/6ac78c56d62880f77e8c353d"}, {"name": "רול סלמון בהרכבה", "desc": "רול סלמון בהרכבה, (אינסייד אאוט), סלמון ושני סוגי ירקות לבחירה ברול, בציפוי שומשום קלוי", "price": 54.0, "img": "https://imageproxy.wolt.com/assets/6ac78c56d62880f77e8c3540"}, {"name": "רול טונה אדומה בהרכבה", "desc": "רול טונה אדומה בהרכבה, (אינסייד אאוט), טונה אדומה ושני סוגי ירקות לבחירה ברול, בציפוי שומשום קלוי", "price": 59.0, "img": "https://imageproxy.wolt.com/assets/6ac78c56d62880f77e8c353f"}]}, {"name": "סושי ספיישל", "items": [{"name": "סובה רול 🌱", "desc": "בטטה סגולה, מלפפון, אושינקו ואטריות סובה, במעטפת אבוקדו וכרישה, טבעוני", "price": 59.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b9b6"}, {"name": "דרגון סלמון", "desc": "סלמון אפוי | נא, קנפיו ובטטה בציפוי סלמון צרוב, פטריות שיטאקי, שאלוט קריספי וזילוף טריאקי", "price": 68.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b9cb"}, {"name": "סלמון פנקו", "desc": "רול מטוגן בציפוי פנקו פריך במילוי סלמון אפוי, בטטה, אבוקדו וקנפיו, זילוף טריאקי ושומשום שחור", "price": 70.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b9cf"}, {"name": "מינט סלמון", "desc": "ספייסי סלמון, נענע, מלפפון, לימון ואבוקדו בציפוי סלמון טרי, גרידת לימון ושומשום וואסבי", "price": 69.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b9ac"}, {"name": "גולדן בס", "desc": "בס בציפוי פנקו, אבוקדו, צ׳ילי אדום חריף וקנפיו עטוף בנתחי בס צרובים, שערות קאדאיף, עירית, זילוף טריאקי ואיולי סרירצ׳ה", "price": 70.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b9ca"}, {"name": "סאטה סלמון", "desc": "סלמון בציפוי פנקו | סלמון נא, בטטה, שיטאקי, אבוקדו ורוטב בוטנים בציפוי סלמון צרוב ובוטנים קלויים", "price": 70.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b9b4"}, {"name": "רד קראון", "desc": "מלפפון, אבוקדו, גזר במעטפת טוביקו ירוק מוכתר בטרטר ספייסי טונה אדומה, מנה חריפה", "price": 72.0, "img": "https://imageproxy.wolt.com/assets/6ac78c56d62880f77e8c353b"}, {"name": "טונה בזיל", "desc": "טונה אדומה, בזיליקום, מלפפון ואושינקו בציפוי טונה אדומה, מעוטר פרוסות לימון דקיקות ואפונת וואסבי", "price": 76.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b9cd"}, {"name": "בס כמהין", "desc": "בס, כוסברה, מלפפון ובטטה במעטפת בס, איולי כמהין, צ׳ילי אדום ומיקרו כוסברה, מנה חריפה", "price": 78.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b997"}, {"name": "טוביקו ריינבו", "desc": "טונה אדומה, מלפפון, בטטה ואושינקו במעטפת טונה, סלמון ובס מעוטרים בטוביקו", "price": 79.0, "img": "https://imageproxy.wolt.com/assets/6abe2e36989435c00395b9cc"}]}, {"name": "קומבינציות סושי", "items": [{"name": "קומבינציה טבעונית יחיד 🌱", "desc": "סובה רול, מאקי אבוקדו, 2 יחידות ניגירי אבוקדו", "price": 96.0, "img": "https://imageproxy.wolt.com/assets/6ac78c56d62880f77e8c3538"}, {"name": "קומבינצית דגים יחיד", "desc": "רול ספיישל אחד לבחירה, שמונה יחידות מאקי לבחירה, שתי יחידות ניגירי סלמון", "price": 118.0, "img": "https://imageproxy.wolt.com/assets/6ac78c56d62880f77e8c353a"}, {"name": "קומבינצית דגים זוגית", "desc": "שני רולים ספיישל לבחירה, שמונה יחידות מאקי לבחירה, שתי יחידות ניגירי טונה, שתי יחידות סשימי סלמון", "price": 225.0, "img": "https://imageproxy.wolt.com/assets/6ac78c56d62880f77e8c3539"}, {"name": "דרים בוקס 6", "desc": "שישה רולים ספיישל לבחירה", "price": 359.0, "img": "https://imageproxy.wolt.com/assets/6ac78c56d62880f77e8c3523"}, {"name": "דרים בוקס 12", "desc": "12  רולים ספיישל לבחירה", "price": 669.0, "img": "https://imageproxy.wolt.com/assets/6ac78d299b347278ffbc1791"}]}, {"name": "ילדים", "items": [{"name": "נודלס ילדים", "desc": "אטריות ביצים מוקפצות ברוטב טריאקי עם רצועות עוף | קוביות טופו", "price": 50.0, "img": "https://imageproxy.wolt.com/assets/6ac78c56d62880f77e8c3529"}, {"name": "שניצל פנקו ילדים", "desc": "שניצל פריך בציפוי פנקו מוגש לצד אורז לבן", "price": 50.0, "img": "https://imageproxy.wolt.com/assets/6ac78c56d62880f77e8c3541"}, {"name": "פרייד רייס ילדים", "desc": "אורז תאילנדי מוקפץ עם שום, ג׳ינג׳ר, בצל לבן, גזר ושעועית תאילנדית מעוטר בבצל ירוק", "price": 50.0, "img": "https://imageproxy.wolt.com/assets/6ac78c56d62880f77e8c3537"}]}, {"name": "קינוחים", "items": [{"name": "נמסיס שוקולד", "desc": "עוגת שוקולד רותחת לצד גלידה וניל", "price": 52.0, "img": "https://imageproxy.wolt.com/assets/6ac78c56d62880f77e8c352a"}, {"name": "קוקיז קינדר", "desc": "עוגיית קוקיז במילוי קרם קינדר, מוגשת לצד כדור גלידה וניל בזיגוג קרמל מלוח", "price": 52.0, "img": null}]}, {"name": "שונות", "items": [{"name": "תוספת אורז", "desc": "", "price": 14.0, "img": "https://imageproxy.wolt.com/assets/6ac78c56d62880f77e8c3542"}]}, {"name": "פוקה בול", "items": [{"name": "פוקה טבעוני 🌱", "desc": "טופו פריך ופטריות פורטובלו צלויות, על מצע אורז עם אדממה, מלפפון, סלק, פטריות שיטאקי ופרי עונתי, מוגש עם צ׳יפס בטטה, בצל מטוגן, כוסברה, בצל ירוק ובוטנים, ברוטב פונזו יוזו, טבעוני", "price": 59.0, "img": "https://imageproxy.wolt.com/assets/6ac78c56d62880f77e8c3530"}, {"name": "פוקה טונה", "desc": "טרטר טונה אדומה חרפרפה ברוטב ויניגרט אסייתי על מצע אורז עם אדממה, מלפפון, סלק, פטריות שיטאקי ופרי העונה, מעוטר בצ׳יפס בטטה, בצל מטוגן, כוסברה, בצל ירוק ובוטנים", "price": 69.0, "img": "https://imageproxy.wolt.com/assets/6ac78c56d62880f77e8c3532"}, {"name": "פוקה סלמון צלוי", "desc": "סלמון צלוי בתנור בזיגוג סויה אסייתי, על מצע אורז עם אדממה, מלפפון, סלק, פטריות שיטאקי ופרי עונתי, מוגש עם צ׳יפס בטטה, בצל מטוגן, כוסברה, בצל ירוק ובוטנים, ברוטב פונזו יוזו", "price": 69.0, "img": "https://imageproxy.wolt.com/assets/6ac78c56d62880f77e8c3534"}, {"name": "פוקה בקר קארי", "desc": "בקר טחון מתובל בקארי אסייתי, על מצע אורז עם אדממה, מלפפון, סלק, פטריות שיטאקי ופרי עונתי, מוגש עם צ׳יפס בטטה, בצל מטוגן, כוסברה, בצל ירוק ובוטנים, ברוטב טריאקי", "price": 69.0, "img": "https://imageproxy.wolt.com/assets/6ac78c56d62880f77e8c352f"}, {"name": "פוקה טונה וסלמון", "desc": "טרטר טונה אדומה חרפרפה וטרטר סלמון ברוטב ויניגרט אסייתי על מצע אורז עם אדממה, מלפפון, סלק, פטריות שיטאקי, ופרי העונה, מעוטר בצ׳יפס בטטה, בצל מטוגן, כוסברה, בצל ירוק ובוטנים", "price": 70.0, "img": "https://imageproxy.wolt.com/assets/6ac78c56d62880f77e8c3531"}, {"name": "פוקה סלמון יוזו", "desc": "טרטר סלמון בתיבול יוזו ובצל ירוק על מצע אורז עם אדממה, מלפפון, סלק, פטריות שיטאקי, ופרי העונה, מעוטר בצ׳יפס בטטה, בצל מטוגן, כוסברה, בצל ירוק ובוטנים", "price": 70.0, "img": "https://imageproxy.wolt.com/assets/6ac78c56d62880f77e8c3533"}, {"name": "פוקה פרגית", "desc": "פרגית צלויה על הגריל בזיגוג צ׳ילי אסייתי, על מצע אורז עם אדממה, מלפפון, סלק, פטריות שיטאקי ופרי עונתי, מוגש עם צ׳יפס בטטה, בצל מטוגן, כוסברה, בצל ירוק ובוטנים, ברוטב ספייסי טריאקי", "price": 70.0, "img": "https://imageproxy.wolt.com/assets/6ac78c56d62880f77e8c3535"}, {"name": "עסקית פוקה בול", "desc": "עסקית פוקה בול ב75 שקלים", "price": 75.0, "img": "https://imageproxy.wolt.com/assets/6ac78d64553064589f056a45"}]}, {"name": "סושי ראפ", "items": [{"name": "גולדן גארדן", "desc": "דף אורז מגולגל בטופו פריך, בטטה בפנקו, חסה, פטריות שיטאקי, בצל שאלוט קריספי, בוטנים ואיולי קארי, צמחוני", "price": 59.0, "img": "https://imageproxy.wolt.com/assets/6ac78c56d62880f77e8c3521"}, {"name": "גולדן קאטסו", "desc": "דף אורז מגולגל בחזה עוף בפנקו, כרוב סגול, בצל ירוק, כוסברה וצ׳יפס בטטה, רוטב פיוזן קארי וספייסי מיונז", "price": 67.0, "img": "https://imageproxy.wolt.com/assets/6ac78c56d62880f77e8c3522"}, {"name": "הרמוניית הסלמון", "desc": "דף אורז מגולגל בטרטר סלמון ברוטב אסייתי, תפוח עץ, מלפפון, סלק, צ׳יפס בטטה, בצל שאלוט קריספי, חסה, אבוקדו, שקדים וזיגוג טריאקי", "price": 68.0, "img": "https://imageproxy.wolt.com/assets/6ac78c56d62880f77e8c3525"}, {"name": "טוקיו פרש", "desc": "דף אורז מגולגל בסלמון אפוי, גזר, סלק טרי, כוסברה, חסה, בוטנים וספייסי מיונז (אפשרות בחירה סלמון אפוי | נא)", "price": 68.0, "img": "https://imageproxy.wolt.com/assets/6ac78c56d62880f77e8c3527"}, {"name": "סמוראי אדום", "desc": "דף אורז מגולגל בטרטר טונה אדומה, כרוב אדום, מלפפון, כוסברה, צ׳יפס בטטה במעטפת שומשום שחור", "price": 69.0, "img": "https://imageproxy.wolt.com/assets/6ac78c56d62880f77e8c352d"}, {"name": "סלמון רויאל", "desc": "דף אורז מגולגל בסלמון בפנקו וטרטר סלמון, מלפפון, אבוקדו, סלק, חסה, ספייסי מיונז ורוטב טריאקי (אפשרות בחירה סלמון נא | פנקו, טרטר סלמון | סלמון אפוי)", "price": 70.0, "img": "https://imageproxy.wolt.com/assets/6ac78c56d62880f77e8c352c"}, {"name": "עסקית סושי ראפ", "desc": "עסקית סושי ראפ ב75 שקלים", "price": 75.0, "img": "https://imageproxy.wolt.com/assets/6ac78f00553064589f056f27"}]}, {"name": "עיקריות", "items": [{"name": "סאטה יקיטורי", "desc": "3 שיפודי פרגית ברוטב סאטה מסורתי, מוגש על מצע אורז תאילנדי", "price": 79.0, "img": "https://imageproxy.wolt.com/assets/6ac78c56d62880f77e8c352b"}]}, {"name": "בירות", "items": [{"name": "קורונה | זכוכית | 330 מ״ל", "desc": "", "price": 29.0, "img": "https://wolt-menu-images-cdn.wolt.com/menu-images/627796d0f276b9d403f31f5d/7f38422a-dce3-11ec-9d7f-ee13eedbdc42_______.jpeg?overlay=isr-softalcohol"}, {"name": "לאו | זכוכית | 330 מ״ל", "desc": "", "price": 30.0, "img": "https://image-resizer-proxy.development.dev.woltapi.com/wolt-dev-development-restaurant-api-menu-images/menu-images/5fbe3d6b40ccbfedccfd71a0/705f5a58-f8ec-11eb-8785-6eb8ab816b95_________.jpeg?overlay=isr-softalcohol"}, {"name": "הוגארדן | זכוכית | 330 מ״ל", "desc": "", "price": 31.0, "img": "https://wolt-menu-images-cdn.wolt.com/menu-images/627796d0f276b9d403f31f5d/fc786026-d694-11ec-bede-0e41e2b555d0_377117ea_f8ec_11eb_9c89_6eb8ab816b95_hoegaarden.jpeg?overlay=isr-softalcohol"}]}, {"name": "בקבוקי יין", "items": [{"name": "בקבוק ירושלים קולומברד- סוביניון בלאן", "desc": "", "price": 150.0, "img": "https://imageproxy.wolt.com/assets/6ac78c56d62880f77e8c3519?overlay=isr-softalcohol"}, {"name": "בקבוק קאווה", "desc": "", "price": 159.0, "img": "https://imageproxy.wolt.com/assets/6ac78c56d62880f77e8c351c?overlay=isr-softalcohol"}, {"name": "בקבוק ריזלינג טו וואץ", "desc": "", "price": 205.0, "img": "https://imageproxy.wolt.com/assets/6ac78c56d62880f77e8c351d?overlay=isr-softalcohol"}, {"name": "בקבוק פטיט סירה אדום", "desc": "", "price": 182.0, "img": "https://imageproxy.wolt.com/assets/6ac78c56d62880f77e8c351b?overlay=isr-softalcohol"}, {"name": "בקבוק תל שיפון לבן", "desc": "", "price": 230.0, "img": "https://imageproxy.wolt.com/assets/6ac78c56d62880f77e8c3520?overlay=isr-softalcohol"}, {"name": "בקבוק תל שיפון אדום", "desc": "", "price": 236.0, "img": "https://imageproxy.wolt.com/assets/6ac78c56d62880f77e8c351f?overlay=isr-softalcohol"}, {"name": "בקבוק שאבלי", "desc": "", "price": 215.0, "img": "https://imageproxy.wolt.com/assets/6ac78c56d62880f77e8c351e?overlay=isr-softalcohol"}, {"name": "בקבוק הר עמשא אדום", "desc": "", "price": 232.0, "img": "https://imageproxy.wolt.com/assets/6ac78c56d62880f77e8c3518?overlay=isr-softalcohol"}, {"name": "בקבוק יתיר הר עמשא לבן", "desc": "", "price": 223.0, "img": "https://imageproxy.wolt.com/assets/6ac78c56d62880f77e8c351a?overlay=isr-softalcohol"}]}, {"name": "שתייה קלה", "items": [{"name": "סודה לאו", "desc": "", "price": 14.0, "img": "https://imageproxy.wolt.com/assets/6ad604a5ca9623fea3fd4989"}, {"name": "קוקה קולהו | זכוכית", "desc": "", "price": 14.0, "img": "https://imageproxy.wolt.com/assets/6ad604e0ca9623fea3fd49b8"}, {"name": "קולה זירו | זכוכית", "desc": "", "price": 14.0, "img": "https://imageproxy.wolt.com/assets/6ad60504a0d06362449c72d0"}, {"name": "ספרייט | זכוכית", "desc": "", "price": 14.0, "img": "https://imageproxy.wolt.com/assets/6ad60541ca9623fea3fd49f1"}, {"name": "ספרייט זירו | זכוכית", "desc": "", "price": 14.0, "img": "https://imageproxy.wolt.com/assets/6ad60535ca9623fea3fd49ee"}, {"name": "פריגת ענבים | זכוכית | 330 מ״ל", "desc": "", "price": 14.0, "img": "https://image-resizer-proxy.development.dev.woltapi.com/wolt-dev-development-restaurant-api-menu-images/menu-images/5fbe3d6b40ccbfedccfd71a0/05bccf94-f8e9-11eb-ae94-c268f97193e5_52887_labels_mashkal_2020_grape_330ml_wolt_1440x810.jpeg"}, {"name": "פיוזטי אפרסק | פלסטיק | 500 מ״ל", "desc": "", "price": 14.0, "img": "https://imageproxy.wolt.com/assets/6ad60580ca9623fea3fd49ff"}, {"name": "מים מינרלים נביעות | זכוכית | 750 מ״ל", "desc": "", "price": 18.0, "img": "https://imageproxy.wolt.com/assets/6ad605c4ca9623fea3fd4a11"}]}], "menu_title": "התפריט", "services": [], "gallery": [], "order_url": "https://wolt.com/he/isr/petah-tikva/restaurant/g-u"};</script>
+<script>
+(function(){
+const S = window.SITE;
+const esc = t => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const DAYS = ["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
+const hm = m => { m = ((m % 1440) + 1440) % 1440; return String(Math.floor(m/60)).padStart(2,"0") + ":" + String(m%60).padStart(2,"0"); };
+const ICON = {
+  phone:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.12.37 2.33.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>',
+  wa:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>',
+  nav:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 3 3 10.6l7.4 2.9L13.4 21z"/></svg>',
+  bag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8h14l-1 13H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>',
+  menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/></svg>',
+  pics:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m3 16 5-5 5 5 3-3 5 5"/></svg>'
+};
+
+function nowIL(){
+  const p = new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Jerusalem",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
+  const g = t => p.find(x => x.type === t).value;
+  return { d: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday")), m: (+g("hour")) * 60 + (+g("minute")) };
+}
+function status(){
+  const H = S.hours; if (!H) return null;
+  const {d, m} = nowIL();
+  for (const [a,b] of H[d] || []) { const end = b <= a ? b + 1440 : b; if (m >= a && m < end) return {open:true, text:"פתוח עכשיו, עד " + hm(b)}; }
+  for (const [a,b] of H[(d+6)%7] || []) if (b <= a && m < b) return {open:true, text:"פתוח עכשיו, עד " + hm(b)};
+  for (let i = 0; i < 7; i++) {
+    const rs = (H[(d+i)%7] || []).filter(([a]) => i > 0 || a > m).sort((x,y) => x[0]-y[0]);
+    if (rs.length) {
+      const when = i === 0 ? "היום" : i === 1 ? "מחר" : "ביום " + DAYS[(d+i)%7];
+      return {open:false, text:"סגור עכשיו, נפתח " + when + " ב-" + hm(rs[0][0])};
+    }
+  }
+  return null;
+}
+
+const st = status();
+const waLink = S.whatsapp ? "https://wa.me/972" + S.whatsapp.replace(/^0/,"") : "";
+const tel = S.phone ? "tel:" + S.phone.replace(/[^\d+]/g,"") : "";
+const waze = S.lat ? "https://waze.com/ul?ll=" + S.lat + "," + S.lon + "&navigate=yes" : "";
+const gmaps = S.lat ? "https://www.google.com/maps/search/?api=1&query=" + S.lat + "," + S.lon : "";
+let h = "";
+
+h += '<p class="ribbon">אתר הדגמה ש-TOMI הכינו עבור ' + esc(S.name) + '</p>';
+h += '<header class="hero">' + (S.cover ? '<img class="hero__img" src="' + esc(S.cover) + '" alt="" fetchpriority="high">' : '') +
+     '<div class="hero__text">' + (S.logo ? '<img class="hero__logo" src="' + esc(S.logo) + '" alt="">' : '') +
+     '<h1 class="hero__name">' + esc(S.name) + '</h1>' +
+     (S.tagline ? '<p class="hero__tag">' + esc(S.tagline) + '</p>' : '') +
+     (st ? '<p class="status' + (st.open ? ' open' : '') + '">' + esc(st.text) + '</p>' : '') +
+     '</div></header>';
+
+h += '<main class="wrap">';
+const facts = [];
+if (S.rating && S.rating.score) facts.push('<span>דירוג <b>' + esc(S.rating.score) + '</b> ב' + esc(S.rating.src) + (S.rating.count ? ', ' + esc(S.rating.count) + ' מדרגים' : '') + '</span>');
+if (S.address) facts.push('<span>' + esc(S.address) + '</span>');
+if (facts.length) h += '<div class="facts">' + facts.join("") + '</div>';
+if (S.about) h += '<section class="about"><p>' + esc(S.about) + '</p></section>';
+
+if (S.menu && S.menu.length) {
+  h += '<section id="menu"><h2>' + esc(S.menu_title || "התפריט") + '</h2><nav class="chips" aria-label="קטגוריות">' +
+       S.menu.map((c,i) => '<a href="#c' + i + '">' + esc(c.name) + '</a>').join("") + '</nav>';
+  S.menu.forEach((c,i) => {
+    h += '<div class="cat" id="c' + i + '"><h3>' + esc(c.name) + '</h3><ul>';
+    for (const it of c.items) {
+      h += '<li class="item"><div class="item__txt"><div class="item__name">' + esc(it.name) + '</div>' +
+           (it.desc ? '<p class="item__desc">' + esc(it.desc) + '</p>' : '') +
+           '<span class="item__price">' + esc(String(it.price).replace(/\.0+$/,"")) + ' ₪</span></div>' +
+           (it.img ? '<img loading="lazy" src="' + esc(it.img) + '?w=360" alt="' + esc(it.name) + '" onerror="this.remove()">' : '') + '</li>';
+    }
+    h += '</ul></div>';
+  });
+  h += '</section>';
+}
+if (S.services && S.services.length)
+  h += '<section id="services"><h2>הטיפולים שלנו</h2><ul class="services">' + S.services.map(s => '<li>' + esc(s) + '</li>').join("") + '</ul></section>';
+if (S.gallery && S.gallery.length)
+  h += '<section id="gallery"><h2>מהסטודיו</h2><div class="gallery">' + S.gallery.map(g => '<img loading="lazy" src="' + esc(g) + '" alt="" onerror="this.remove()">').join("") + '</div></section>';
+
+if (S.hours) {
+  const today = nowIL().d;
+  h += '<section id="hours"><h2>שעות פתיחה</h2><ul class="hours">' + DAYS.map((name,i) => {
+    const r = S.hours[i] || [];
+    return '<li' + (i === today ? ' class="today"' : '') + '><span>יום ' + name + '</span><span>' +
+      (r.length ? r.map(([a,b]) => hm(a) + "–" + hm(b)).join(", ") : "סגור") + '</span></li>';
+  }).join("") + '</ul></section>';
+}
+if (S.lat) {
+  h += '<section id="where"><h2>איך מגיעים</h2>' + (S.address ? '<p class="addr">' + esc(S.address) + '</p>' : '') +
+       '<iframe class="map" loading="lazy" title="מפה" src="https://maps.google.com/maps?q=' + S.lat + ',' + S.lon + '&z=16&hl=iw&output=embed"></iframe>' +
+       '<div class="links"><a class="btn" href="' + waze + '">' + ICON.nav + 'ניווט ב-Waze</a><a class="btn" href="' + gmaps + '">Google Maps</a></div></section>';
+}
+h += '</main>';
+h += '<footer class="foot"><div>© ' + new Date().getFullYear() + ' ' + esc(S.name) + ', כל הזכויות שמורות</div><div class="by">Website by <b>TOMI</b></div></footer>';
+
+const bar = [];
+if (tel) bar.push('<a href="' + tel + '"' + (S.kind === "beauty" && !waLink ? ' class="main"' : '') + '>' + ICON.phone + 'התקשרו</a>');
+if (waLink) bar.push('<a href="' + waLink + '"' + (S.kind === "beauty" ? ' class="main"' : '') + '>' + ICON.wa + 'וואטסאפ</a>');
+if (S.menu && S.menu.length) bar.push('<a href="#menu">' + ICON.menu + (S.kind === "shop" ? 'מוצרים' : 'תפריט') + '</a>');
+if (S.gallery && S.gallery.length) bar.push('<a href="#gallery">' + ICON.pics + 'תמונות</a>');
+if (waze) bar.push('<a href="' + waze + '">' + ICON.nav + 'ניווט</a>');
+if (S.order_url) bar.push('<a class="main" href="' + esc(S.order_url) + '">' + ICON.bag + 'להזמנה</a>');
+h += '<nav class="bar" aria-label="פעולות מהירות">' + bar.join("") + '</nav>';
+
+document.getElementById("app").innerHTML = h;
+
+// fit the name to the width of the hero
+const nm = document.querySelector(".hero__name");
+function fit(){
+  const cs = getComputedStyle(nm.parentElement);
+  const box = nm.parentElement.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  nm.classList.remove("wrap");
+  let size = Math.min(150, window.innerHeight * 0.16);
+  nm.style.fontSize = size + "px";
+  while (nm.offsetWidth > box && size > 34) { size -= 2; nm.style.fontSize = size + "px"; }
+  if (nm.offsetWidth > box) { nm.classList.add("wrap"); nm.style.fontSize = "40px"; }
+}
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(fit);
+fit(); addEventListener("resize", fit);
+
+// highlight the menu category in view
+const chips = [...document.querySelectorAll(".chips a")];
+if (chips.length && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    chips.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+    const on = chips.find(a => a.classList.contains("on"));
+    if (on) on.scrollIntoView({block:"nearest", inline:"center", behavior:"smooth"});
+  }), {rootMargin:"-30% 0px -60% 0px"});
+  document.querySelectorAll(".cat").forEach(c => io.observe(c));
+}
+})();
+</script>
+</body>
+</html>
