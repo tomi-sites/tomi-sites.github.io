@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BMW M4 Competition</title>
+<meta name="description" content="BMW M4 Competition Coupé עם M xDrive: עיצוב, מנוע, נתונים ותמונות.">
+<meta name="theme-color" content="#07090d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307090d'/%3E%3Cpath d='M9 7h4L9 25H5z' fill='%235bb8f0'/%3E%3Cpath d='M17 7h4l-4 18h-4z' fill='%232450a4'/%3E%3Cpath d='M25 7h4l-4 18h-4z' fill='%23e7222e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://thumb.wikimedia.org">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&family=Saira:ital,wght@1,500;1,700;1,800&display=swap" rel="stylesheet">
+<script>
+document.documentElement.classList.add('js');
+/* אם תמונה לא נטענת מהכתובת הראשית, עוברים לכתובת החלופית של ויקישיתוף */
+document.addEventListener('error', function (e) {
+  var im = e.target;
+  if (!im || im.tagName !== 'IMG') return;
+  var file = im.getAttribute('data-file');
+  if (file && !im.dataset.retried) {
+    im.dataset.retried = '1';
+    var pic = im.parentNode;
+    if (pic && pic.tagName === 'PICTURE') pic.querySelectorAll('source').forEach(function (s) { s.remove(); });
+    im.src = 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(file) + '?width=1280';
+  } else {
+    im.classList.add('failed');
+  }
+}, true);
+</script>
+<style>
+:root{
+  --bg:#07090d; --bg2:#0c1016; --line:rgba(214,228,244,.13);
+  --text:#eef2f6; --muted:#a1acb9;
+  --m1:#5bb8f0; --m2:#2450a4; --m3:#e7222e;
+  --pad:clamp(20px,5.5vw,88px);
+  --num:"Saira","Heebo",sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Heebo",system-ui,sans-serif;font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
+h1,h2,h3,p,dl,dd,figure{margin:0}
+img{display:block;max-width:100%}
+img.failed{visibility:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--m1);outline-offset:4px;border-radius:4px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.wrap{max-width:1360px;margin-inline:auto;padding-inline:var(--pad)}
+section{scroll-margin-top:24px}
+
+/* פס M */
+.stripes{display:inline-flex;gap:5px;transform:skewX(-14deg);direction:ltr}
+.stripes i{display:block;width:9px;height:34px}
+.stripes i:nth-child(1){background:var(--m1)}
+.stripes i:nth-child(2){background:var(--m2)}
+.stripes i:nth-child(3){background:var(--m3)}
+
+.progress{position:fixed;inset:0 0 auto 0;height:3px;z-index:20;transform-origin:right;transform:scaleX(0);background:linear-gradient(to left,var(--m1) 0 33.3%,var(--m2) 33.3% 66.6%,var(--m3) 66.6%)}
+
+/* ---------- פתיחה ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+.hero-img{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#12161c}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;filter:brightness(.8) contrast(1.1) saturate(.9);will-change:transform}
+.hero-img picture{display:block;width:100%;height:100%}
+.js .hero-img picture{animation:heroIn 2s var(--ease) both}
+@keyframes heroIn{from{transform:scale(1.09);opacity:0}to{transform:none;opacity:1}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:
+  linear-gradient(to bottom,rgba(7,9,13,.72),transparent 24%),
+  linear-gradient(to top,var(--bg) 0,rgba(7,9,13,.55) 20%,transparent 46%),
+  radial-gradient(90% 90% at 100% 100%,rgba(7,9,13,.92),rgba(7,9,13,.55) 42%,transparent 68%)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:max(22px,env(safe-area-inset-top)) var(--pad) 0}
+.top .brand{font-family:var(--num);font-weight:700;font-style:italic;font-size:21px;text-decoration:none;display:flex;align-items:center;gap:12px;direction:ltr}
+.top .brand .stripes i{width:5px;height:19px}
+.top .brand .stripes{gap:3px}
+.top nav{display:flex;gap:30px;font-size:15px;font-weight:500}
+.top nav a{text-decoration:none;padding:8px 0;border-bottom:2px solid transparent;transition:border-color .25s}
+.top nav a:hover{border-color:var(--m1)}
+.hero-copy{margin-top:auto;padding:0 var(--pad) clamp(36px,6vh,72px);max-width:760px}
+.hero h1{font-family:var(--num);font-style:italic;font-weight:800;line-height:.8;font-size:clamp(120px,14vw,236px);direction:ltr;text-align:right;margin-right:-.03em}
+.hero h1 small{display:block;font-size:.155em;font-weight:500;line-height:1.2;margin-bottom:.35em}
+.hero-copy p{font-size:clamp(19px,1.7vw,25px);line-height:1.5;max-width:23em;margin-top:26px;text-wrap:balance}
+.credit{font-size:12.5px;color:var(--muted);line-height:1.6}
+.credit a{text-underline-offset:3px;text-decoration-color:rgba(161,172,185,.45)}
+.hero .credit{margin-top:22px}
+.js .hero-copy>*{animation:rise 1s var(--ease) both}
+.js .hero-copy>*:nth-child(2){animation-delay:.3s}
+.js .hero-copy>*:nth-child(1){animation-delay:.15s}
+.js .hero-copy>*:nth-child(3){animation-delay:.5s}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+
+/* ---------- חשיפה בגלילה ---------- */
+.js .rv{opacity:0;transform:translateY(32px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .rv.on{opacity:1;transform:none}
+.js .wipe{clip-path:inset(0 0 0 100%);transition:clip-path 1.2s var(--ease)}
+.js .wipe.on{clip-path:inset(0)}
+
+/* ---------- מספרים ---------- */
+.stats{padding-block:clamp(72px,10vw,150px) clamp(64px,8vw,120px)}
+.stats-row{display:grid;grid-template-columns:1.25fr 1fr 1fr}
+.stat{padding-inline:clamp(20px,3vw,48px);border-right:1px solid var(--line)}
+.stat:first-child{padding-right:0;border-right:0}
+.stat .n{font-family:var(--num);font-style:italic;font-weight:700;font-size:clamp(84px,10.4vw,168px);line-height:.95;font-variant-numeric:tabular-nums;direction:ltr;text-align:right}
+.stat h3{font-size:20px;font-weight:700;margin-top:14px}
+.stat p{color:var(--muted);font-size:16px;max-width:19em}
+.stat .bar{height:4px;margin-top:22px;transform-origin:right;transition:transform 1.8s var(--ease)}
+.stat:nth-child(1) .bar{background:var(--m1)}
+.stat:nth-child(2) .bar{background:var(--m2)}
+.stat:nth-child(3) .bar{background:var(--m3)}
+.js .stat .bar{transform:scaleX(0)}
+.js .stat.on .bar{transform:none}
+
+/* ---------- שיגור ---------- */
+.launch{background:var(--bg2);border-block:1px solid var(--line)}
+.launch .wrap{display:grid;grid-template-columns:1fr minmax(300px,520px);gap:clamp(32px,6vw,100px);align-items:center;padding-block:clamp(56px,7vw,104px)}
+h2{font-size:clamp(36px,4.7vw,70px);font-weight:900;line-height:1.08;letter-spacing:-.022em;text-wrap:balance}
+.lead{font-size:clamp(18px,1.4vw,20px);color:#c9d2dc;max-width:33em;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:12px;margin-top:32px;min-height:56px;padding:0 30px;background:var(--text);color:#07090d;font-weight:700;font-size:18px;border-radius:4px;transition:background .25s,transform .15s}
+.btn:hover{background:var(--m1)}
+.btn:active{transform:scale(.97)}
+.btn[disabled]{background:#2a323d;color:#c9d2dc;cursor:default}
+.btn svg{width:20px;height:20px}
+.gauge{position:relative;direction:ltr}
+.gauge svg{width:100%;display:block}
+.gauge .read{position:absolute;inset:27% 0 auto;text-align:center;font-family:var(--num);font-style:italic}
+.gauge .read b{display:block;font-size:clamp(84px,9vw,132px);font-weight:800;line-height:.95;font-variant-numeric:tabular-nums}
+.gauge .read span{font-family:"Heebo",sans-serif;font-style:normal;color:var(--muted);font-size:16px}
+.gauge .time{position:absolute;inset:auto 0 2%;text-align:center;font-family:var(--num);font-style:italic;font-weight:700;font-size:28px;font-variant-numeric:tabular-nums}
+.fine{font-size:13.5px;color:var(--muted);margin-top:16px}
+
+/* ---------- עיצוב ---------- */
+.design{padding-top:clamp(80px,10vw,160px)}
+.design-head{display:grid;grid-template-columns:1.1fr 1fr;gap:24px clamp(32px,6vw,100px);align-items:end}
+.design-head .lead{margin-top:0}
+.wide{margin-top:clamp(36px,5vw,72px);position:relative}
+.wide img{width:100%;height:auto;aspect-ratio:1280/677;object-fit:cover;filter:contrast(1.05) brightness(.94)}
+.cap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 24px;padding-top:12px}
+.details{display:grid;grid-template-columns:repeat(4,1fr);gap:36px clamp(24px,3vw,52px);margin-top:clamp(36px,4vw,60px)}
+.details h3{font-size:20px;font-weight:700;line-height:1.35}
+.details p{color:var(--muted);font-size:16px;margin-top:6px}
+
+/* ---------- מנוע ---------- */
+.engine{padding-block:clamp(88px,11vw,176px)}
+.engine .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);align-items:center}
+.cyl{direction:ltr;width:100%;display:block}
+.pist{animation:pist 1.5s ease-in-out infinite}
+.fire{opacity:0;animation:fire 3s linear infinite}
+@keyframes pist{0%,100%{transform:translateY(0)}50%{transform:translateY(92px)}}
+@keyframes fire{0%{opacity:1}20%,100%{opacity:0}}
+.paused .pist,.paused .fire{animation-play-state:paused}
+.facts{margin-top:34px;border-top:1px solid var(--line)}
+.facts div{display:grid;grid-template-columns:8.2em 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.facts dt{font-weight:700}
+.facts dd{color:#c0cad5}
+
+/* ---------- נהיגה ---------- */
+.drive{position:relative;isolation:isolate}
+.drive-img{position:relative;height:min(78vh,820px);overflow:hidden}
+.drive-img img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;filter:brightness(.8) contrast(1.06)}
+.drive-img::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 2%,rgba(7,9,13,.5) 34%,transparent 62%),linear-gradient(to bottom,var(--bg),transparent 24%)}
+.drive-body{margin-top:-130px;position:relative;z-index:1}
+.drive-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,100px);margin-top:8px;align-items:start}
+.modes{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:clamp(20px,2.4vw,34px)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line);direction:ltr}
+.tabs button{min-height:52px;padding:0 6px;font-family:var(--num);font-style:italic;font-weight:700;font-size:clamp(16px,1.4vw,19px);color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px;transition:color .25s,border-color .25s}
+.tabs button[aria-selected=true]{color:var(--text)}
+.tabs button:nth-child(1)[aria-selected=true]{border-color:var(--m1)}
+.tabs button:nth-child(2)[aria-selected=true]{border-color:#4d7fe0}
+.tabs button:nth-child(3)[aria-selected=true]{border-color:var(--m3)}
+.mode-view{display:grid;grid-template-columns:128px 1fr;gap:24px;align-items:center;padding-top:26px}
+.mode-view svg{width:128px;display:block}
+.axle{transition:opacity .5s,fill .5s}
+.mode-view h3{font-size:23px;font-weight:800;line-height:1.3}
+.mode-view p{color:#c0cad5;margin-top:8px;min-height:7.2em;font-size:16.5px}
+
+/* ---------- גלריה ---------- */
+.gallery{padding-top:clamp(88px,11vw,170px)}
+.gal{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:clamp(28px,3.6vw,52px)}
+.gal button{grid-column:span 2;padding:0;position:relative;overflow:hidden;border-radius:4px;background:#141920;aspect-ratio:3/2;text-align:right}
+.gal button:nth-child(-n+2){grid-column:span 3;aspect-ratio:4/3}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.gal span{position:absolute;inset:auto 0 0;padding:44px 18px 14px;font-weight:500;font-size:16px;line-height:1.4;background:linear-gradient(to top,rgba(7,9,13,.88),transparent)}
+@media(hover:hover){.gal button:hover img{transform:scale(1.045)}}
+
+dialog.lb{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:rgba(4,5,8,.97);color:var(--text)}
+dialog.lb::backdrop{background:#040508}
+.lb-in{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:max(12px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom))}
+.lb-bar{display:flex;justify-content:space-between;align-items:center}
+.lb-bar .ltr{font-family:var(--num);font-style:italic;font-size:18px}
+.ic{width:50px;height:50px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.1);transition:background .2s}
+.ic:hover{background:rgba(255,255,255,.24)}
+.ic svg{width:22px;height:22px}
+.lb-stage{position:relative;display:grid;place-items:center;min-height:0;padding-block:12px;touch-action:pan-y pinch-zoom}
+.lb-stage img{max-width:100%;max-height:100%;min-height:0;object-fit:contain}
+.lb-stage .ic{position:absolute;top:50%;margin-top:-25px;background:rgba(7,9,13,.66)}
+#prev{right:4px}#next{left:4px}
+.lb-cap{text-align:center;min-height:56px}
+
+/* ---------- מפרט ---------- */
+.spec{padding-block:clamp(88px,11vw,170px)}
+.spec .wrap{display:grid;grid-template-columns:1fr 1.5fr;gap:32px clamp(32px,6vw,100px)}
+.spec dl{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(24px,4vw,64px)}
+.spec dl div{display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-bottom:1px solid var(--line);padding:15px 0}
+.spec dt{color:var(--muted)}
+.spec dd{font-weight:700;text-align:left}
+
+footer{border-top:1px solid var(--line);padding-block:40px max(48px,env(safe-area-inset-bottom));font-size:14px;color:var(--muted)}
+footer h2{font-size:17px;letter-spacing:0;color:var(--text);font-weight:700;margin-bottom:8px}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr;gap:32px clamp(32px,6vw,100px)}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{padding:4px 0}
+footer a{text-underline-offset:3px}
+
+/* ---------- טאבלט וטלפון ---------- */
+@media(max-width:960px){
+  .details{grid-template-columns:1fr 1fr}
+  .launch .wrap,.engine .wrap,.drive-grid,.design-head,.spec .wrap{grid-template-columns:minmax(0,1fr)}
+  .gauge{max-width:460px;width:100%;margin-inline:auto}
+}
+@media(max-width:700px),(max-width:960px) and (orientation:portrait){
+  .top nav{display:none}
+  .hero-img{inset:0 0 auto;height:min(60svh,118vw)}
+  .hero-img img{object-position:22% 50%;filter:brightness(.92) contrast(1.08) saturate(.95)}
+  .hero::after{background:
+    linear-gradient(to bottom,rgba(7,9,13,.6),transparent 16%),
+    linear-gradient(to bottom,transparent calc(min(60svh,118vw) - 115px),var(--bg) calc(min(60svh,118vw) - 4px))}
+  .hero-copy{padding-bottom:28px}
+}
+@media(max-width:700px){
+  .hero h1{font-size:min(34vw,19svh)}
+  .hero h1 small{font-size:.17em}
+  .hero-copy p{margin-top:18px}
+  .hero .credit{margin-top:14px}
+  .stats-row{grid-template-columns:minmax(0,1fr)}
+  .stat,.stat:first-child{padding:28px 0;border-right:0;border-top:1px solid var(--line)}
+  .stat:first-child{border-top:0;padding-top:0}
+  .stat .n{font-size:min(31vw,132px)}
+  .btn{width:100%;justify-content:center}
+  .details{gap:26px;grid-template-columns:minmax(0,1fr)}
+  .wide{margin-inline:calc(var(--pad)*-1)}
+  .wide img{aspect-ratio:4/3;object-position:78% 50%}
+  .wide .cap{padding-inline:var(--pad)}
+  .facts div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .drive-img{height:58svh}
+  .drive-img img{object-position:16% 60%}
+  .drive-body{margin-top:-84px}
+  .mode-view{grid-template-columns:88px 1fr;gap:18px;align-items:start}
+  .mode-view svg{width:88px}
+  .mode-view p{min-height:9.5em}
+  .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scroll-padding-inline:var(--pad);scrollbar-width:none}
+  .gal::-webkit-scrollbar{display:none}
+  .gal button,.gal button:nth-child(-n+2){flex:0 0 84%;aspect-ratio:5/4;scroll-snap-align:start}
+  .spec dl,footer .cols{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .rv,.js .wipe,.js .stat .bar{transition:none;opacity:1;transform:none;clip-path:none}
+  .js .hero-img picture,.js .hero-copy>*,.pist,.fire{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="hero" id="top">
+  <div class="hero-img" id="heroImg">
+    <picture>
+      <source media="(min-width:961px)" srcset="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/BMW_M4_%28G82%29_Washington_DC_Metro_Area%2C_USA_%281%29.jpg/1920px-BMW_M4_%28G82%29_Washington_DC_Metro_Area%2C_USA_%281%29.jpg">
+      <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/BMW_M4_%28G82%29_Washington_DC_Metro_Area%2C_USA_%281%29.jpg/1280px-BMW_M4_%28G82%29_Washington_DC_Metro_Area%2C_USA_%281%29.jpg"
+           data-file="BMW M4 (G82) Washington DC Metro Area, USA (1).jpg" width="1280" height="1024" fetchpriority="high"
+           alt="BMW M4 קופה בשחור מט בנסיעה, במבט מלמעלה">
+    </picture>
+  </div>
+  <div class="top">
+    <a class="brand" href="#top" aria-label="BMW M4, לראש הדף"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i></span>BMW M4</a>
+    <nav aria-label="ניווט">
+      <a href="#design">עיצוב</a><a href="#engine">מנוע</a><a href="#drive">נהיגה</a><a href="#gallery">גלריה</a><a href="#spec">מפרט</a>
+    </nav>
+  </div>
+  <div class="hero-copy">
+    <h1><small>BMW</small>M4</h1>
+    <p>קופה עם שישה צילינדרים בשורה, 530 כוחות סוס ואופי של מכונית מסלול שמגיעה גם למכולת.</p>
+    <div class="credit">בתמונה: M4 מדור G82, לפני מתיחת הפנים של 2024. צילום: <a href="https://commons.wikimedia.org/wiki/File:BMW_M4_(G82)_Washington_DC_Metro_Area,_USA_(1).jpg" target="_blank" rel="noopener">OWS Photography, ויקישיתוף</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.he" target="_blank" rel="noopener"><span class="ltr">CC BY 4.0</span></a></div>
+  </div>
+</header>
+
+<main>
+<section class="stats wrap" aria-label="נתוני ביצועים">
+  <div class="stats-row">
+    <div class="stat rv">
+      <div class="n" data-to="530">530</div>
+      <h3>כוחות סוס</h3>
+      <p>20 יותר מהדגם שלפני מתיחת הפנים, ב־6,250 סל״ד.</p>
+      <div class="bar"></div>
+    </div>
+    <div class="stat rv">
+      <div class="n" data-to="3.5" data-dec="1">3.5</div>
+      <h3>שניות למאה</h3>
+      <p>מעמידה ל־100 קמ״ש, עם הנעה כפולה M xDrive.</p>
+      <div class="bar"></div>
+    </div>
+    <div class="stat rv">
+      <div class="n" data-to="250">250</div>
+      <h3>קמ״ש</h3>
+      <p>מהירות מרבית מוגבלת אלקטרונית. עם חבילת M Driver’s Package האופציונלית: 280.</p>
+      <div class="bar"></div>
+    </div>
+  </div>
+</section>
+
+<section class="launch" aria-labelledby="launchT">
+  <div class="wrap">
+    <div class="rv">
+      <h2 id="launchT">כמה זה 3.5 שניות?</h2>
+      <p class="lead">על הנייר זה עוד מספר. לחיצה אחת, והמד יעלה מאפס למאה בדיוק בזמן שלוקח ל־M4 לעשות את זה.</p>
+      <button class="btn" id="go" type="button">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 2 5 13.5h5.5L9.5 22 19 9.8h-6z"/></svg>
+        <span>להזניק</span>
+      </button>
+      <p class="fine">הזמן אמיתי. קצב העלייה במד הוא המחשה.</p>
+    </div>
+    <div class="gauge rv">
+      <svg viewBox="0 0 300 240" aria-hidden="true">
+        <defs><linearGradient id="mg" gradientUnits="userSpaceOnUse" x1="30" y1="0" x2="270" y2="0"><stop offset=".1" stop-color="#5bb8f0"/><stop offset=".5" stop-color="#3566c8"/><stop offset=".92" stop-color="#e7222e"/></linearGradient></defs>
+        <path d="M46.1 210A120 120 0 1 1 253.9 210" fill="none" stroke="#1d242d" stroke-width="13"/>
+        <path id="arc" d="M46.1 210A120 120 0 1 1 253.9 210" fill="none" stroke="url(#mg)" stroke-width="13" pathLength="100" stroke-dasharray="0 200"/>
+        <g id="ticks" stroke="#6b7785" stroke-width="1.6"></g>
+      </svg>
+      <div class="read"><b id="spd">0</b><span>קמ״ש</span></div>
+      <div class="time" id="tm">0.0 s</div>
+    </div>
+  </div>
+</section>
+
+<section class="design wrap" id="design" aria-labelledby="designT">
+  <div class="design-head">
+    <h2 id="designT" class="rv">פנים שלא מבקשות אישור</h2>
+    <p class="lead rv">הגריל האנכי הגדול חילק את העולם לשניים, ו־BMW לא התנצלה. מאחוריו גוף רחב ושרירי, בתי גלגלים בולטים וקו גג נמוך שגולש עד הזנב.</p>
+  </div>
+  <figure class="wide">
+    <img class="wipe" loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/2024_BMW_M4_%28G82%29_Competition_IMG_9367.jpg/1280px-2024_BMW_M4_%28G82%29_Competition_IMG_9367.jpg"
+         data-file="2024 BMW M4 (G82) Competition IMG 9367.jpg" width="1280" height="677" alt="BMW M4 Competition אפורה, מבט קדמי, דגם 2024 אחרי מתיחת פנים">
+    <figcaption class="cap credit"><span>M4 Competition, דגם 2024</span><span>צילום: <a href="https://commons.wikimedia.org/wiki/File:2024_BMW_M4_(G82)_Competition_IMG_9367.jpg" target="_blank" rel="noopener">Alexander-93, ויקישיתוף</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.he" target="_blank" rel="noopener"><span class="ltr">CC BY-SA 4.0</span></a></span></figcaption>
+  </figure>
+  <div class="details">
+    <div class="rv"><h3>גריל כליות אנכי</h3><p>צלעות אופקיות כפולות, החתימה של דגמי M.</p></div>
+    <div class="rv"><h3>פנסי LED חדשים</h3><p>תאורת היום מסודרת בקווים אנכיים בצורת ראש חץ.</p></div>
+    <div class="rv"><h3>גג מסיבי פחמן</h3><p>מגיע כסטנדרט. מי שמעדיף גג נפתח מקבל גג פלדה בלי תוספת מחיר.</p></div>
+    <div class="rv"><h3>חישוקים מחושלים</h3><p>19 אינץ׳ מלפנים ו־20 אינץ׳ מאחור.</p></div>
+  </div>
+</section>
+
+<section class="engine" id="engine" aria-labelledby="engineT">
+  <div class="wrap">
+    <div class="rv" id="cylBox">
+      <svg class="cyl" id="cyl" viewBox="0 0 640 400" role="img" aria-label="המחשה של שישה צילינדרים בשורה, עם סדר ההצתה 1-5-3-6-2-4"></svg>
+      <p class="fine">המחשה: שש בוכנות בשורה, בסדר ההצתה <span class="ltr">1‑5‑3‑6‑2‑4</span>.</p>
+    </div>
+    <div>
+      <h2 id="engineT" class="rv">שישה בשורה, שני מגדשים</h2>
+      <p class="lead rv">המנוע, שקוד הדגם שלו S58, הוא 3.0 ליטר עם שישה צילינדרים בקו ישר. המבנה הזה מאוזן מטבעו, ולכן הוא חלק גם כשהוא כועס.</p>
+      <dl class="facts rv">
+        <div><dt>650 ניוטון־מטר</dt><dd>זמינים מ־2,750 עד 5,730 סל״ד, כמעט לאורך כל הטווח השימושי.</dd></div>
+        <div><dt>שני מגדשי טורבו</dt><dd>כל אחד מזין שלושה צילינדרים, עם מצנן ביניים עקיף.</dd></div>
+        <div><dt>ראש מנוע</dt><dd>הליבה מיוצרת בהדפסת תלת־ממד, כדי לנתב את נוזל הקירור במסלול מיטבי.</dd></div>
+        <div><dt>גל ארכובה</dt><dd>מחושל ומופחת משקל, בתוך בלוק סגור וקשיח.</dd></div>
+        <div><dt>8 הילוכים</dt><dd>תיבת M Steptronic עם Drivelogic ומנופי העברה בהגה.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="drive" id="drive" aria-labelledby="driveT">
+  <div class="drive-img">
+    <img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/BMW_G82_M4_Competition_Extended_Merino_Leather_Kyalami_Orange_Black_%281%29.jpg/1280px-BMW_G82_M4_Competition_Extended_Merino_Leather_Kyalami_Orange_Black_%281%29.jpg"
+         data-file="BMW G82 M4 Competition Extended Merino Leather Kyalami Orange Black (1).jpg" width="1280" height="960" alt="תא הנהג של M4 Competition: הגה M עם שני כפתורים אדומים ומושבים בעור כתום ושחור">
+  </div>
+  <div class="wrap drive-body">
+    <div class="drive-grid">
+      <div>
+        <h2 id="driveT" class="rv">שני כפתורים אדומים על ההגה</h2>
+        <p class="lead rv">על כל אחד מהם שומרים הגדרה אישית: אחת לדרך הביתה, אחת לכביש המתפתל. לחיצה, וה־M4 מחליפה אופי.</p>
+        <p class="lead rv">המתלים האדפטיביים מציעים שלוש מפות כיוון, וההנעה הכפולה מעדיפה תמיד את הגלגלים האחוריים. זה השילוב שנותן אחיזה ביציאה מהפנייה, ועדיין משאיר לזנב מה להגיד.</p>
+        <p class="credit rv" style="margin-top:24px">בתמונה: תא נוסעים מלפני עדכון המסכים. צילום: <a href="https://commons.wikimedia.org/wiki/File:BMW_G82_M4_Competition_Extended_Merino_Leather_Kyalami_Orange_Black_(1).jpg" target="_blank" rel="noopener">Damian B Oh, ויקישיתוף</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.he" target="_blank" rel="noopener"><span class="ltr">CC BY-SA 4.0</span></a></p>
+      </div>
+      <div class="modes rv">
+        <div class="tabs" role="tablist" aria-label="מצבי הנעה">
+          <button role="tab" id="t0" aria-controls="modePanel" aria-selected="true">4WD</button>
+          <button role="tab" id="t1" aria-controls="modePanel" aria-selected="false" tabindex="-1">4WD Sport</button>
+          <button role="tab" id="t2" aria-controls="modePanel" aria-selected="false" tabindex="-1">2WD</button>
+        </div>
+        <div class="mode-view" id="modePanel" role="tabpanel" aria-labelledby="t0">
+          <svg viewBox="0 0 128 236" aria-hidden="true">
+            <path d="M40 14Q64 4 88 14Q104 24 105 52L107 104L108 178Q108 214 96 224Q64 234 32 224Q20 214 20 178L21 104L23 52Q24 24 40 14Z" fill="#151b23" stroke="#46525f" stroke-width="1.6"/>
+            <path d="M34 82Q64 68 94 82L88 106Q64 98 40 106Z" fill="#2a333e"/>
+            <path d="M40 176Q64 183 88 176L93 197Q64 206 35 197Z" fill="#2a333e"/>
+            <path d="M64 56V188" stroke="#46525f" stroke-width="4"/>
+            <g class="axle" id="axF"><rect x="24" y="52" width="80" height="5"/><rect x="10" y="36" width="15" height="38" rx="4"/><rect x="103" y="36" width="15" height="38" rx="4"/></g>
+            <g class="axle" id="axR"><rect x="24" y="186" width="80" height="5"/><rect x="8" y="168" width="18" height="42" rx="4"/><rect x="102" y="168" width="18" height="42" rx="4"/></g>
+          </svg>
+          <div aria-live="polite"><h3 id="mT">ברירת המחדל</h3><p id="mP">ארבעת הגלגלים עובדים, עם הטיה ברורה לאחור. המצב שמתאים לרוב הימים.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery wrap" id="gallery" aria-labelledby="galT">
+  <h2 id="galT" class="rv">ברחוב, מכל זווית</h2>
+  <div class="gal" id="gal"></div>
+</section>
+
+<section class="spec" id="spec" aria-labelledby="specT">
+  <div class="wrap">
+    <div class="rv">
+      <h2 id="specT">המפרט</h2>
+      <p class="lead">M4 Competition Coupé עם M xDrive, הדגם שאחרי מתיחת הפנים. נתוני יצרן לשוק האירופי.</p>
+    </div>
+    <dl class="rv">
+      <div><dt>הספק</dt><dd>530 כ״ס <span class="ltr">(390 kW)</span></dd></div>
+      <div><dt>מומנט</dt><dd>650 ניוטון־מטר</dd></div>
+      <div><dt>נפח מנוע</dt><dd>2,993 סמ״ק</dd></div>
+      <div><dt><span class="ltr">0–100</span> קמ״ש</dt><dd>3.5 שניות</dd></div>
+      <div><dt>מהירות מרבית</dt><dd>250 קמ״ש</dd></div>
+      <div><dt>תיבת הילוכים</dt><dd>אוטומטית, 8</dd></div>
+      <div><dt>משקל עצמי</dt><dd>1,850 ק״ג</dd></div>
+      <div><dt>אורך</dt><dd>4,801 מ״מ</dd></div>
+      <div><dt>רוחב</dt><dd>1,887 מ״מ</dd></div>
+      <div><dt>גובה</dt><dd>1,398 מ״מ</dd></div>
+      <div><dt>בסיס גלגלים</dt><dd>2,857 מ״מ</dd></div>
+      <div><dt>תא מטען</dt><dd>440 ליטר</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <h2>מקורות הנתונים</h2>
+      <ul>
+        <li><a href="https://newsroom.bmwgroup.com/emea/the-new-bmw-m4-competition-coupe-with-m-xdrive-and-the-new-bmw-m4-competition-convertible-with-m-xdrive" target="_blank" rel="noopener">BMW Group: ההודעה הרשמית לעיתונות על ה־M4 Competition</a></li>
+        <li><a href="https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/bmw/4er-reihe/g22-g23-g26-g82-g83-facelift/340918/" target="_blank" rel="noopener">ADAC: קטלוג הרכב של מועדון הרכב הגרמני</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/BMW_M4" target="_blank" rel="noopener">ויקיפדיה: BMW M4</a>, לקוד המנוע</li>
+      </ul>
+    </div>
+    <div>
+      <h2>על הדף</h2>
+      <p>דף מעריצים לא רשמי, ללא קשר ל־BMW AG. כל התמונות מוויקישיתוף ברישיון חופשי, עם קרדיט ליד כל תמונה. התמונות מוצגות בחיתוך ובהתאמת בהירות.</p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="lb" id="lb" aria-label="תצוגת תמונה">
+  <div class="lb-in">
+    <div class="lb-bar">
+      <button class="ic" id="close" type="button" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      <span class="ltr" id="count"></span>
+    </div>
+    <div class="lb-stage" id="stage">
+      <img id="lbImg" alt="">
+      <button class="ic" id="prev" type="button" aria-label="התמונה הקודמת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="ic" id="next" type="button" aria-label="התמונה הבאה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    </div>
+    <div class="lb-cap"><div id="lbT"></div><div class="credit" id="lbC"></div></div>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- גלריה ---------- */
+  var T = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/';
+  var BY = ['CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/deed.he'];
+  var SA = ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/deed.he'];
+  var shots = [
+    { p: 'f/f8/', f: 'BMW M4 Competition (G82) Washington DC Metro Area, USA.jpg', t: 'M4 Competition xDrive אפורה, וושינגטון', a: 'OWS Photography', l: BY, pos: '40% 60%' },
+    { p: 'a/a7/', f: 'BMW M4 (G82) Washington DC Metro Area, USA (2).jpg', t: 'ירוק כהה וחישוקים כסופים, וושינגטון', a: 'OWS Photography', l: BY, pos: '50% 60%' },
+    { p: 'a/a1/', f: 'BMW M4 (G82) in Adelaide, Australia.jpg', t: 'שחור מבריק, אדלייד', a: 'Pangalau', l: SA, pos: '40% 50%' },
+    { p: 'a/ad/', f: 'BMW M4 Coupé (G82) Greater Toronto Area, Canada.jpg', t: 'ירוק מטאלי, טורונטו', a: 'OWS Photography', l: BY, pos: '45% 50%' },
+    { p: 'a/a9/', f: '2024 BMW M4 (G82) Competition IMG 9370.jpg', t: 'ארבעה מפלטים ודיפיוזר, שטוטגרט', a: 'Alexander-93', l: SA, pos: '20% 50%' }
+  ];
+  function enc(f) { return encodeURIComponent(f.replace(/ /g, '_')).replace(/\(/g, '%28').replace(/\)/g, '%29'); }
+  shots.forEach(function (s, i) {
+    s.src = T + s.p + enc(s.f) + '/1280px-' + enc(s.f);
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'הגדלת התמונה: ' + s.t);
+    var im = document.createElement('img');
+    im.loading = 'lazy'; im.alt = s.t; im.setAttribute('data-file', s.f);
+    im.style.objectPosition = s.pos; im.src = s.src;
+    var c = document.createElement('span');
+    c.textContent = s.t;
+    var cr = document.createElement('small');
+    cr.className = 'credit'; cr.style.display = 'block';
+    cr.textContent = 'צילום: ' + s.a + ', ' + s.l[0];
+    c.appendChild(cr);
+    b.append(im, c);
+    b.addEventListener('click', function () { open(i); });
+    $('gal').appendChild(b);
+  });
+
+  var lb = $('lb'), cur = 0;
+  function link(href, text) {
+    var a = document.createElement('a');
+    a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = text;
+    return a;
+  }
+  function show(i) {
+    cur = (i + shots.length) % shots.length;
+    var s = shots[cur], im = $('lbImg');
+    delete im.dataset.retried; im.classList.remove('failed');
+    im.setAttribute('data-file', s.f);
+    im.src = s.src; im.alt = s.t;
+    $('lbT').textContent = s.t;
+    $('count').textContent = (cur + 1) + ' / ' + shots.length;
+    var lic = link(s.l[1], s.l[0]); lic.className = 'ltr';
+    $('lbC').replaceChildren('צילום: ', link('https://commons.wikimedia.org/wiki/File:' + enc(s.f), s.a + ', ויקישיתוף'), ', ', lic);
+  }
+  function open(i) {
+    show(i);
+    if (lb.showModal) lb.showModal(); else lb.setAttribute('open', '');
+    document.documentElement.style.overflow = 'hidden';
+  }
+  function unlock() { document.documentElement.style.overflow = ''; }
+  lb.addEventListener('close', unlock);
+  $('close').addEventListener('click', function () { if (lb.close) lb.close(); else { lb.removeAttribute('open'); unlock(); } });
+  $('next').addEventListener('click', function () { show(cur + 1); });
+  $('prev').addEventListener('click', function () { show(cur - 1); });
+  lb.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') show(cur + 1);
+    if (e.key === 'ArrowRight') show(cur - 1);
+  });
+  var sx = null, sy = 0;
+  $('stage').addEventListener('touchstart', function (e) {
+    sx = e.touches.length === 1 ? e.touches[0].clientX : null; sy = e.touches[0].clientY;
+  }, { passive: true });
+  $('stage').addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    sx = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx > 0 ? 1 : -1));
+  }, { passive: true });
+
+  /* ---------- איור המנוע ---------- */
+  var order = [1, 5, 3, 6, 2, 4], REV = 1.5, out = '';
+  out += '<defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9a0"/><stop offset=".35" stop-color="#e7222e"/><stop offset="1" stop-color="#e7222e" stop-opacity="0"/></linearGradient>' +
+    '<linearGradient id="pg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#6d7985"/><stop offset=".35" stop-color="#d5dde5"/><stop offset="1" stop-color="#5b6672"/></linearGradient></defs>';
+  for (var n = 1; n <= 6; n++) {
+    var x = 20 + (n - 1) * 102, at = order.indexOf(n) * REV / 3;
+    var pd = (at % REV) - REV, fd = at - 2 * REV;
+    var col = n < 3 ? '#5bb8f0' : n < 5 ? '#3f6fd0' : '#e7222e';
+    out += '<rect x="' + x + '" y="40" width="90" height="262" rx="6" fill="#0f141b" stroke="#36414d" stroke-width="2"/>' +
+      '<rect x="' + x + '" y="24" width="90" height="10" rx="2" fill="' + col + '"/>' +
+      '<rect class="fire" x="' + (x + 5) + '" y="44" width="80" height="120" fill="url(#fg)" style="animation-delay:' + fd + 's"/>' +
+      '<g class="pist" style="animation-delay:' + pd + 's">' +
+      '<rect x="' + (x + 38) + '" y="128" width="14" height="130" rx="6" fill="#4a5663"/>' +
+      '<rect x="' + (x + 5) + '" y="78" width="80" height="62" rx="5" fill="url(#pg)"/>' +
+      '<path d="M' + (x + 5) + ' 90h80M' + (x + 5) + ' 99h80" stroke="#1b222b" stroke-width="3"/>' +
+      '<circle cx="' + (x + 45) + '" cy="121" r="8" fill="#1b222b"/></g>' +
+      '<text x="' + (x + 45) + '" y="388" text-anchor="middle" fill="#a1acb9" font-family="Saira,sans-serif" font-style="italic" font-weight="700" font-size="24">' + n + '</text>';
+  }
+  out += '<rect x="8" y="318" width="624" height="38" rx="6" fill="#1a212a"/><rect x="8" y="318" width="624" height="38" rx="6" fill="none" stroke="#36414d" stroke-width="2"/>';
+  $('cyl').innerHTML = out;
+
+  /* ---------- מצבי הנעה ---------- */
+  var modes = [
+    ['ברירת המחדל', 'ארבעת הגלגלים עובדים, עם הטיה ברורה לאחור. המצב שמתאים לרוב הימים.', .55, 1, '#5bb8f0'],
+    ['יותר לאחור', 'עוד מומנט עובר לסרן האחורי. האחיזה מלפנים עדיין שם, אבל הזנב משתתף יותר.', .25, 1, '#4d7fe0'],
+    ['הנעה אחורית בלבד', 'זמין רק כשבקרת היציבות DSC כבויה. בלי רשת ביטחון, לנהגים מנוסים ולמסלול סגור.', .08, 1, '#e7222e']
+  ];
+  var tabs = [$('t0'), $('t1'), $('t2')];
+  function mode(i) {
+    var m = modes[i];
+    tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; });
+    $('modePanel').setAttribute('aria-labelledby', 't' + i);
+    $('mT').textContent = m[0]; $('mP').textContent = m[1];
+    $('axF').style.opacity = m[2]; $('axR').style.opacity = m[3];
+    $('axF').style.fill = $('axR').style.fill = m[4];
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { mode(i); });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { var k = (i + d + 3) % 3; mode(k); tabs[k].focus(); }
+    });
+  });
+  mode(0);
+
+  /* ---------- מד השיגור ---------- */
+  var tk = '';
+  for (var a = 0; a <= 10; a++) {
+    var r = (150 + a * 24) * Math.PI / 180, c = Math.cos(r), s2 = Math.sin(r), q = a % 5 === 0 ? 94 : 100;
+    tk += '<line x1="' + (150 + 107 * c) + '" y1="' + (150 + 107 * s2) + '" x2="' + (150 + q * c) + '" y2="' + (150 + q * s2) + '"/>';
+  }
+  $('ticks').innerHTML = tk;
+  var go = $('go'), goT = go.querySelector('span');
+  go.addEventListener('click', function () {
+    if (go.disabled) return;
+    go.disabled = true; goT.textContent = 'מאיצים';
+    var g = document.querySelector('.gauge').getBoundingClientRect();
+    if (g.bottom > innerHeight || g.top < 0) document.querySelector('.gauge').scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+    $('spd').textContent = '0'; $('tm').textContent = '0.0 s'; $('arc').setAttribute('stroke-dasharray', '0 200');
+    setTimeout(function () {
+      var t0 = performance.now();
+      if (navigator.vibrate) navigator.vibrate(60);
+      requestAnimationFrame(function f(now) {
+        var t = Math.max(0, Math.min((now - t0) / 3500, 1)), v = 100 * (1 - Math.pow(1 - t, 1.4));
+        $('spd').textContent = Math.round(v);
+        $('tm').textContent = (t * 3.5).toFixed(1) + ' s';
+        $('arc').setAttribute('stroke-dasharray', v + ' 200');
+        if (t < 1) requestAnimationFrame(f);
+        else { go.disabled = false; goT.textContent = 'עוד פעם'; if (navigator.vibrate) navigator.vibrate(120); }
+      });
+    }, 650);
+  });
+
+  /* ---------- מספרים וחשיפה ---------- */
+  function count(el) {
+    var to = +el.dataset.to, dec = +(el.dataset.dec || 0), t0 = performance.now();
+    requestAnimationFrame(function f(now) {
+      var t = Math.max(0, Math.min((now - t0) / 1800, 1)), e = 1 - Math.pow(1 - t, 4);
+      el.textContent = (to * e).toFixed(dec);
+      if (t < 1) requestAnimationFrame(f);
+    });
+  }
+  var items = document.querySelectorAll('.rv,.wide');
+  function reveal(el) {
+    var target = el.classList.contains('wide') ? el.querySelector('.wipe') : el;
+    target.classList.add('on');
+    var num = el.querySelector('[data-to]');
+    if (num && !reduce) count(num);
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); reveal(e.target); } });
+    }, { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+    items.forEach(function (el) { io.observe(el); });
+    new IntersectionObserver(function (es) {
+      $('cyl').classList.toggle('paused', !es[es.length - 1].isIntersecting);
+    }).observe($('cylBox'));
+  } else {
+    items.forEach(reveal);
+  }
+
+  /* ---------- גלילה ---------- */
+  var heroPic = document.querySelector('#heroImg img'), busy = false;
+  function onScroll() {
+    busy = false;
+    var y = window.scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    $('progress').style.transform = 'scaleX(' + (max > 0 ? Math.min(y / max, 1) : 0) + ')';
+    if (!reduce && y < innerHeight) heroPic.style.transform = 'scale(' + (1 + y / innerHeight * .08) + ')';
+  }
+  addEventListener('scroll', function () { if (!busy) { busy = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>
