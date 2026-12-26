@@ -38,6 +38,7 @@ main{max-width:640px;margin:0 auto;padding:4px 12px 0}
 details{margin-top:8px}
 summary{cursor:pointer;color:var(--mute);font-size:14px}
 .msg{white-space:pre-wrap;background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14.5px}
+.kinds{display:flex;gap:7px;margin-top:10px;overflow-x:auto;scrollbar-width:none}.kinds button{flex:none;border:0;border-radius:99px;padding:7px 13px;font-size:14px;font-weight:700;cursor:pointer;background:none;color:var(--mute);box-shadow:inset 0 0 0 1.5px var(--line)}.kinds button.on{background:var(--go);color:#fff;box-shadow:none}
 .note{width:100%;min-height:64px;margin-top:10px;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;font-size:15px;resize:vertical}
 .note:focus{outline:none;border-color:var(--go)}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
@@ -89,6 +90,8 @@ let status = JSON.parse(localStorage.getItem("tomi-status") || "{}");
 let pending = JSON.parse(localStorage.getItem("tomi-pending") || "{}");   // changes not yet saved to GitHub
 let drafts = JSON.parse(localStorage.getItem("tomi-drafts") || "{}");     // reply suggestions written by the bot
 let anyWaiting = false;
+let kind = "all";
+const KINDS = [["all", "הכול"], ["beauty", "יופי וטיפוח"], ["food", "אוכל"], ["shop", "חנויות"]];
 let sha = null, tab = "ready", query = "", saving = false, syncText = "";
 
 function toast(t){ const el = document.getElementById("toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove("show"), 1800); }
@@ -256,21 +259,23 @@ function render() {
   }
   anyWaiting = false;
   const counts = {}; TABS.forEach(([k]) => counts[k] = 0);
-  leads.forEach(l => counts[stOf(l)]++);
+  const inKind = leads.filter(l => kind === "all" || l.kind === kind);
+  inKind.forEach(l => counts[stOf(l)]++);
   const q = query.trim().toLowerCase();
-  let show = q ? leads.filter(l => (l.name + " " + l.city + " " + (l.label || "")).toLowerCase().includes(q)) : leads.filter(l => stOf(l) === tab);
+  let show = q ? leads.filter(l => (l.name + " " + l.city + " " + (l.label || "")).toLowerCase().includes(q)) : inKind.filter(l => stOf(l) === tab);
   if (!q && tab !== "ready") show.sort((a, b) => ((status[b.id] || {}).t || "").localeCompare((status[a.id] || {}).t || ""));
   const empty = {ready: "אין כרגע עסקים מוכנים. הבוט ממלא את הרשימה כשהמחשב דלוק.", sent: "עוד לא שלחת לאף עסק.",
                  replied: "כשמישהו עונה לך בוואטסאפ, תמצא אותו ב\"נשלחו\" ותלחץ \"ענה לי\".", won: "עוד אין עסקאות. זה יגיע 🙂", out: "אין כאן אף עסק."};
   root.innerHTML = '<header><div class="row"><h1>הלוח</h1><span class="sync" id="sync">' + esc(syncText) + '</span></div>' +
     '<input class="search" id="q" type="search" placeholder="חיפוש לפי שם או עיר" value="' + esc(query) + '">' +
-    '<div class="tabs">' + TABS.map(([k, n]) => '<button data-tab="' + k + '"' + (!q && tab === k ? ' class="on"' : '') + '>' + n + '<b>' + counts[k] + '</b></button>').join("") + '</div></header>' +
+    '<div class="tabs">' + TABS.map(([k, n]) => '<button data-tab="' + k + '"' + (!q && tab === k ? ' class="on"' : '') + '>' + n + '<b>' + counts[k] + '</b></button>').join("") + '</div>' +
+    (q ? "" : '<div class="kinds">' + KINDS.map(([k, n]) => '<button data-kind="' + k + '"' + (kind === k ? ' class="on"' : '') + '>' + n + ' ' + leads.filter(l => (k === "all" || l.kind === k) && stOf(l) === tab).length + '</button>').join("") + '</div>') + '</header>' +
     '<main>' + (show.length ? show.map(card).join("") : '<p class="empty">' + (q ? "לא נמצא עסק בשם הזה." : empty[tab]) + '</p>') + '</main>';
   if (q) { const el = document.getElementById("q"); el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
 }
 
 document.addEventListener("click", e => {
-  const t = e.target.closest("[data-tab],[data-set],[data-sent],[data-add],[data-reply],[data-pcsend],[data-redo],#saveTok"); if (!t) return;
+  const t = e.target.closest("[data-kind],[data-tab],[data-set],[data-sent],[data-add],[data-reply],[data-pcsend],[data-redo],#saveTok"); if (!t) return;
   if (t.dataset.pcsend) {
     const id = t.dataset.pcsend, x = document.querySelector('[data-draft="' + id + '"]').value.trim();
     if (!x) return;
@@ -299,6 +304,7 @@ document.addEventListener("click", e => {
     save(); toast("מבקש תשובה אחרת…"); render(); return;
   }
   if (t.id === "saveTok") { const v = document.getElementById("tok").value.trim(); if (v) { token = v; localStorage.setItem("tomi-token", v); refresh(); } return; }
+  if (t.dataset.kind) { kind = t.dataset.kind; render(); scrollTo(0, 0); return; }
   if (t.dataset.tab) { tab = t.dataset.tab; query = ""; render(); scrollTo(0, 0); return; }
   if (t.dataset.sent) { setStatus(t.dataset.sent, "sent"); setTimeout(render, 800); return; }   // the link itself opens WhatsApp
   if (t.dataset.set) {
