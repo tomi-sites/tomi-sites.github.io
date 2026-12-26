@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#17120f">
+<title>דיוטי סטור טבריה | היועץ האישי (הדגמה)</title>
+<meta name="description" content="הדגמה: יועץ אישי ליין ומשקאות באתר של דיוטי סטור טבריה">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://tomi-sites.github.io">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!--
+  איך זה בנוי
+  1. האתר הקיים נטען כמו שהוא, בשידור חי, בתוך <iframe id="site">. כל שינוי באתר המקורי מופיע גם כאן.
+  2. מעליו: אזור הזמנה בראש הדף, כפתור צף וחלון צ'אט.
+  3. CONFIG (תחילת הסקריפט) הוא המקום היחיד שצריך לגעת בו כדי לחבר:
+     - whatsapp      מספר החנות, למשל '9725XXXXXXXX'. ריק = ניסיון לאתר אותו אוטומטית מהאתר הקיים.
+     - inventoryUrl  כתובת JSON של מלאי אמיתי, במבנה של DEMO_INVENTORY.
+     - aiEndpoint    כתובת שרת שמחזיר {text, productIds, chips}. מפתחות נשמרים בשרת בלבד, לעולם לא בדף.
+-->
+<style>
+:root{
+  --ink:#17120f; --ink2:#211a16; --ink3:#2e2520; --line:#43372f;
+  --cream:#f7f0e6; --mute:#bfb0a0;
+  --acc:#dcb56c; --on-acc:#1c140c;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden}
+body{background:var(--ink);color:var(--cream);font-family:Heebo,system-ui,Arial,sans-serif;line-height:1.5;-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+svg{display:block}
+[hidden]{display:none!important}
+
+.page{height:100vh;height:100dvh;display:flex;flex-direction:column}
+
+/* אזור ההזמנה */
+.invite{flex:none;position:relative;background:
+  radial-gradient(90% 160% at 100% 0,#3b2a20 0,transparent 60%),var(--ink);
+  border-bottom:1px solid var(--line);padding:max(16px,env(safe-area-inset-top)) 20px 16px}
+.invite-in{max-width:1120px;margin:auto;display:grid;grid-template-columns:1fr minmax(320px,440px);gap:6px 40px;align-items:center}
+.invite h1{font-size:clamp(20px,2.6vw,30px);font-weight:800;line-height:1.2;padding-inline-end:44px;text-wrap:balance}
+.invite p{color:var(--mute);font-size:15px;margin-top:4px}
+.ask{width:100%;display:flex;align-items:center;gap:10px;background:var(--cream);color:#5d5046;border-radius:14px;padding:7px 16px 7px 7px;text-align:start;font-size:16px;transition:transform .2s}
+.ask span{flex:1}
+.ask b{background:var(--acc);color:var(--on-acc);border-radius:10px;padding:8px 16px;font-weight:700;font-size:15px}
+.ask:hover{transform:translateY(-1px)}
+.invite-x{position:absolute;top:max(8px,env(safe-area-inset-top));left:10px;width:44px;height:44px;display:grid;place-items:center;color:var(--mute);border-radius:50%}
+.invite-x svg{transition:transform .3s}
+.invite.min{padding-block:max(6px,env(safe-area-inset-top)) 6px}
+.invite.min p,.invite.min .ask{display:none}
+.invite.min .invite-in{grid-template-columns:1fr}
+.invite.min h1{font-size:15px;font-weight:600;line-height:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.invite.min .invite-x{top:max(6px,env(safe-area-inset-top))}
+.invite.min .invite-x svg{transform:rotate(180deg)}
+.invite-open{all:unset;cursor:pointer}
+.invite-open:focus-visible{outline:2px solid var(--acc)}
+
+/* האתר הקיים */
+.stage{flex:1;min-height:0;position:relative;background:var(--ink2)}
+.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;opacity:0;transition:opacity .5s}
+.stage.on iframe{opacity:1}
+.wait{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;color:var(--mute);text-align:center;padding:20px}
+.wait a{color:var(--acc)}
+.stage.on .wait{display:none}
+.spin{width:30px;height:30px;border:3px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+
+.legal{flex:none;background:var(--ink);border-top:1px solid var(--line);color:var(--mute);font-size:12px;text-align:center;padding:6px 12px max(6px,env(safe-area-inset-bottom));line-height:1.45}
+.legal b{color:var(--cream);font-weight:600}
+
+/* כפתור צף */
+.fab{position:fixed;right:18px;bottom:calc(118px + env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;gap:10px;background:var(--acc);color:var(--on-acc);font-weight:700;font-size:16px;padding:8px 8px 8px 20px;border-radius:99px;box-shadow:0 10px 30px rgba(0,0,0,.38);transition:transform .25s,opacity .25s}
+.fab i{width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--acc);display:grid;place-items:center}
+.fab:hover{transform:translateY(-3px)}
+.fab.in{animation:rise .6s .5s both cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.chat-on .fab{opacity:0;pointer-events:none;visibility:hidden}
+
+/* חלון הצ'אט */
+.chat{position:fixed;z-index:30;right:20px;bottom:20px;width:420px;height:min(720px,calc(100dvh - 40px));display:flex;flex-direction:column;background:var(--ink2);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55);opacity:0;visibility:hidden;transform:translateY(24px) scale(.98);transform-origin:100% 100%;transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .35s}
+.chat-on .chat{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.top{flex:none;display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--ink);border-bottom:1px solid var(--line)}
+.ava{width:44px;height:44px;border-radius:50%;background:var(--acc);color:var(--on-acc);display:grid;place-items:center;flex:none}
+.top h2{font-size:17px;font-weight:700;line-height:1.25}
+.top p{font-size:13px;color:var(--mute)}
+.top div{flex:1;min-width:0}
+.ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--mute);transition:background .2s}
+.ic:hover{background:var(--ink3);color:var(--cream)}
+.log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px 16px 8px;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.log>*{flex:none;animation:msg .35s both cubic-bezier(.2,.8,.2,1)}
+@keyframes msg{from{opacity:0;transform:translateY(10px)}}
+.m{max-width:86%;padding:10px 15px;border-radius:var(--r);font-size:16px;white-space:pre-line;overflow-wrap:anywhere}
+.bot{align-self:flex-start;background:var(--ink3);border-start-start-radius:5px}
+.me{align-self:flex-end;background:var(--acc);color:var(--on-acc);border-end-end-radius:5px;font-weight:500}
+.dots{display:flex;gap:5px;padding:16px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:dot 1.1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{opacity:.3}30%{opacity:1;transform:translateY(-3px)}}
+
+.cards{display:grid;gap:10px}
+.card{display:grid;grid-template-columns:92px 1fr;background:var(--cream);color:#2a1f18;border-radius:var(--r);overflow:hidden}
+.pic{background:#eadfce;display:grid;place-items:center;padding:10px 6px}
+.pic svg{height:142px;width:auto;filter:drop-shadow(0 8px 8px rgba(60,35,15,.25))}
+.pic img{width:100%;height:150px;object-fit:contain}
+.info{padding:12px 14px 14px;min-width:0}
+.info h3{font-size:16.5px;font-weight:700;line-height:1.3}
+.meta{font-size:13px;color:#6f5d4f}
+.price{font-weight:800;font-size:18px;margin-top:2px}
+.price small{font-weight:500;font-size:12px;color:#6f5d4f}
+.why{font-size:14.5px;line-height:1.45;margin-top:6px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.acts a{flex:1 1 auto;min-height:44px;display:flex;align-items:center;justify-content:center;gap:7px;border-radius:11px;padding:0 12px;text-decoration:none;font-size:14.5px;font-weight:700;white-space:nowrap}
+.order{background:#137a3c;color:#fff}
+.quest{border:1px solid #c9b8a3;color:#2a1f18}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:42px;padding:0 15px;border-radius:99px;border:1px solid var(--acc);border-color:color-mix(in srgb,var(--acc) 55%,transparent);color:var(--cream);font-size:15px;font-weight:500;transition:background .2s,color .2s}
+.chips button:hover{background:var(--acc);color:var(--on-acc)}
+.bar{flex:none;background:var(--ink);border-top:1px solid var(--line);padding:10px 12px max(8px,env(safe-area-inset-bottom))}
+.bar form{display:flex;gap:8px}
+.bar input{flex:1;min-width:0;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--ink3);padding:0 16px;font-size:16px}
+.bar input::placeholder{color:var(--mute)}
+.send{width:48px;height:48px;border-radius:14px;background:var(--acc);color:var(--on-acc);display:grid;place-items:center;flex:none}
+.note{font-size:11.5px;color:var(--mute);text-align:center;margin-top:7px;line-height:1.45}
+
+@media (max-width:760px){
+  .invite{padding-inline:16px;padding-block:max(12px,env(safe-area-inset-top)) 12px}
+  .invite-in{grid-template-columns:1fr;gap:10px}
+  .invite p{display:none}
+  .invite-x{left:4px;top:max(4px,env(safe-area-inset-top))}
+  .legal{font-size:11px}
+}
+@media (max-width:560px){
+  .chat{inset:0 0 auto 0;width:100%;height:100dvh;border:0;border-radius:0}
+  .top{padding-top:max(10px,env(safe-area-inset-top))}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="invite" id="invite">
+    <div class="invite-in">
+      <div>
+        <h1><button class="invite-open" data-open>לא בטוחים איזה בקבוק לבחור? דברו עם היועץ</button></h1>
+        <p>כתבו מה אוכלים, למי זה ומה התקציב, ותקבלו 2 עד 3 המלצות.</p>
+      </div>
+      <button class="ask" data-open><span>איזה יין מתאים ל…</span><b>להתייעצות</b></button>
+    </div>
+    <button class="invite-x" id="inviteX" aria-label="צמצום או הרחבה של אזור היועץ" aria-expanded="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg>
+    </button>
+  </header>
+
+  <main class="stage" id="stage">
+    <div class="wait"><div class="spin"></div><div>האתר של דיוטי סטור נטען…<br><a href="https://tomi-sites.github.io/duty-store-tiberias/" target="_blank" rel="noopener">לפתיחת האתר בחלון נפרד</a></div></div>
+    <iframe id="site" title="האתר של דיוטי סטור טבריה" src="https://tomi-sites.github.io/duty-store-tiberias/"></iframe>
+  </main>
+
+  <footer class="legal"><b>אזהרה: צריכה מופרזת של אלכוהול מסכנת חיים ומזיקה לבריאות!</b> המכירה מגיל 18 בלבד. היועץ הוא הדגמה.</footer>
+</div>
+
+<button class="fab in" id="fab" data-open aria-haspopup="dialog">
+  <i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l.6 5.4a5.6 5.6 0 0 1-11.2 0zM12 14v7M8.5 21h7M6.7 8h10.6"/></svg></i>
+  מה לשתות?
+</button>
+
+<section class="chat" id="chat" role="dialog" aria-label="היועץ של דיוטי סטור">
+  <div class="top">
+    <span class="ava"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l.6 5.4a5.6 5.6 0 0 1-11.2 0zM12 14v7M8.5 21h7M6.7 8h10.6"/></svg></span>
+    <div><h2>היועץ של דיוטי סטור</h2><p>יין, וויסקי ומשקאות · הדגמה</p></div>
+    <button class="ic" id="again" aria-label="שיחה חדשה" title="שיחה חדשה"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5M4.6 9A8 8 0 1 1 4 13"/></svg></button>
+    <button class="ic" id="close" aria-label="סגירת הצ'אט"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="log" id="log" role="log" aria-live="polite"></div>
+  <div class="bar">
+    <form id="form" autocomplete="off">
+      <input id="inp" type="text" maxlength="300" enterkeyhint="send" aria-label="הודעה ליועץ" placeholder="למשל: יין לסטייק עד 100 שקל">
+      <button class="send" aria-label="שליחה"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></button>
+    </form>
+    <p class="note">הדגמה. המוצרים, המחירים והמלאי בצ'אט הם לדוגמה בלבד.<br>אזהרה: צריכה מופרזת של אלכוהול מסכנת חיים ומזיקה לבריאות!</p>
+  </div>
+</section>
+
+<script>
+'use strict';
+/* ───────── 1. הגדרות ───────── */
+const CONFIG = {
+  siteUrl: 'https://tomi-sites.github.io/duty-store-tiberias/',
+  whatsapp: '',
+  inventoryUrl: '',
+  aiEndpoint: ''
+};
+
+/* ───────── 2. מלאי לדוגמה ─────────
+   sweet: 0 יבש … 4 מתוק מאוד | body: 1 קליל … 3 עשיר | kosher: true רק ליקבים כשרים ידועים
+   img: כתובת מלאה לתמונה אמיתית. כשאין, מצויר בקבוק להמחשה.                                  */
+const DEMO_INVENTORY = [
+  {id:'yarden-cab',name:'ירדן קברנה סוביניון',type:'red',origin:'רמת הגולן',price:119,sweet:0,body:3,kosher:true,foods:['meat','cheese'],occ:['gift','shabbat','holiday','romantic'],note:'אדום יבש, עשיר ומרוכז, עם נוכחות של פרי שחור ועץ.',alias:['ירדן קברנה','ירדן'],art:['ירדן','#2b0f14','#efe3cc']},
+  {id:'hermon-red',name:'הר חרמון אדום',type:'red',origin:'רמת הגולן',price:49,sweet:0,body:2,kosher:true,foods:['meat','poultry','pasta','cheese'],occ:['hosting','shabbat','party'],note:'אדום יבש ונגיש, קל לשתייה ונוח לשולחן מגוון.',alias:['הר חרמון','חרמון'],art:['חרמון','#3a1218','#d9c39a']},
+  {id:'barkan-cab',name:'ברקן קלאסיק קברנה סוביניון',type:'red',origin:'ישראל',price:36,sweet:0,body:2,kosher:true,foods:['meat','pasta','poultry'],occ:['hosting','shabbat','party'],note:'אדום יבש ופשוט לאהוב, בחירה יומיומית במחיר נוח.',alias:['ברקן'],art:['ברקן','#321016','#f3ead9']},
+  {id:'dalton-canaan',name:'דלתון כנען אדום',type:'red',origin:'הגליל',price:59,sweet:0,body:2,kosher:true,foods:['meat','pasta','cheese'],occ:['hosting','shabbat','gift','romantic'],note:'בלנד גלילי אדום ויבש, פירותי ומאוזן.',alias:['דלתון כנען','כנען','דלתון'],art:['כנען','#3b1420','#e8d9c3']},
+  {id:'yarden-chard',name:'ירדן שרדונה',type:'white',origin:'רמת הגולן',price:85,sweet:0,body:3,kosher:true,foods:['fish','poultry','pasta','cheese'],occ:['gift','shabbat','romantic','holiday'],note:'לבן יבש ומלא, עם מרקם עגול ונגיעת חבית.',alias:['ירדן שרדונה','שרדונה','ירדן'],art:['ירדן','#a7a052','#f5efdf']},
+  {id:'dalton-sb',name:'דלתון סוביניון בלאן',type:'white',origin:'הגליל',price:65,sweet:0,body:1,kosher:true,foods:['fish','salad','spicy','cheese','mezze'],occ:['summer','hosting','romantic'],note:'לבן יבש, רענן וחומצי, עם הדרים ועשבוניות.',alias:['סוביניון בלאן','סוביניון בלנק','דלתון'],art:['דלתון','#8fa05a','#f7f3e6']},
+  {id:'emerald',name:'כרמל סלקטד אמרלד ריזלינג',type:'white',origin:'ישראל',price:32,sweet:2,body:1,kosher:true,foods:['fish','spicy','salad'],occ:['summer','hosting','shabbat','party'],note:'לבן חצי יבש, קליל וארומטי, נעים כשהוא קר.',alias:['אמרלד ריזלינג','אמרלד','ריזלינג'],art:['אמרלד','#6f9462','#f2ecd8']},
+  {id:'recanati-rose',name:'רקנאטי רוזה',type:'rose',origin:'ישראל',price:62,sweet:0,body:1,kosher:true,foods:['fish','salad','mezze','poultry','spicy'],occ:['summer','hosting','romantic','party'],note:'רוזה יבש, קליל ומרענן, עם פרי אדום עדין.',alias:['רקנאטי'],art:['רוזה','#e39a8c','#fbf1e8']},
+  {id:'moscato',name:'גולן מוסקטו',type:'sparkling',origin:'רמת הגולן',price:45,sweet:4,body:1,kosher:true,foods:['dessert','salad'],occ:['romantic','summer','party','celebrate','hosting','gift'],note:'מתוק, מבעבע בעדינות ודל יחסית באלכוהול.',alias:['מוסקטו'],art:['מוסקטו','#c9b765','#fbf4e2']},
+  {id:'freixenet',name:'קאווה פרשנט קורדון נגרו',type:'sparkling',origin:'ספרד',price:59,sweet:0,body:1,foods:['fish','salad','cheese','mezze'],occ:['celebrate','party','gift','romantic','holiday'],note:'מבעבע יבש וקליל, מתאים להרמת כוסית.',alias:['פרשנט','קאווה','קאבה'],art:['CAVA','#1b1b1a','#d6b25e']},
+  {id:'yarden-heights',name:'ירדן הייטסוויין',type:'dessertwine',origin:'רמת הגולן',price:109,sweet:4,body:3,kosher:true,foods:['dessert','cheese'],occ:['gift','holiday','romantic'],note:'יין קינוח מתוק ומרוכז מענבי גוורצטרמינר.',alias:['הייטסוויין','הייטס ויין','הייטס'],art:['ירדן','#cf9a3a','#fff5de']},
+  {id:'glenfiddich',name:'גלנפידיך 12',type:'whisky',origin:'סקוטלנד, סינגל מאלט',price:189,sweet:1,body:2,peat:0,foods:['dessert'],occ:['gift','holiday','celebrate','hosting'],note:'סינגל מאלט עדין ופירותי, עם אגס ורמז לעץ.',alias:['גלנפידיך','גלנפידיך 12'],art:['12','#4c6a3c','#efe5cd']},
+  {id:'jw-black',name:'ג׳וני ווקר בלאק לייבל',type:'whisky',origin:'סקוטלנד, בלנד',price:139,sweet:1,body:3,peat:2,foods:['meat'],occ:['gift','hosting','holiday','party'],note:'בלנד בן 12 שנה, עשיר עם עשן עדין.',alias:['גוני ווקר','בלאק לייבל','גוני'],art:['BLACK','#a8641f','#1c1a19']},
+  {id:'jameson',name:'ג׳יימסון',type:'whisky',origin:'אירלנד, בלנד',price:99,sweet:1,body:1,peat:0,foods:[],occ:['party','hosting','gift'],note:'וויסקי אירי חלק וקל, נוח גם למתחילים.',alias:['גיימסון','גימסון'],art:['IRISH','#3f6b3a','#f3e8cb']},
+  {id:'jack',name:'ג׳ק דניאלס',type:'whisky',origin:'טנסי, ארה״ב',price:119,sweet:2,body:2,peat:0,foods:['meat'],occ:['party','hosting','gift'],note:'וויסקי טנסי עם וניל וקרמל, טוב גם עם קולה.',alias:['גק דניאלס','גק דניאל','גק'],art:['No.7','#9a5519','#191716']},
+  {id:'mh',name:'M&H קלאסיק',type:'whisky',origin:'ישראל, סינגל מאלט',price:179,sweet:1,body:2,peat:0,foods:[],occ:['gift','holiday','hosting'],note:'סינגל מאלט ישראלי מתל אביב, מאוזן ורך.',alias:['m h','מילק אנד האני','milk honey'],art:['M&H','#b87328','#f4efe6']},
+  {id:'absolut',name:'וודקה אבסולוט',type:'vodka',origin:'שוודיה',price:75,sweet:0,body:1,foods:[],occ:['party','hosting'],note:'וודקה נקייה וקלאסית לקוקטיילים ולערבוב.',alias:['אבסולוט'],art:['VODKA','#c9dbe3','#2c5c9c']},
+  {id:'greygoose',name:'וודקה גריי גוס',type:'vodka',origin:'צרפת',price:149,sweet:0,body:2,foods:['fish'],occ:['gift','party','celebrate'],note:'וודקה צרפתית מחיטה, חלקה במיוחד.',alias:['גריי גוס','גרייגוס'],art:['GOOSE','#d8e4e8','#7d9db3']},
+  {id:'gordons',name:'ג׳ין גורדון׳ס',type:'gin',origin:'אנגליה',price:75,sweet:0,body:1,foods:[],occ:['party','summer','hosting'],note:'ג׳ין יבש עם ערער בולט, בסיס טוב לג׳ין וטוניק.',alias:['גורדונס','גורדון'],art:['GIN','#5f8f63','#f4e6a8']},
+  {id:'hendricks',name:'ג׳ין הנדריקס',type:'gin',origin:'סקוטלנד',price:169,sweet:0,body:2,foods:[],occ:['gift','summer','celebrate','hosting'],note:'ג׳ין עם מלפפון וורדים, ארומטי ומיוחד.',alias:['הנדריקס'],art:['GIN','#23211f','#e2d6bd']},
+  {id:'arak',name:'ערק אשקלון',type:'arak',origin:'ישראל',price:49,sweet:0,body:2,foods:['mezze','fish','salad'],occ:['party','hosting','summer'],note:'ערק אניס ישראלי, טוב עם קרח, נענע או אשכוליות.',alias:['ערק אשקלון'],art:['ערק','#dfe8e6','#b5342d']},
+  {id:'captain',name:'קפטן מורגן ספייסד',type:'rum',origin:'קריביים',price:89,sweet:2,body:2,foods:['dessert'],occ:['party','hosting'],note:'משקה רום מתובל עם וניל, טוב עם קולה וקרח.',alias:['קפטן מורגן','קפטן'],art:['RUM','#a35a1e','#f3e7cd']},
+  {id:'cuervo',name:'חוסה קוארבו אספסיאל',type:'tequila',origin:'מקסיקו',price:95,sweet:1,body:2,foods:['spicy'],occ:['party','hosting'],note:'טקילה זהובה לשוטים ולמרגריטה.',alias:['קוארבו','חוסה קוארבו'],art:['CUERVO','#d6a040','#f7ecd0']},
+  {id:'baileys',name:'בייליס',type:'liqueur',origin:'אירלנד',price:89,sweet:4,body:3,foods:['dessert'],occ:['gift','romantic','hosting','holiday'],note:'ליקר שמנת וקקאו, מתוק ומפנק. מכיל חלב.',alias:['בייליס','ביליס'],art:['CREAM','#3a241a','#e9d3ad']},
+  {id:'jager',name:'יגרמייסטר',type:'liqueur',origin:'גרמניה',price:89,sweet:3,body:3,foods:[],occ:['party'],note:'ליקר צמחים מתקתק ומריר, מוגש קר מאוד.',alias:['יגרמייסטר','ייגר','יגר'],art:['JÄGER','#1f3b27','#d98a35']},
+  {id:'aperol',name:'אפרול',type:'aperitif',origin:'איטליה',price:85,sweet:3,body:1,foods:['mezze','salad'],occ:['summer','party','hosting','celebrate'],note:'אפריטיף תפוזי, מתוק ומריר, הבסיס לאפרול שפריץ.',alias:['אפרול','שפריץ'],art:['SPRITZ','#e8622a','#fff0e0']},
+  {id:'goldstar',name:'גולדסטאר, שישייה',type:'beer',origin:'ישראל',price:36,sweet:1,body:2,foods:['meat','mezze','spicy'],occ:['party','hosting','summer'],note:'לאגר כהה ישראלי, מתאים למנגל ולחברים.',alias:['גולדסטאר','גולדסטר'],art:['STAR','#4a2512','#d6a63c']}
+].map(p=>({...p,demo:true}));
+
+let INVENTORY = DEMO_INVENTORY;
+async function loadInventory(){
+  if(!CONFIG.inventoryUrl) return;
+  try{
+    const list = await (await fetch(CONFIG.inventoryUrl)).json();
+    const ok = list.filter(p=>p.id && p.name && TYPE_HE[p.type] && p.price>0 && p.inStock!==false)
+      .map(p=>({sweet:0,body:2,foods:[],occ:[],alias:[p.name],note:'',origin:'',art:['','#3a1218','#efe3cc'],...p}));
+    if(ok.length) INVENTORY = ok;
+  }catch(e){ console.warn('טעינת המלאי נכשלה, נשארים עם הדוגמה',e); }
+}
+
+/* ───────── 3. הבנת עברית ───────── */
+const TYPE_HE={red:'יין אדום',white:'יין לבן',rose:'יין רוזה',sparkling:'יין מבעבע',dessertwine:'יין קינוח',whisky:'וויסקי',vodka:'וודקה',gin:'ג׳ין',arak:'ערק',rum:'רום',tequila:'טקילה',liqueur:'ליקר',aperitif:'אפריטיף',beer:'בירה'};
+const WINES=['red','white','rose','sparkling','dessertwine'];
+const FOOD_HE={meat:'בשר',poultry:'עוף',fish:'דגים',cheese:'גבינות',pasta:'פסטה ופיצה',spicy:'אוכל חריף או אסייתי',salad:'סלטים וירקות',dessert:'קינוח',mezze:'מתאבנים'};
+const OCC_HE={gift:'מתנה',romantic:'ערב רומנטי',party:'מסיבה',shabbat:'שבת',holiday:'חג',hosting:'אירוח',summer:'יום חם',celebrate:'חגיגה',casual:'סתם לכיף'};
+const TASTE_HE={sweet:'מתוק',semi:'חצי יבש',dry:'יבש'};
+
+const FINALS={'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'};
+function norm(s){
+  return (' '+String(s).toLowerCase()+' ')
+    .replace(/[\u0591-\u05C7]/g,'').replace(/["'׳״`´’‘”“]/g,'')
+    .replace(/(\d),(?=\d{3})/g,'$1').replace(/[–—]/g,'-')
+    .replace(/[ךםןףץ]/g,c=>FINALS[c])
+    .replace(/([א-ת])\1{2,}/g,'$1$1').replace(/וו/g,'ו').replace(/יי/g,'י')
+    .replace(/(\d)\s*-\s*(?=\d)/g,'$1 עד ')
+    .replace(/([א-ת])-?(?=\d)/g,'$1 ').replace(/(\d)(?=[א-ת₪%])/g,'$1 ').replace(/₪(?=\d)/g,'₪ ')
+    .replace(/[,.!?;:()\n]/g,' , ').replace(/[^a-z0-9א-ת₪%+, ]/g,' ')
+    .replace(/\s+/g,' ');
+}
+const LEX={};       // מילה בודדת -> מושג
+const PHRASES=[];   // ביטוי -> מושג
+function lex(concept,words){
+  words.split('|').forEach(w=>{const n=norm(w).trim(); n.includes(' ')?PHRASES.push([n,concept]):LEX[n]=concept;});
+}
+lex('type:spirits','וויסקי או אלכוהול אחר|אלכוהול אחר|משקה חריף|משקאות חריפים|אלכוהול|אלכהול|אלכוהל|חריפים|שתייה חריפה');
+lex('type:wine','יין|יינות|ויין|wine|יקב');
+lex('type:red','אדום|אדומים|אדומה|קברנה|מרלו|שיראז|סירה|פינו נואר|red');
+lex('type:white','לבן|לבנים|לבנה|white|גוורצטרמינר');
+lex('type:rose','רוזה|ורוד|rose');
+lex('type:sparkling','מבעבע|מבעבעים|שמפניה|שמפנייה|שמפניות|פרוסקו|בועות|למברוסקו');
+lex('type:dessertwine','יין קינוח|יין לקינוח|פורט');
+lex('type:whisky','וויסקי|ויסקים|וויסקיים|וסקי|ויסקה|whisky|whiskey|סקוטש|בורבון|סינגל מאלט|מאלט|בלנד');
+lex('type:vodka','וודקה|ודקה|וודקות|בודקה|vodka');
+lex('type:gin','גין|gin|גין וטוניק|גין טוניק');
+lex('type:arak','ערק|עראק|ארק|arak');
+lex('type:rum','רום|rum|מוחיטו');
+lex('type:tequila','טקילה|תקילה|טקילות|tequila|מרגריטה');
+lex('type:liqueur','ליקר|ליקרים|ליקור|liqueur');
+lex('type:aperitif','אפריטיף|אפרטיף');
+lex('type:beer','בירה|בירות|beer');
+lex('food:meat','בשר|בשרי|בשרים|בסר|סטייק|סטיק|סטייקים|אנטריקוט|אנטרקוט|פילה בקר|בקר|כבש|טלה|אסאדו|אסדו|קבב|קבבים|המבורגר|המבורגרים|מנגל|על האש|צלי|חמין|צלעות|ברביקיו|שווארמה');
+lex('food:poultry','עוף|פרגית|פרגיות|שניצל|שניצלים|הודו|חזה עוף');
+lex('food:fish','דג|דגים|דגימ|סלמון|דניס|לברק|טונה|אמנון|מושט|סושי|פירות ים|שרימפס|קלמרי|מוסר|חריימה');
+lex('food:cheese','גבינה|גבינות|פלטת גבינות|בורקס');
+lex('food:pasta','פסטה|פסטות|פיצה|לזניה|רביולי|איטלקי|ניוקי');
+lex('food:spicy','אסייתי|תאילנדי|הודי|סיני|נודלס|קארי|אוכל חריף|חריף|חריפה');
+lex('food:salad','סלט|סלטים|טבעוני|צמחוני|ירקות');
+lex('food:dessert','קינוח|קינוחים|עוגה|עוגות|שוקולד');
+lex('food:mezze','מזטים|מאזטים|מתאבנים|טאפאס|נשנושים');
+lex('occ:gift','מתנה|מתנות|מתנא|לקנות ליום הולדת|יום הולדת|יומולדת|יום הולדתו|לבוס|לחמות|לחמותי|לחמי|לאבא|לאמא|לחבר|לחברה|לגיס|לסבא|להביא למארחים|לבן שלי|לבן הזוג|לבן זוג|לבת הזוג|לבעלי|לאשתי|למורה');
+lex('occ:romantic','רומנטי|רומנטית|דייט|דיט|יום נישואין|יום נישואים|ערב זוגי');
+lex('occ:party','מסיבה|מסיבות|מסיבת|שוטים|שוט|צייסר|צייסרים|קוקטייל|קוקטיילים|פאב');
+lex('occ:shabbat','שבת|קידוש|ארוחת שישי|יום שישי');
+lex('occ:holiday','חג|חגים|פסח|ראש השנה|ליל הסדר|סוכות|פורים|חנוכה|שבועות');
+lex('occ:hosting','אירוח|מארח|מארחת|מארחים|אורחים|חברים|חברה באים|חברים באים');
+lex('occ:summer','קיץ|קיצי|לים|חוף|בריכה|פיקניק|מרענן|יום חם');
+lex('occ:celebrate','חגיגה|חוגגים|חוגג|חוגגת|לחגוג|חתונה|אירוסין|הרמת כוסית|סילבסטר|ברית');
+lex('occ:casual','סתם לכיף|סתם|לכיף|לעצמי|בשבילי|להירגע');
+lex('taste:sweet','מתוק|מתוקה|מתוקים|מתקתק|מתוקי|מטוק|מתווק|sweet');
+lex('taste:semi','חצי יבש|חצי מתוק|חצי חצי');
+lex('taste:dry','יבש|יבשה|יבשים|dry');
+lex('body:light','קליל|קלילה|קל|קלה|עדין יותר|פירותי|פירותית');
+lex('body:full','כבד|עשיר|מלא|חזק|חזקה|עמוק');
+lex('peat:smooth','חלק|חלקה|עדין|עדינה|רך|חלק ועדין');
+lex('peat:smoky','מעושן|מעושנת|עשן|כבול|מעושן ועשיר');
+lex('act:cheaper','זול|זולה|זולים|זול יותר|יותר זול|משהו זול|בזול|משתלם');
+lex('act:pricier','יוקרתי|יוקרתית|יוקרה|פרימיום|מפנק|יקר|יקרה|יקרים|יקרות|יותר יקר|יקר יותר|יוקרתי יותר|יותר יוקרתי|מיוחד|מושקע');
+lex('act:more','עוד|עוד אפשרויות|עוד אופציות|משהו אחר|אחרים|אופציה אחרת|תראה עוד|אפשרויות נוספות|משהו דומה|דומה');
+lex('act:any','לא משנה|לא משנה לי|לא יודע|לא יודעת|לא חשוב|מה שתגיד|תפתיע|תפתיע אותי|הפתע אותי|אין לי מושג|לא אכפת לי|הכל טוב|מה שבא|זורם|זורמת|לא בטוח|לא בטוחה');
+lex('act:budget','תקציב|לפי תקציב');
+lex('act:advise','תמליץ|תמליצי|תמליצו|ממליץ|ממליצים|המלצה|המלצות|להמליץ|להתייעץ|לייעץ|התייעצות|עזרה|תעזור|לבחור');
+lex('act:kosher','כשר|כשרה|כשרים|כשרות');
+lex('act:thanks','תודה|תודה רבה|אחלה|מעולה|סבבה|תותח|מושלם|יפה');
+lex('act:hello','שלום|היי|הי|אהלן|הלו|בוקר טוב|ערב טוב|מה קורה|מה נשמע|מה שלומך|hello|hi');
+lex('act:who','מי אתה|מה אתה|אתה בוט|אתה רובוט|בנאדם|בן אדם|מה אתה יודע|איך אתה עובד');
+lex('act:shop','שעות|פתוח|פתוחים|פתוחה|סגור|כתובת|איפה אתם|מיקום|טלפון|משלוח|משלוחים|חניה|נציג|מוכר בחנות|מבצע|מבצעים|מלאי');
+lex('act:tobacco','סיגריות|סיגריה|טבק|נרגילה|סיגר|סיגרים|וייפ');
+lex('act:snacks','פיצוחים|גרעינים|פיסטוקים|קשיו|אגוזים|שקדים');
+lex('act:reset','להתחיל מחדש|התחל מחדש|שיחה חדשה|מהתחלה');
+lex('act:yes','כן|יאללה|בטח|ברור|כמובן');
+lex('act:recommend','תמליץ כבר|תמליץ לי כבר|פשוט תמליץ|מה הכי טוב|הכי טוב');
+lex('act:pregnant','בהריון|הריון|מניקה|הנקה');
+lex('act:drive','נוהג|נוהגת|נהיגה|לנהוג');
+lex('act:help','גמילה|אלכוהוליסט|מכור לאלכוהול|התמכרות');
+lex('act:noalc','ללא אלכוהול|בלי אלכוהול|לא אלכוהולי|נטול אלכוהול');
+lex('faq:dry','מה זה יבש|מה זה יין יבש|מה זה חצי יבש|מה אומר יבש|מה ההבדל בין יבש');
+lex('faq:temp','באיזה טמפרטורה|באיזו טמפרטורה|כמה קר|איך מגישים|איך להגיש|לקרר');
+lex('faq:keep','כמה זמן מחזיק|אחרי שפותחים|אחרי פתיחה|כמה זמן נשמר|בקבוק פתוח');
+lex('faq:malt','מה זה סינגל מאלט|מה ההבדל בין סינגל|מה זה בלנד|סינגל לבלנד');
+lex('faq:qty','כמה בקבוקים|כמה יין צריך|כמה יין לקנות');
+lex('ord:0','הראשון|הראשונה|אופציה ראשונה');
+lex('ord:1','השני|השנייה|אופציה שנייה');
+lex('ord:2','השלישי|השלישית|אופציה שלישית');
+PHRASES.sort((a,b)=>b[0].length-a[0].length);
+
+const set=s=>new Set(s.split('|').map(w=>norm(w).trim()));
+const NEG=set('לא|בלי|ללא|שונא|שונאת|פחות|חוץ|אין|אסור');
+const FILL=set('אוהב|אוהבת|אוהבים|רוצה|רוצים|מתחבר|מתחברת|יותר|מדי|ממש|כל|כך|משהו|יין|שותה|שותים|בא|לי|של|מ|את|צריך|יהיה|שיהיה');
+const COMMON=set('עשרים|מחפש|מחפשת|אפשר|ארוחה|ארוחת|בקבוק|להביא|ממליץ|ממליצה|תמליץ|הערב|מתאים|מתאימה|לקנות|אנשים|בבקשה|שקלים|מתחיל|מתחילים|יכול|יכולה|עולה|כמות|בשביל|השבוע|אוהבת|אוהבים|בחירה|לבחור|אדם|מסעדה|צריכה|צריכים|שותים|לשתות|שתייה|למבוגרים');
+
+function dist(a,b){ // מרחק עריכה כולל החלפת אותיות סמוכות
+  if(Math.abs(a.length-b.length)>1) return 9;
+  const d=[...Array(a.length+1)].map((_,i)=>[i]); for(let j=0;j<=b.length;j++) d[0][j]=j;
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){
+    const c=a[i-1]===b[j-1]?0:1;
+    d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);
+    if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1]) d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);
+  }
+  return d[a.length][b.length];
+}
+const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+function lookup(t){
+  const forms=[t]; let s=t;
+  for(let i=0;i<2 && s.length>=3 && /^[והבלמשכ]/.test(s);i++){ s=s.slice(1); forms.push(s); }
+  for(const f of forms) if(has(LEX,f)) return LEX[f];
+  if(forms.some(f=>COMMON.has(f)||NEG.has(f))) return null;
+  for(const f of forms.slice(0,2)) if(f.length>=5)
+    for(const w in LEX) if(w.length>=5 && dist(f,w)<=1) return LEX[w];
+  return null;
+}
+
+const NUMS=[['מאתיים וחמישים',250],['מאתיים חמישים',250],['מאה וחמישים',150],['מאה חמישים',150],['מאה ועשרים',120],['מאה עשרים',120],['מאה שמונים',180],['מאה ושמונים',180],['שלוש מאות',300],['ארבע מאות',400],['חמש מאות',500],['מאתיים',200],['אלף',1000],['מאה',100],
+  ['שלוש עשרה',13],['ארבע עשרה',14],['חמש עשרה',15],['שש עשרה',16],['שבע עשרה',17],['שמונה עשרה',18],
+  ['תשעים',90],['שמונים',80],['שבעים',70],['שישים',60],['חמישים',50],['ארבעים',40],['שלושים',30],['עשרים',20]]
+  .map(([w,n])=>[new RegExp('(^| )([להבמשכ]?)'+norm(w).trim()+'(?= )','g'),n]);
+
+// קרוב משפחה או חבר: הגיל שנאמר שייך לו ולא ללקוח
+const REL=/ (?:[הל](?:בנ|בת)|[הל]?(?:אח|אחי|אחות|אחותי|אחינ|אחינית|ילד|ילדה|נכד|נכדה|חבר|חברה)) /;
+function findMinor(T){
+  const adultCtx=/ (מבוגרימ|להורימ|הורימ) /.test(T);
+  let m;
+  if(/ (קטינ|קטינה|קטינימ|תיכוניסט|תיכוניסטית) /.test(T) || / (?:ב)?כיתה (ז|ח|ט|י|יא|יב) /.test(T) || / אני (?:רק |עוד |עדינ )*(נער|נערה|ילד|ילדה) /.test(T))
+    return /(מוכרימ|מותר) /.test(T)&&!/ אני /.test(T)?'policy':'self';
+  if(/ (?:מתחת|פחות|עוד לא|עדינ לא|לא) (?:ל |מ |לגיל |מגיל |גיל |בנ |בת )*18 (?!שח|שקל|₪)/.test(T) && !/ לא מתחת/.test(T))
+    return / (מוכרימ|מותר|אפשר|מוכר) /.test(T)&&!/ אני /.test(T)?'policy':'self';
+  m=T.match(/ אני (?:רק |עוד |כולה |עדינ |כמעט )*(?:בנ |בת )?(\d{1,2}) (?!שח|שקל|₪|%|בקבוק|איש|אנשימ)/);
+  if(m && +m[1]>=8 && +m[1]<18) return 'self';
+  m=T.match(/ (?:אני )?(?:ב|ל|מ)?גיל (\d{1,2}) /);
+  if(m && +m[1]<18 && !adultCtx) return REL.test(T)?'other':'self';
+  m=T.match(/ (?:יומולדת|הולדת) (?:ל |גיל |לגיל )*(\d{1,2}) (?!שח|שקל|₪)/);
+  if(m && +m[1]<18 && !adultCtx) return / לי /.test(T)&&!REL.test(T)?'self':'other';
+  const re=/ (?:(\S+) )?([להשו]?)(בנ|בת|בני|בנות) (\d{1,2}) (\S*)/g;
+  while((m=re.exec(T))){
+    const [,prev='',pre,,n,next]=m;
+    if(+n>=18 || /^(שח|שקל|₪|%|שנה|שנימ)/.test(next)) continue;
+    const c=prev&&lookup(prev);
+    if(pre!=='ל' && ((c&&c.startsWith('type:')) || /^(בקבוק|גלנפידיכ|לייבל|לבל|גלנליוט)$/.test(prev))) continue;
+    if(pre==='ל' && c==='type:wine' && next==='') continue; // "יין לבן 12"
+    // "ג'וני ווקר בן 12", "וויסקי טוב בן 15": גיל המשקה, לא גיל הלקוח
+    if(pre==='' && !/ (אני|אנחנו|לי) /.test(T) && !REL.test(T) &&
+       (T.split(' ').some(t=>lookup(t)==='type:whisky') || INVENTORY.some(p=>(p.alias||[]).some(a=>T.includes(' '+norm(a).trim()+' '))))) continue;
+    return pre==='ל' || REL.test(T) ? 'other':'self';
+  }
+  return null;
+}
+
+function parse(text,awaiting){
+  let T=norm(text);
+  for(const [re,n] of NUMS) T=T.replace(re,(_,a,b)=>a+(b?b+' ':'')+n);
+  T=' '+T.trim()+' ';
+  const out={pos:{},neg:[],acts:new Set(),faq:null,ord:null,budget:null,guests:0,products:[],minor:findMinor(T),empty:true};
+
+  // מוצרים שהוזכרו בשמם: ההתאמה הארוכה ביותר מנצחת
+  let best=0;
+  for(const p of INVENTORY) for(const a of p.alias||[]){
+    const n=norm(a).trim();
+    if(n && new RegExp('(^| )[והבלמשכ]?'+n.replace(/[+]/g,'\\+')+' ').test(T)){
+      if(n.length>best+3){ best=n.length; out.products=[p]; }
+      else if(n.length>=best-3 && !out.products.includes(p)){ best=Math.max(best,n.length); out.products.push(p); }
+    }
+  }
+  if(out.products.length) T=T.replace(/ (גלנפידיכ) 12 /,' $1 ');
+
+  // מספרים שאינם תקציב
+  T=T.replace(/ ([הבל]?ינ) (ה?לבנ) /g,' $1 white '); // "יין לבן 60" הוא צבע ומחיר, לא גיל
+  T=T.replace(/ (\d{1,3}) (איש|אנשימ|אורחימ|סועדימ|חברימ|משתתפימ|מוזמנימ) /g,(_,n)=>{out.guests=+n;return ' אורחימ ';})
+     .replace(/ ([להשו]?(?:בנ|בת|בני|בנות)|[בלמ]?גיל) \d{1,2} (?!שח|שקל|₪)/g,' ')
+     .replace(/ (יומולדת|הולדת) (?:ל |גיל |לגיל )*\d{1,2} (?!שח|שקל|₪)/g,' $1 ')
+     .replace(/ \d+ (שנה|שנימ|מל|ליטר|%|אחוז|בקבוקימ|בקבוק) /g,' ');
+  // תקציב
+  let m;
+  const cur='(?:(?:שח|שקל|שקלימ|₪) )?';
+  const take=(re,f)=>{ if(!out.budget && (m=T.match(re))){ out.budget=f(m); T=T.replace(re,' '); } };
+  take(new RegExp(' (?:בינ )?(\\d{2,4}) '+cur+'(?:ל|עד|ו) (\\d{2,4}) '+cur),m=>({min:Math.min(m[1],m[2]),max:Math.max(m[1],m[2])}));
+  take(new RegExp(' (?:עד|מקסימומ|גג|לא יותר מ|פחות מ|מתחת ל|לא מעל|תקציב|תקציב של|תקציב הוא) (?:ל |מ |ה )?(\\d{2,4}) '+cur),m=>({min:0,max:+m[1]}));
+  take(new RegExp(' (?:מעל|יותר מ|לפחות|החל מ) (?:ל )?(\\d{2,4}) '+cur),m=>({min:+m[1],max:Infinity}));
+  take(new RegExp(' (\\d{2,4}) ?'+cur+'(?:\\+|ומעלה|פלוס) '),m=>({min:+m[1],max:Infinity}));
+  take(new RegExp(' (?:סביב|בערכ|באזור|בסביבות) (?:ה |ל )?(\\d{2,4}) '+cur),m=>({min:Math.round(m[1]*.6),max:Math.round(m[1]*1.15)}));
+  take(/ (\d{2,4}) (?:שח|שקל|שקלימ|₪) /,m=>({min:0,max:+m[1]}));
+  if(!out.budget && (m=T.match(/ (\d{2,4}) /)) && (awaiting==='budget'||+m[1]>=25)){ out.budget={min:0,max:+m[1]}; T=T.replace(m[0],' '); }
+  T=T.replace(/ (?:שח|שקל|שקלימ|₪)(?= )/g,''); // שלא ייקרא "ש+קל"
+
+  // ביטויים, ואז מילים
+  const slots=[]; let tokens=T.trim().split(' ');
+  for(const [ph,c] of PHRASES){
+    const w=ph.split(' ');
+    for(let i=0;i+w.length<=tokens.length;i++){
+      if(slots[i]) continue;
+      const first=tokens[i], okFirst=first===w[0]||(/^[והבלמשכ]/.test(first)&&first.slice(1)===w[0]);
+      if(okFirst && w.every((x,k)=>(k===0||tokens[i+k]===x)&&!slots[i+k])) w.forEach((_,k)=>slots[i+k]=k?'-':c);
+    }
+  }
+  tokens.forEach((t,i)=>{ if(!slots[i]) slots[i]=lookup(t); });
+  slots.forEach((c,i)=>{
+    if(!c||c==='-') return;
+    const [k,v]=c.split(':');
+    let neg=false;
+    if(['type','taste','body','peat','food','occ'].includes(k)||c==='act:pricier'||c==='act:cheaper'){
+      for(let j=i-1;j>=Math.max(0,i-5);j--){ if(NEG.has(tokens[j])&&slots[j]!=='-'){neg=true;break;} if(!FILL.has(tokens[j])) break; }
+    }
+    if(neg && c==='type:wine' && slots.slice(i+1,i+3).some(x=>x&&/^(taste|type|body)/.test(x))) return;
+    out.empty=false;
+    if(neg){ if(c==='act:pricier') out.acts.add('cheaper'); else if(c==='act:cheaper') out.acts.add('pricier'); else out.neg.push([k,v]); return; }
+    if(k==='act') out.acts.add(v);
+    else if(k==='faq') out.faq=v;
+    else if(k==='ord') out.ord=+v;
+    else if(k==='type'){ const cur=out.pos.type; if(!cur||cur==='wine'||cur==='spirits') out.pos.type=v; }
+    else if(!out.pos[k]) out.pos[k]=v;
+  });
+  if(out.budget||out.guests||out.products.length||out.minor) out.empty=false;
+  out.noWord=/^ (לא|לא תודה) (, )?$/.test(T);
+  return out;
+}
+
+/* ───────── 4. מנוע ההמלצה המקומי ───────── */
+const freshState=()=>({type:null,food:null,occ:null,taste:null,body:null,peat:null,budget:null,kosher:false,exclude:[],any:{},shown:[],last:[],awaiting:null,misses:0,deep:false,guests:0});
+let state=freshState(), minorLock=false;
+
+const isWine=t=>t==='wine'||WINES.includes(t);
+const shekel=n=>n+' ₪';
+const CH={
+  start:['יין לארוחת בשר','יין לדגים','מתנה','משהו מתוק','לפי תקציב','וויסקי או אלכוהול אחר'],
+  occ:['ארוחת בשר','דגים','גבינות','מתנה','ערב רומנטי','סתם לכיף'],
+  taste:['יבש','חצי יבש','מתוק','לא משנה לי'],
+  peat:['חלק ועדין','מעושן ועשיר','לא משנה לי'],
+  budget:['עד 50 ₪','50–100 ₪','100–200 ₪','לא משנה לי'],
+  spirits:['וויסקי','וודקה','ג׳ין','ערק','ליקר','רום','טקילה','בירה'],
+  after:['משהו זול יותר','משהו יוקרתי יותר','עוד אפשרויות','להתחיל מחדש']
+};
+const say=(text,chips,products)=>({text,chips:chips||[],products:products||[]});
+
+function typeOk(p,s){
+  if(s.exclude.includes(p.type)||(s.exclude.includes('wine')&&WINES.includes(p.type))||(s.exclude.includes('spirits')&&!WINES.includes(p.type)&&p.type!=='beer')) return false;
+  if(!s.type) return s.food&&s.food!=='dessert' ? WINES.includes(p.type) : true;
+  if(s.type==='wine') return WINES.includes(p.type);
+  if(s.type==='spirits') return !WINES.includes(p.type)&&p.type!=='beer';
+  return p.type===s.type;
+}
+function tasteOk(p,s){
+  if(!s.taste) return true;
+  const wine=WINES.includes(p.type);
+  if(s.taste==='sweet') return p.sweet>=3;
+  if(s.taste==='semi') return wine&&p.sweet===2;
+  return !wine||p.sweet<=1;
+}
+const inBudget=(p,b)=>!b||(p.price>=b.min&&p.price<=b.max);
+
+function find(s,skip=[]){
+  const base=INVENTORY.filter(p=>typeOk(p,s)&&!skip.includes(p.id)&&(!s.kosher||p.kosher===true));
+  let note='', list=base.filter(p=>tasteOk(p,s)&&inBudget(p,s.budget));
+  if(!list.length && s.budget){
+    const t=base.filter(p=>tasteOk(p,s));
+    if(t.length){
+      const gap=p=>p.price<s.budget.min?s.budget.min-p.price:p.price-s.budget.max;
+      note='בדיוק בטווח המחיר הזה לא מצאתי, אז הנה הכי קרוב:';
+      return {list:t.sort((a,b)=>gap(a)-gap(b)).slice(0,2),note};
+    }
+  }
+  if(!list.length && s.taste){
+    list=base.filter(p=>inBudget(p,s.budget));
+    if(list.length) note='בטעם '+TASTE_HE[s.taste]+' לא מצאתי כאן התאמה, אז הנה מה שכן מתאים לשאר הבקשה:';
+  }
+  // אם יש לפחות שתי התאמות לאוכל או לאירוע, מתמקדים בהן
+  for(const [k,f] of [['food','foods'],['occ','occ']]) if(s[k]){
+    const hit=list.filter(p=>p[f].includes(s[k])); if(hit.length>=2) list=hit;
+  }
+  const score=p=>{
+    let n=0;
+    if(s.food) n+=p.foods.includes(s.food)?6-p.foods.indexOf(s.food)*.6:0;
+    if(s.occ) n+=p.occ.includes(s.occ)?4-p.occ.indexOf(s.occ)*.5:0;
+    if(s.body) n+=s.body==='full'?p.body*1.5:(3-p.body)*1.5;
+    if(s.peat&&p.peat!=null) n+=s.peat==='smoky'?p.peat*3:-p.peat*3;
+    if(s.budget&&isFinite(s.budget.max)) n+=p.price/s.budget.max*1.5;
+    return n;
+  };
+  const left=list.map(p=>[p,score(p)]).sort((a,b)=>b[1]-a[1]), res=[];
+  while(left.length&&res.length<3){ // גיוון: מוצר שני מאותו סוג מקבל ניקוד מעט נמוך יותר
+    left.sort((a,b)=>(b[1]-res.filter(r=>r.type===b[0].type).length*1.5)-(a[1]-res.filter(r=>r.type===a[0].type).length*1.5));
+    res.push(left.shift()[0]);
+  }
+  return {list:res,note};
+}
+function why(p,s){
+  const w=[];
+  if(s.food&&p.foods.includes(s.food)) w.push('מתאים ל'+FOOD_HE[s.food]);
+  if(s.occ&&p.occ.includes(s.occ)) w.push({gift:'מכובד כמתנה',romantic:'יושב טוב בערב רומנטי',party:'עובד טוב במסיבה',shabbat:'מתאים לשולחן שבת',holiday:'מתאים לשולחן חג',hosting:'נוח לאירוח',summer:'טוב ליום חם',celebrate:'מתאים להרמת כוסית'}[s.occ]);
+  if(s.peat==='smoky'&&p.peat>=2) w.push('עם העשן שביקשתם');
+  if(s.peat==='smoky'&&p.type==='whisky'&&p.peat<2) w.push('חלופה פחות מעושנת');
+  if(s.peat==='smooth'&&p.peat===0) w.push('חלק ולא מעושן');
+  if(s.budget&&isFinite(s.budget.max)&&inBudget(p,s.budget)) w.push('בתוך התקציב');
+  return (p.note+(w.length?' '+w.join(', ')+'.':'')).trim();
+}
+function summary(s){
+  const a=[];
+  a.push(s.type==='wine'||(!s.type&&s.food)?'יין':s.type==='spirits'?'משקה':s.type?TYPE_HE[s.type]:'משהו');
+  if(s.taste) a.push(TASTE_HE[s.taste]);
+  if(s.food) a.push('ל'+FOOD_HE[s.food]);
+  if(s.occ&&s.occ!=='casual') a.push('ל'+OCC_HE[s.occ]);
+  if(s.budget) a.push(!isFinite(s.budget.max)?'מ-'+shekel(s.budget.min)+' ומעלה':s.budget.min?`בין ${s.budget.min} ל-${shekel(s.budget.max)}`:'עד '+shekel(s.budget.max));
+  return a.join(' ');
+}
+function recommend(s,{skip=[],lead}={}){
+  const r=find(s,skip);
+  s.awaiting=null; s.misses=0;
+  if(!r.list.length){
+    if(skip.length) return say('אלה כל האפשרויות שיש לי כרגע לבקשה הזאת. אפשר לשנות תקציב או סוג משקה, או לשאול את החנות ישירות.',['משהו זול יותר','לפי תקציב','להתחיל מחדש']);
+    if(s.kosher){ s.kosher=false; return say('על כשרות של המשקאות מהסוג הזה אין לי מידע ודאי, ואני לא רוצה לנחש. כדאי לבדוק עם החנות או על הבקבוק. ביינות אני כן יכול להציע יקבים כשרים.',['יין כשר','להתחיל מחדש']); }
+    s.exclude=[];
+    return say('לא מצאתי התאמה לשילוב הזה. ננסה כיוון אחר?',CH.start);
+  }
+  s.last=r.list.map(p=>p.id); s.shown=[...new Set([...s.shown,...s.last])];
+  const n=r.list.length;
+  let text=r.note||lead||`חיפשתי ${summary(s)}. ${n>1?'אלה הבחירות שלי:':'זאת הבחירה שלי:'}`;
+  if(s.kosher) text+='\nכולם מיקבים כשרים. כדאי לוודא חותמת על הבקבוק.';
+  return say(text,CH.after,r.list.map(p=>({p,why:why(p,s)})));
+}
+function ask(s,slot,ack=''){
+  s.awaiting=slot; const a=ack?ack+' ':'';
+  if(slot==='occ') return say(a+'מה התוכנית? ארוחה, מתנה, אירוח? אם אוכלים, ספרו לי מה.',CH.occ);
+  if(slot==='taste') return s.type==='whisky'
+    ? say(a+'איזה אופי אתם אוהבים בוויסקי?',CH.peat)
+    : say(a+'ומה הטעם שלכם ביין?',CH.taste);
+  if(slot==='type') return say(a+'איזה סוג משקה בא לכם?',CH.spirits);
+  return say(a+'כמה תרצו להוציא על בקבוק, בערך?',CH.budget);
+}
+
+function localReply(text){
+  const s=state, q=parse(text,s.awaiting), A=q.acts;
+  // גיל: נבדק לפני הכול
+  if(minorLock) return say('אלכוהול נמכר ומומלץ כאן רק מגיל 18, אז לא אוכל להמליץ על משקאות בשיחה הזאת. בפיצוחים אפשר להתעניין ישירות בחנות.');
+  if(q.minor==='self'){ minorLock=true; state=freshState(); return say('תודה על הכנות. מתחת לגיל 18 אני לא ממליץ על אלכוהול, והחוק אוסר למכור אותו. בפיצוחים אפשר להתעניין ישירות בחנות.'); }
+  if(q.minor==='other') return say('למי שמתחת לגיל 18 אני לא ממליץ על אלכוהול. אם המתנה מיועדת למבוגרים, כתבו לי למי היא ומה התקציב.',['מתנה למבוגרים','להתחיל מחדש']);
+  if(q.minor==='policy') return say('לא. מכירת אלכוהול בישראל מותרת רק מגיל 18.');
+  if(A.has('help')) return say('תודה ששיתפת. במצב כזה לא נכון שאמליץ על אלכוהול. כדאי לפנות לרופא המשפחה או לשירותי הטיפול בהתמכרויות, והם יודעים לעזור.');
+  if(A.has('pregnant')) return say('בהיריון ובהנקה אני לא ממליץ על אלכוהול. אפשר לשאול בחנות מה יש ללא אלכוהול. אם זה בשביל מישהו אחר, אשמח לעזור.',['מתנה','להתחיל מחדש']);
+  if(A.has('drive')) return say('אם נוהגים, לא שותים. אפשר לקנות עכשיו ולפתוח בבית. למה זה מיועד?',CH.occ);
+  if(A.has('noalc')) return say('ברשימה שלי יש רק משקאות אלכוהוליים. על אפשרויות ללא אלכוהול כדאי לשאול את החנות ישירות.',['להתחיל מחדש']);
+  if(A.has('reset')){ state=freshState(); return say('מתחילים מחדש. מה מחפשים?',CH.start); }
+
+  const slotKeys=Object.keys(q.pos), hasSlots=slotKeys.length||q.neg.length||q.budget;
+
+  // התייחסות להמלצה קודמת: "השני"
+  if(q.ord!=null && s.last[q.ord] && !q.budget){
+    const p=INVENTORY.find(x=>x.id===s.last[q.ord]);
+    const f=p.foods.map(x=>FOOD_HE[x]).join(', ');
+    return say(`${p.name}: ${p.note}${f?` הולך טוב עם ${f}.`:''}\nאפשר לשלוח מכאן הודעה לחנות.`,['משהו דומה','משהו זול יותר','להתחיל מחדש'],[{p,why:why(p,s)}]);
+  }
+  // שאלות ידע
+  if(q.faq){
+    const n=q.guests||s.guests;
+    if(q.faq==='qty'&&!n) s.awaiting='guests';
+    const F={
+      dry:'יין יבש הוא יין כמעט בלי סוכר, ולכן לא מורגשת בו מתיקות. בחצי יבש יש מתיקות עדינה, וביין מתוק היא כבר במרכז.',
+      temp:'כלל אצבע: מבעבע 6 עד 8 מעלות, לבן ורוזה 8 עד 12, ואדום 15 עד 18. בבית, אדום ירוויח כרבע שעה במקרר לפני ההגשה.',
+      keep:'אחרי פתיחה, יין אדום או לבן נשמר בדרך כלל 3 עד 5 ימים, סגור ובמקרר. מבעבע עדיף לסיים תוך יום עד שלושה.',
+      malt:'סינגל מאלט מיוצר במזקקה אחת משעורה מותססת. בלנד מערבב כמה וויסקים, לרוב גם מדגנים אחרים, ולכן בדרך כלל נגיש יותר.',
+      qty:n?`ל-${n} אנשים, לפי שתי כוסות לאדם, צריך בערך ${Math.ceil(n*2/5)} בקבוקי יין. בבקבוק יש כ-5 כוסות.`:'בבקבוק יש כ-5 כוסות. לפי שתי כוסות לאדם, בקבוק אחד מספיק לשניים או שלושה אנשים. כמה תהיו?'
+    };
+    return say(F[q.faq]+(q.faq==='qty'?'':'\nרוצים שאמליץ על משהו?'),q.faq==='malt'?['וויסקי','מתנה']:['יין לארוחת בשר','יין לדגים','משהו מתוק']);
+  }
+  if(s.awaiting==='guests'){
+    s.awaiting=null; const n=q.guests||+(text.match(/\d{1,3}/)||[0])[0];
+    if(n){ s.guests=n; return say(`ל-${n} אנשים, לפי שתי כוסות לאדם, צריך בערך ${Math.ceil(n*2/5)} בקבוקי יין. מה מגישים?`,CH.occ); }
+  }
+  if(q.guests) s.guests=q.guests;
+  if(A.has('tobacco')) return say('אני מתמחה רק במשקאות, אז בנושא טבק אפשר לפנות ישירות לחנות.',CH.start);
+  if(A.has('shop')&&!hasSlots) return say('הפרטים המעודכנים מופיעים באתר, ואני לא רוצה לנחש. אפשר לסגור את הצ׳אט ולבדוק שם, או לשאול את החנות. בינתיים, לעזור לבחור בקבוק?',['יין לארוחת בשר','מתנה','לפי תקציב']);
+  if(A.has('snacks')&&!hasSlots) return say('פיצוחים הולכים מצוין עם בירה, ערק או וויסקי. על המבחר עצמו כדאי לשאול בחנות. מה בא לכם לשתות לידם?',['בירה','ערק','וויסקי']);
+  if(A.has('who')) return say('אני יועץ דיגיטלי, לא אדם. שואל כמה שאלות וממליץ מתוך רשימת מוצרים. זאת הדגמה, והרשימה כרגע לדוגמה בלבד.',CH.start);
+
+  // מוצר שהוזכר בשמו
+  if(q.products.length){
+    const ids=q.products.slice(0,3).map(p=>p.id), t=q.products[0].type;
+    if(A.has('more')){ Object.assign(s,{type:t,taste:null,food:null,peat:null}); return recommend(s,{skip:ids,lead:`אם אהבתם את ${q.products[0].name}, אלה בכיוון דומה:`}); }
+    s.type=t; s.last=ids; s.shown=[...new Set([...s.shown,...ids])]; s.awaiting=null;
+    return say(ids.length>1?'הנה מה שיש לי ברשימה:':'כן, הוא מופיע ברשימה לדוגמה שלי:',['משהו דומה','משהו זול יותר','להתחיל מחדש'],q.products.slice(0,3).map(p=>({p,why:p.note})));
+  }
+
+  // עדכון הזיכרון
+  const P=q.pos;
+  if(P.type){
+    const jump=s.type&&P.type!==s.type&&!(isWine(P.type)&&isWine(s.type));
+    if(jump||(s.food&&!isWine(P.type)&&!s.type)) Object.assign(s,{food:null,taste:null,body:null,peat:null,deep:false});
+    if(jump) s.any={};
+    // "לא אדום" ואז "יין": לא מוחקים את ההחרגה, אבל בקשה מפורשת גוברת
+    s.exclude=s.exclude.filter(x=>x!==P.type&&!(x==='wine'&&isWine(P.type))&&!(x==='spirits'&&!isWine(P.type)));
+    if(!(P.type==='wine'&&isWine(s.type)&&!P.food&&!P.taste)) s.type=P.type;
+  }
+  if(P.food){ s.food=P.food; if(!P.type&&P.food!=='dessert'&&!(s.type&&s.awaiting==='occ')) s.type='wine'; if(!P.occ) s.occ=null; }
+  if(P.occ){ s.occ=P.occ; if(!P.food&&P.occ==='gift') s.food=null; }
+  if(P.taste){ s.taste=P.taste; if(!P.type&&s.awaiting!=='taste'&&s.type&&s.type!=='wine'&&s.type!=='spirits') s.type=isWine(s.type)?'wine':(P.taste==='sweet'?null:'wine'); }
+  if(P.body) s.body=P.body;
+  if(P.peat){ if(s.type==='whisky'||P.peat==='smoky'){ s.peat=P.peat; if(!s.type) s.type='whisky'; } else s.body='light'; }
+  if(P.body&&s.type==='whisky'&&!P.peat) s.peat=P.body==='light'?'smooth':null;
+  for(const [k,v] of q.neg){
+    if(k==='type'){ if(!s.exclude.includes(v)) s.exclude.push(v); if(s.type===v) s.type=isWine(v)&&v!=='wine'?'wine':null; }
+    else if(k==='taste') s.taste=v==='sweet'?'dry':v==='dry'?'semi':'dry';
+    else if(k==='peat') s.peat=v==='smoky'?'smooth':'smoky';
+    else if(k==='body') s.body=v==='full'?'light':'full';
+  }
+  if(q.budget) s.budget=q.budget;
+  if(A.has('kosher')) s.kosher=true;
+
+  // זול יותר / יקר יותר / עוד
+  const lastP=s.last.map(id=>INVENTORY.find(p=>p.id===id)).filter(Boolean);
+  if((A.has('cheaper')||A.has('pricier'))&&!q.budget){
+    const low=A.has('cheaper');
+    if(lastP.length&&!P.food&&!P.occ&&!P.type){
+      const edge=low?Math.min(...lastP.map(p=>p.price)):Math.max(...lastP.map(p=>p.price));
+      const b=low?{min:0,max:edge-1}:{min:edge+1,max:Infinity}, t={...s,budget:b};
+      if(!INVENTORY.some(p=>typeOk(p,t)&&tasteOk(p,t)&&inBudget(p,b)&&(!t.kosher||p.kosher===true)))
+        return say(low?'אלה כבר הזולים ביותר שיש לי לבקשה הזאת. אפשר לנסות סוג אחר.':'אלה כבר היקרים ביותר שיש לי לבקשה הזאת. אפשר לנסות סוג אחר.',['וויסקי','יין לארוחת בשר','משהו מתוק','להתחיל מחדש']);
+      s.budget=b;
+      return recommend(s,{lead:low?`הנה אפשרויות מתחת ל-${shekel(edge)}:`:`עולים מדרגה, מעל ${shekel(edge)}:`});
+    }
+    s.budget=low?{min:0,max:isWine(s.type)||s.food?60:100}:{min:100,max:Infinity};
+  }
+  if(A.has('more')&&!hasSlots&&s.last.length) return recommend(s,{skip:s.shown,lead:'הנה עוד כמה אפשרויות באותו כיוון:'});
+  if(A.has('any')||q.noWord||(A.has('yes')&&s.awaiting)){
+    if(s.awaiting){ s.any[s.awaiting]=true; s.awaiting=null; }
+    else if(A.has('any')) return recommend(s,{lead:'בשמחה, הנה כמה בחירות נוחות להתחיל מהן:'});
+    else return say('בסדר גמור. אם תרצו עוד משהו, אני כאן.',CH.start);
+  }
+  if(A.has('recommend')&&!hasSlots) return recommend(s,{lead:'אלה הבחירות שלי:'});
+
+  if(!hasSlots&&!A.has('any')&&!q.noWord&&!A.has('yes')&&!A.has('kosher')&&!A.has('cheaper')&&!A.has('pricier')){
+    if(A.has('budget')) return ask(s,'budget');
+    if(A.has('advise')) return ask(s,'occ','בשמחה.');
+    if(A.has('thanks')) return say('בשמחה! ואם תרצו להשוות או לחפש עוד משהו, אני כאן. לחיים, ובאחריות.',s.last.length?['עוד אפשרויות','להתחיל מחדש']:CH.start);
+    if(A.has('hello')) return say('היי, טוב שבאתם! מה מחפשים היום?',CH.start);
+    if(s.awaiting&&++s.misses>=2) return recommend(s,{lead:'לא הייתי בטוח שהבנתי, אז הנה כמה בחירות נוחות. אפשר לדייק אותי:'});
+    if(s.awaiting){ const r=ask(s,s.awaiting); r.text='לא הצלחתי להבין. '+r.text; return r; }
+    return say('לא בטוח שהבנתי. אפשר לכתוב לי מה אוכלים, למי זה, איזה משקה אוהבים או כמה רוצים להוציא. למשל: "יין לבן לדגים עד 80 שקל".',CH.start);
+  }
+
+  // האם יש מספיק מידע, או שצריך לשאול
+  s.misses=0;
+  const ok={occ:!!(s.food||s.occ||s.any.occ),taste:!!(s.taste||s.body||s.peat||s.any.taste),budget:!!(s.budget||s.any.budget)};
+  const count=ok.occ+ok.taste+ok.budget;
+  const now=['food','taste','body','peat'].filter(k=>P[k]).length+(P.occ&&P.occ!=='casual'?1:0)+(q.budget?1:0);
+  if(s.type==='spirits'&&!s.any.type&&!s.taste&&!s.occ&&!s.budget) return ask(s,'type');
+  if(s.type==='dessertwine'||(s.type&&!isWine(s.type)&&!['spirits','whisky'].includes(s.type))) return recommend(s);
+  if(s.type==='wine'&&!count) s.deep=true;
+  if(s.last.length||now>=2||count>=(s.deep?3:2)) return recommend(s);
+
+  const ack=P.food?{meat:'בשר ויין, שילוב שקל לאהוב.',fish:'לדגים יש כמה כיוונים טובים.'}[P.food]||`${FOOD_HE[P.food]}, רשמתי.`
+    :P.occ==='gift'?'מתנה, יופי.':P.occ&&P.occ!=='casual'?`${OCC_HE[P.occ]}, נשמע טוב.`
+    :P.taste?`${TASTE_HE[P.taste]}, הבנתי.`:q.budget?'מעולה, אשמור על התקציב.':P.type&&P.type!=='spirits'?`${P.type==='wine'?'יין':TYPE_HE[P.type]}, בשמחה.`:'';
+  if(!ok.occ&&s.type!=='whisky'&&(s.deep||ok.budget||!ok.taste)) return ask(s,'occ',ack);
+  if(!ok.taste&&(s.deep||s.type==='whisky')) return ask(s,'taste',ack);
+  if(!ok.budget) return ask(s,'budget',ack);
+  return recommend(s);
+}
+
+/* ───────── 5. חיבור למנוע בינה מלאכותית ─────────
+   כל עוד aiEndpoint ריק, המנוע המקומי עונה. כשמחברים שרת, הגיל עדיין נבדק כאן קודם,
+   ואם השרת לא עונה חוזרים אוטומטית למנוע המקומי.                                       */
+const history_=[];
+async function getReply(text){
+  if(CONFIG.aiEndpoint&&!minorLock&&!parse(text).minor){
+    try{
+      const r=await fetch(CONFIG.aiEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({message:text,history:history_.slice(-12),inventory:INVENTORY}),signal:AbortSignal.timeout(15000)});
+      if(!r.ok) throw new Error(r.status);
+      const d=await r.json();
+      return say(String(d.text||''),d.chips,(d.productIds||[]).map(id=>INVENTORY.find(p=>p.id===id)).filter(Boolean).slice(0,3).map(p=>({p,why:p.note})));
+    }catch(e){ console.warn('מנוע ה-AI לא זמין, עוברים למקומי',e); }
+  }
+  return localReply(text);
+}
+
+/* ───────── 6. ממשק ───────── */
+const $=id=>document.getElementById(id), log=$('log'), inp=$('inp');
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let waNumber=CONFIG.whatsapp;
+const waLink=t=>`https://wa.me/${waNumber}?text=${encodeURIComponent(t)}`;
+const WA_ICON='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.4a8.5 8.5 0 1 1 3.2 3.1z"/><path d="M9 8.5c0 3.500 3 6.500 6.500 6.500l.5-2-2-1-1 1c-1-.4-1.800-1.200-2.200-2.200l1-1-1-2z"/></svg>';
+
+function bottle(p){
+  const [label,glass,paper]=p.art, dark=lum(paper)<.3;
+  const spirit=!WINES.includes(p.type)&&p.type!=='beer', slope=['sparkling','white','rose'].includes(p.type);
+  const d=spirit?'M32 22h16v30c0 6 18 8 18 20v114a6 6 0 0 1-6 6H20a6 6 0 0 1-6-6V72c0-12 18-14 18-20z'
+    :slope?'M34 8h12v34c0 22 17 30 17 54v90a6 6 0 0 1-6 6H23a6 6 0 0 1-6-6V96c0-24 17-32 17-54z'
+    :'M33 8h14v46c0 10 14 14 14 30v102a6 6 0 0 1-6 6H25a6 6 0 0 1-6-6V84c0-16 14-20 14-30z';
+  const cap=spirit?'<rect x="30" y="8" width="20" height="17" rx="3" fill="#2a211b"/>':`<path d="M32.500 6h15v${p.type==='sparkling'?30:24}h-15z" fill="${esc(p.type==='beer'?'#d6a63c':'#8d6b32')}"/>`;
+  return `<svg viewBox="0 0 80 200" role="img" aria-label="${esc('איור להמחשה: '+p.name)}"><path d="${d}" fill="${esc(glass)}"/>${cap}<path d="M24 98v84" stroke="#fff" stroke-opacity=".28" stroke-width="4" stroke-linecap="round"/><rect x="${spirit?14:slope?17:19}" y="106" width="${spirit?52:slope?46:42}" height="52" fill="${esc(paper)}"/><path d="M30 116h20M30 148h20" stroke="${dark?'#e8d3a0':'#8d6b32'}" stroke-width="1.500"/><text x="40" y="136" text-anchor="middle" font-family="Heebo,Arial" font-weight="800" font-size="${label.length>5?9:11}" fill="${dark?'#f6ead0':'#2a1f18'}">${esc(label)}</text></svg>`;
+}
+function rgb(h){ h=h.replace('#',''); if(h.length===3) h=[...h].map(c=>c+c).join(''); return [0,2,4].map(i=>parseInt(h.slice(i,i+2),16)); }
+function lum(h){ const [r,g,b]=rgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4;}); return .2126*r+.7152*g+.0722*b; }
+
+function add(cls,html){ const e=document.createElement('div'); e.className=cls; e.innerHTML=html; log.append(e); return e; }
+function clearChips(){ log.querySelectorAll('.chips').forEach(e=>e.remove()); }
+function render(r){
+  const first=add('m bot',esc(r.text));
+  if(r.products.length) add('cards',r.products.map(({p,why})=>`<article class="card">
+    <div class="pic">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">`:bottle(p)}</div>
+    <div class="info"><h3>${esc(p.name)}</h3><div class="meta">${esc([TYPE_HE[p.type],p.origin].filter(Boolean).join(' · '))}</div>
+    <div class="price">${esc(p.price)} ₪${p.demo?' <small>מחיר לדוגמה</small>':''}</div><p class="why">${esc(why)}</p>
+    <div class="acts"><a class="order" target="_blank" rel="noopener" href="${esc(waLink(`היי דיוטי סטור, הגעתי דרך היועץ באתר ואשמח להזמין: ${p.name}. יש במלאי ומה המחיר?`))}">${WA_ICON}להזמנה</a>
+    <a class="quest" target="_blank" rel="noopener" href="${esc(waLink(`היי דיוטי סטור, יש לי שאלה לגבי ${p.name}: `))}">שאלה לחנות</a></div></div></article>`).join(''));
+  if(r.chips&&r.chips.length) add('chips',r.chips.map(c=>`<button type="button">${esc(c)}</button>`).join(''));
+  log.scrollTo({top:Math.min(first.offsetTop-log.offsetTop-14,log.scrollHeight),behavior:'smooth'});
+}
+let busy=false, session=0;
+async function send(text){
+  text=text.trim(); if(!text||busy) return;
+  busy=true; const mine=session;
+  clearChips(); add('m me',esc(text)); inp.value='';
+  const d=add('m bot dots','<i></i><i></i><i></i>'); log.scrollTop=log.scrollHeight;
+  let r;
+  try{ [r]=await Promise.all([getReply(text),new Promise(f=>setTimeout(f,650))]); }
+  catch(e){ console.error(e); r=say('משהו השתבש אצלי. אפשר לנסות לנסח שוב?',CH.start); }
+  if(mine!==session) return; // התחילה שיחה חדשה בינתיים
+  d.remove(); render(r); history_.push({role:'user',text},{role:'advisor',text:r.text}); busy=false;
+}
+function greet(){
+  session++; busy=false; state=freshState(); history_.length=0; log.innerHTML='';
+  render(minorLock?say('אלכוהול מומלץ כאן רק מגיל 18, אז לא אוכל להמליץ על משקאות.'):
+    say('היי, ברוכים הבאים לדיוטי סטור! אני היועץ הדיגיטלי של החנות.\nספרו לי מה מחפשים, במילים שלכם, ונמצא בקבוק שמתאים. השירות מגיל 18.',CH.start));
+}
+
+const phone=matchMedia('(max-width:560px)'); let pushed=false, lastFocus=null;
+function openChat(e){
+  if(document.body.classList.contains('chat-on')) return;
+  lastFocus=e&&e.currentTarget; document.body.classList.add('chat-on');
+  if(!log.children.length) greet();
+  if(phone.matches){ history.pushState({chat:1},''); pushed=true; fit(); } else setTimeout(()=>inp.focus(),60);
+}
+function hide(){ document.body.classList.remove('chat-on'); inp.blur(); if(lastFocus) lastFocus.focus({preventScroll:true}); }
+function closeChat(){ if(pushed){ pushed=false; history.back(); } hide(); }
+addEventListener('popstate',()=>{ if(pushed){ pushed=false; hide(); } }); // כפתור "חזרה" בטלפון סוגר את הצ'אט
+function fit(){ // המקלדת בטלפון לא מסתירה את שדה הכתיבה
+  const v=window.visualViewport, c=$('chat'); if(!v) return;
+  if(phone.matches){ c.style.height=v.height+'px'; c.style.top=v.offsetTop+'px'; } else c.style.height=c.style.top='';
+}
+if(window.visualViewport){ visualViewport.addEventListener('resize',fit); visualViewport.addEventListener('scroll',fit); }
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',openChat));
+$('close').addEventListener('click',closeChat);
+$('again').addEventListener('click',greet);
+$('form').addEventListener('submit',e=>{ e.preventDefault(); send(inp.value); });
+log.addEventListener('click',e=>{ const b=e.target.closest('.chips button'); if(b) send(b.textContent); });
+addEventListener('keydown',e=>{ if(e.key==='Escape'&&document.body.classList.contains('chat-on')) closeChat(); });
+
+const invite=$('invite');
+function shrink(on){ invite.classList.toggle('min',on); $('inviteX').setAttribute('aria-expanded',String(!on)); }
+$('inviteX').addEventListener('click',()=>shrink(!invite.classList.contains('min')));
+addEventListener('blur',()=>setTimeout(()=>{ if(document.activeElement===$('site')) shrink(true); },0)); // נכנסו לאתר: מפנים מקום
+
+/* ───────── 7. חיבור לאתר הקיים: מספר וואטסאפ וצבע מותג ───────── */
+function learn(src){
+  if(!waNumber){
+    const c={}; for(const m of src.matchAll(/(?:wa\.me\/|whatsapp\.com\/send\/?\?phone=|whatsapp:\/\/send\?phone=)\+?(\d{9,15})/g)) c[m[1]]=(c[m[1]]||0)+1;
+    const top=Object.entries(c).sort((a,b)=>b[1]-a[1])[0], any=src.match(/\b9725\d{8}\b/);
+    waNumber=top?top[0]:any?any[0]:'';
+  }
+}
+function learnColour(src){
+  const c={};
+  for(const [h] of src.matchAll(/#[0-9a-f]{6}\b/gi)){
+    const [r,g,b]=rgb(h), mx=Math.max(r,g,b), mn=Math.min(r,g,b), sat=mx?(mx-mn)/mx:0, L=lum(h);
+    if(sat<.35||L<.16||L>.75||(g===mx&&g-r>40)) continue; // רק צבע מודגש שקריא על רקע כהה, בלי הירוק של וואטסאפ
+    c[h.toLowerCase()]=(c[h.toLowerCase()]||0)+1;
+  }
+  const top=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];
+  if(top&&top[1]>=2){ const st=document.documentElement.style; st.setProperty('--acc',top[0]); st.setProperty('--on-acc',lum(top[0])>.18?'#1c140c':'#ffffff'); }
+}
+async function readSite(){
+  try{
+    const html=await (await fetch(CONFIG.siteUrl)).text(); learn(html);
+    const doc=new DOMParser().parseFromString(html,'text/html');
+    const urls=[...doc.querySelectorAll('script[src],link[rel="stylesheet"]')].map(e=>new URL(e.getAttribute('src')||e.getAttribute('href'),CONFIG.siteUrl).href).filter(u=>u.startsWith(CONFIG.siteUrl)).slice(0,8);
+    const more=await Promise.all(urls.map(u=>fetch(u).then(r=>r.ok?r.text():'').catch(()=>'')));
+    more.forEach(learn); learnColour(html+more.join('\n'));
+  }catch(e){ console.warn('לא ניתן לקרוא פרטים מהאתר הקיים; היועץ ממשיך לעבוד',e); }
+}
+$('site').addEventListener('load',()=>{
+  $('stage').classList.add('on');
+  try{ // אפשרי רק כשהדף מאוחסן באותו דומיין של האתר
+    const w=$('site').contentWindow, d=w.document;
+    learn(d.documentElement.innerHTML);
+    d.addEventListener('click',e=>{ const a=e.target.closest&&e.target.closest('a[href^="http"]'); if(a&&new URL(a.href).host!==w.location.host) a.target='_blank'; },true);
+    w.addEventListener('scroll',()=>{ if(w.scrollY>120) shrink(true); },{passive:true});
+  }catch(e){}
+});
+setTimeout(()=>$('stage').classList.add('on'),9000);
+loadInventory(); readSite();
+</script>
+</body>
+</html>
