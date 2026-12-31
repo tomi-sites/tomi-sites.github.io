@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 פרומפטים לבניית אתרים | TOMI</title>
+<meta name="description" content="עשרה פרומפטים וכלים שפורסמו ברשת לבניית אתרים עם Claude Code, עם מקור, הוכחות וכפתור העתקה.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#122024; --panel:#192b30; --panel2:#0d181b; --line:#2c4349;
+  --text:#f1ebe0; --soft:#b9c4c1; --accent:#f2ad7e; --accent-ink:#2a1407;
+  --good:#a5d3ae; --warn:#f0cf7a;
+  --head:"Rubik","Assistant",sans-serif; --body:"Assistant","Segoe UI",sans-serif;
+  --mono:ui-monospace,"Cascadia Code",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 18px/1.65 var(--body)}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--head);line-height:1.2;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:var(--accent);text-underline-offset:4px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+svg{flex:none}
+[hidden]{display:none!important}
+
+header{padding:72px 0 44px}
+.brand{font-family:var(--head);font-weight:600;color:var(--accent);margin-bottom:18px}
+h1{font-size:clamp(2.2rem,6vw,4rem);font-weight:700;max-width:16ch}
+.lead{margin-top:20px;font-size:1.2rem;color:var(--soft);max-width:58ch}
+
+.pick{background:var(--accent);color:var(--accent-ink);border-radius:24px;padding:clamp(24px,4vw,44px);display:grid;gap:28px}
+.pick h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}
+.pick p{margin-top:12px;max-width:62ch}
+.pick .label{font-weight:700;margin:0 0 8px}
+.pick ol{margin:0;padding-inline-start:22px;display:grid;gap:10px}
+.pick a{color:inherit;font-weight:700}
+.pick .go{display:inline-flex;align-items:center;min-height:48px;margin-top:20px;padding:8px 22px;border-radius:12px;background:var(--accent-ink);color:#fff;text-decoration:none}
+.pick :focus-visible{outline-color:var(--accent-ink)}
+
+.know{margin:44px 0;display:grid;gap:14px 40px;color:var(--soft)}
+.know strong{color:var(--text)}
+
+.filters{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--line);padding:12px 0}
+.filters .wrap{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;padding:4px}
+.filters button{flex:none;min-height:44px;padding:6px 16px;border-radius:12px;border:1px solid var(--line);background:transparent;cursor:pointer;font-weight:600}
+.filters button:hover{border-color:var(--accent)}
+.filters button[aria-pressed=true]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.count{color:var(--soft);padding:22px 0 0}
+
+.card{padding:44px 0;border-bottom:1px solid var(--line);display:grid;gap:28px;scroll-margin-top:80px}
+.card h2{font-size:clamp(1.5rem,3vw,2rem)}
+.orig{color:var(--soft);margin-top:4px}
+.tags{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px;font-weight:600}
+.status{display:inline-flex;align-items:center;gap:7px}
+.status.good{color:var(--good)} .status.warn{color:var(--warn)}
+.block{margin-top:20px}
+.block h3{font-size:1.05rem;font-weight:600;margin-bottom:5px}
+.block p,.block li{color:var(--soft)}
+.block ul,.block ol{margin:0;padding-inline-start:22px;display:grid;gap:6px}
+.alert{display:flex;gap:12px;margin-top:20px;padding:14px 16px;border-radius:14px;background:#33301f;color:#f7e6b7}
+.alert svg{margin-top:4px}
+.meta{margin:22px 0 0;display:grid;gap:4px;color:var(--soft)}
+.meta div{display:flex;flex-wrap:wrap;gap:0 8px}
+.meta dt{font-weight:700;color:var(--text)} .meta dd{margin:0}
+
+.side{display:grid;gap:16px;align-content:start;min-width:0}
+.box{background:var(--panel2);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0}
+.box .cap{padding:12px 16px;font-weight:600;border-bottom:1px solid var(--line)}
+.box pre{margin:0;padding:18px 16px;direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;font:400 .9rem/1.65 var(--mono);max-height:400px;overflow:auto}
+.copy{width:100%;min-height:56px;border:0;border-top:1px solid var(--line);background:var(--accent);color:var(--accent-ink);font-family:var(--head);font-weight:600;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
+.copy:hover{background:#f8bf98}
+.copy:focus-visible{outline-offset:-5px;outline-color:var(--accent-ink)}
+.copy.done{background:var(--good)}
+.linkbox{background:var(--panel);border-radius:16px;padding:24px}
+.linkbox h3{font-size:1.15rem;margin-bottom:8px}
+.linkbox p{color:var(--soft)}
+.linkbox .open{display:flex;align-items:center;justify-content:center;min-height:56px;margin-top:18px;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-family:var(--head);font-weight:600;text-decoration:none;text-align:center;padding:8px 14px}
+.linkbox ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+
+section.more{padding:64px 0}
+.more>.wrap>h2,.own h2{font-size:clamp(1.6rem,3.6vw,2.4rem)}
+.intro{color:var(--soft);margin-top:12px;max-width:64ch}
+.two{display:grid;gap:40px;margin-top:32px}
+.rank{margin:0;padding:0;list-style:none;counter-reset:r}
+.rank li{counter-increment:r;display:flex;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rank li::before{content:counter(r);font-family:var(--head);font-weight:700;color:var(--accent);min-width:1.4ch}
+.rank .none{color:var(--warn)}
+.others{display:grid;gap:22px}
+.others h3{font-size:1.1rem}
+.others p{color:var(--soft);margin-top:4px}
+
+.own{background:var(--panel);padding:64px 0}
+.jarvis{display:inline-block;margin-top:16px;padding:8px 14px;border-radius:10px;background:#33301f;color:#f7e6b7;font-weight:600}
+form{display:grid;gap:16px;align-content:start}
+label{display:grid;gap:6px;font-weight:600}
+input{width:100%;min-height:50px;padding:8px 14px;border-radius:12px;border:1px solid #4d666c;background:var(--panel2)}
+input::placeholder{color:#93a3a3}
+.clear{justify-self:start;min-height:44px;background:none;border:1px solid var(--line);border-radius:12px;padding:6px 16px;cursor:pointer}
+footer{padding:36px 0 56px;color:var(--soft)}
+.toast{position:fixed;inset-block-end:20px;inset-inline:20px;margin-inline:auto;width:fit-content;max-width:calc(100% - 40px);background:var(--text);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:700;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;z-index:10}
+.toast.show{opacity:1;visibility:visible}
+
+@media(min-width:900px){
+  .pick{grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
+  .know{grid-template-columns:1fr 1fr}
+  .card,.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+  .own .two{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="brand">סטודיו TOMI</p>
+    <h1>10 פרומפטים לבניית אתרים</h1>
+    <p class="lead">כולם פורסמו ברשת על ידי אנשים וחברות אמיתיים. לכל אחד יש הסבר פשוט, מקור ומה שידוע על התוצאות. ברוב הכרטיסים יש פרומפט עם כפתור העתקה. בשניים יש רק קישור, כי לא מצאתי רישיון שמתיר להעתיק, ובכרטיס של GSAP יש פקודות התקנה בלבד.</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="pick" aria-labelledby="pickTitle">
+      <div>
+        <p class="label">ההמלצה שלי: להתחיל מכאן</p>
+        <h2 id="pickTitle">התוסף הרשמי לעיצוב של Anthropic</h2>
+        <p>הוא מתאים לאתר של עסק קטן, מגיע מהחברה שבנתה את Claude, ומתקינים אותו פעם אחת. במבחן עיוור קטן של דפי נחיתה הוא יצא טוב יותר מעבודה בלי תוסף.</p>
+        <p>כלי אחר, Impeccable, ניצח באותו מבחן. הוא מריץ יותר דברים על המחשב, ולכן כדאי לנסות אותו רק בשלב השני.</p>
+        <a class="go" href="#c1">לתוסף המומלץ</a>
+      </div>
+      <div>
+        <p class="label">מה עושים עכשיו</p>
+        <ol>
+          <li>מתקינים את התוסף מכרטיס מספר 1.</li>
+          <li>ממלאים את פרטי העסק ב<a href="#own">פרומפט של ג׳רוויס</a> שבסוף הדף.</li>
+          <li>מעתיקים, מדביקים ב־Claude Code ובוחרים כיוון עיצובי.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="know" aria-label="חשוב לדעת">
+      <p><strong>מה בדקתי:</strong> קראתי את המקורות, הרישיונות והנתונים ב־31.12.2026. לא הרצתי את הפרומפטים בעצמי. מספרי הכוכבים ב־GitHub משתנים, והם מראים פופולריות ולא איכות.</p>
+      <p><strong>מה לא מצאתי:</strong> פוסטים ב־Reddit עם מספר הצבעות שיכולתי לאמת. לכן אין כאן פרומפט משם.</p>
+    </section>
+  </div>
+
+  <nav class="filters" aria-label="סינון לפי סוג"><div class="wrap" id="filters"></div></nav>
+
+  <div class="wrap">
+    <p class="count" id="count" aria-live="polite"></p>
+    <div id="list"></div>
+    <noscript><p class="count">כדי לראות את הרשימה צריך להפעיל JavaScript בדפדפן.</p></noscript>
+  </div>
+
+  <section class="more">
+    <div class="wrap">
+      <h2>כלים מוכרים שלא נכנסו לרשימה</h2>
+      <p class="intro">הרבה כוכבים לא תמיד אומרים תוצאה טובה. אתר Founden נתן לשבעה כלים את אותה משימה, ומודל AI דירג את המסך הראשון בלי לדעת איזה כלי בנה אותו.</p>
+      <div class="two">
+        <div>
+          <h3>הדירוג לדף נחיתה</h3>
+          <ol class="rank">
+            <li>Impeccable</li><li>huashu-design</li><li>unslop</li><li>frontend-design, ההמלצה שלי</li>
+            <li class="none">בלי שום כלי</li><li>UI UX Pro Max</li><li>Taste Skill</li><li>Hallmark</li>
+          </ol>
+          <p class="intro">חשוב לזכור: כל כלי נבדק פעם אחת בלבד, ו־Founden מוכרת מוצרים בתחום. <a href="https://founden.ai/articles/claude-code-design-skills-on-github-7-tested-2026" target="_blank" rel="noopener">למבחן המלא</a></p>
+        </div>
+        <div class="others">
+          <div><h3><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" target="_blank" rel="noopener">UI UX Pro Max</a></h3><p>כ־177 אלף כוכבים, רישיון MIT. בדף הנחיתה הגיע אחרי עבודה בלי כלי. דורש Python ומריץ סקריפט חיפוש.</p></div>
+          <div><h3><a href="https://github.com/Leonxlnx/taste-skill" target="_blank" rel="noopener">Taste Skill</a></h3><p>כ־136 אלף כוכבים, רישיון MIT. גם הוא הגיע אחרי עבודה בלי כלי. בדיקות הדפדפן שלו מריצות קוד ודורשות Node 22.</p></div>
+          <div><h3><a href="https://github.com/CloudAI-X/threejs-skills" target="_blank" rel="noopener">Three.js Skills</a></h3><p>5.9 אלף כוכבים, רישיון MIT. מלמד את Claude להשתמש נכון ב־Three.js. יכול לעזור עם פרומפטים 8 עד 10. דורש התקנה.</p></div>
+          <div><h3><a href="https://github.com/matheusmongarde/scroll-video" target="_blank" rel="noopener">Scroll Video</a></h3><p>64 כוכבים, רישיון MIT. הופך סרטון לדף שזז עם הגלילה, ויש בו שש דוגמאות. דורש התקנה של ffmpeg ו־Node.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="own" id="own">
+    <div class="wrap">
+      <h2>פרומפט מוכן לעסק קטן בישראל</h2>
+      <p class="jarvis">נכתב על ידי ג׳רוויס. הוא לא נלקח מהרשת ועדיין לא נוסה.</p>
+      <p class="intro">ממלאים את הפרטים והם נכנסים לפרומפט לבד. אפשר לכתוב בעברית. מה שנשאר ריק יופיע בסוגריים מרובעים. הפרומפט מבקש מ־Claude להציג שלושה כיוונים בעברית ולחכות לבחירה שלך.</p>
+      <div class="two">
+        <form id="form" autocomplete="off">
+          <label>שם העסק<input name="name" placeholder="למשל: המאפייה של נועה"></label>
+          <label>תחום<input name="field" placeholder="למשל: מאפייה ועוגות בהזמנה"></label>
+          <label>עיר<input name="city" placeholder="למשל: חיפה"></label>
+          <label>טלפון<input name="phone" type="tel" dir="ltr" placeholder="050-0000000" style="text-align:right"></label>
+          <label>צבעים<input name="colors" placeholder="למשל: ירוק זית, קרם וחום"></label>
+          <button class="clear" type="reset">ניקוי הפרטים</button>
+        </form>
+        <div class="box" id="ownBox"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">הוכן על ידי ג׳רוויס עבור סטודיו TOMI, 31.12.2026. לפני כל התקנה כדאי לפתוח את דף המקור ולוודא שהוא מוכר ופעיל.</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const TYPES = {
+  all:'הכול', landing:'דפי נחיתה', scroll:'אנימציה בגלילה', three:'תלת־ממד',
+  unique:'בלי מראה של AI', redesign:'שיפור אתר קיים', skill:'סקילים ו־CLAUDE.md'
+};
+
+const AESTHETICS = `<frontend_aesthetics>
+You tend to converge toward generic, "on distribution" outputs. In frontend design, this creates what users call the "AI slop" aesthetic. Avoid this: make creative, distinctive frontends that surprise and delight. Focus on:
+
+Typography: Choose fonts that are beautiful, unique, and interesting. Avoid generic fonts like Arial and Inter; opt instead for distinctive choices that elevate the frontend's aesthetics.
+
+Color & Theme: Commit to a cohesive aesthetic. Use CSS variables for consistency. Dominant colors with sharp accents outperform timid, evenly-distributed palettes. Draw from IDE themes and cultural aesthetics for inspiration.
+
+Motion: Use animations for effects and micro-interactions. Prioritize CSS-only solutions for HTML. Use Motion library for React when available. Focus on high-impact moments: one well-orchestrated page load with staggered reveals (animation-delay) creates more delight than scattered micro-interactions.
+
+Backgrounds: Create atmosphere and depth rather than defaulting to solid colors. Layer CSS gradients, use geometric patterns, or add contextual effects that match the overall aesthetic.
+
+Avoid generic AI-generated aesthetics:
+- Overused font families (Inter, Roboto, Arial, system fonts)
+- Clichéd color schemes (particularly purple gradients on white backgrounds)
+- Predictable layouts and component patterns
+- Cookie-cutter design that lacks context-specific character
+
+Interpret creatively and make unexpected choices that feel genuinely designed for the context. Vary between light and dark themes, different fonts, different aesthetics. You still tend to converge on common choices (Space Grotesk, for example) across generations. Avoid this: it is critical that you think outside the box!
+</frontend_aesthetics>`;
+
+const WATCH = `Create one HTML file for a {argument name="product_type_en" default="luxury smartwatch"} page using Three.js, Anime.js, and Tailwind. Make a 3D {argument name="main_object_en" default="watch"} model, a dark textured overlay with a round hole showing the {argument name="main_object_background_en" default="watch on beige"}, and animate the header and big numbers to slide in when the page loads.
+
+Make the page more professional. Replace the static hole with an iris that opens on load. Add a glass dome over the {argument name="focus_area_en" default="watch face"} with reflections, improve metal materials, add mouse parallax so the {argument name="parallax_target_en" default="watch"} rotates with the cursor, and draw time and fitness rings on the {argument name="dial_area_en" default="watch face"}.
+
+Turn the single screen into a multi-section scroll site. When the user scrolls, animate the 3D {argument name="scroll_object_en" default="watch"} to move and rotate to match each section. Keep the 3D canvas and background fixed while text scrolls over them; only the {argument name="moving_element_en" default="watch"} moves.
+
+- fixed canvas: position the canvas`;
+
+const FOUNDEN = 'https://founden.ai/articles/claude-code-design-skills-on-github-7-tested-2026';
+const a = (url, text) => `<a href="${url}" target="_blank" rel="noopener">${text}</a>`;
+const en = t => `<bdi dir="ltr">${t}</bdi>`;
+
+const ITEMS = [
+{ name:'תוסף העיצוב הרשמי', orig:'frontend-design', types:['landing','unique','skill'], ok:true, status:'מקור רשמי, עם מבחן חיצוני',
+  good:'כמעט כל אתר חדש, ובמיוחד דף לעסק קטן. התוסף עוזר ל־Claude לבחור גופנים, צבעים ומבנה שמתאימים לעסק.',
+  why:['פותח ב־Anthropic, החברה שבנתה את Claude.','דף התוסף מציג 1,134,112 התקנות. למאגר התוספים כולו יש 51 אלף כוכבים.',`${a(FOUNDEN,'במבחן עיוור')} הגיע למקום 4 מתוך 8 בדף נחיתה, לפני עבודה בלי כלי.`],
+  how:[`בחלונית Claude Code שב־VS Code כותבים ${en('/plugins')}, מחפשים ${en('frontend-design')} ולוחצים Install.`,'פותחים שיחה חדשה.','מדביקים את הדוגמה ומחליפים את סוג העסק, או משתמשים בפרומפט שבסוף הדף.'],
+  warn:'צריך להתקין. לפני האישור כדאי לקרוא בחלון ההתקנה מה התוסף מוסיף למחשב.',
+  author:'Prithvi Rajasekaran ו־Alexander Bricken, Anthropic', lic:'Apache 2.0, לפי קובץ הרישיון של הסקיל במאגר הרשמי',
+  src:[['https://github.com/anthropics/claude-plugins-official/tree/main/plugins/frontend-design','GitHub הרשמי'],['https://claude.com/plugins/frontend-design','דף התוסף']],
+  boxes:[['פרומפט לדוגמה מהמקור','Build a landing page for an AI security startup'],['פקודת התקנה, למי שעובד בטרמינל','/plugin install frontend-design@claude-plugins-official','העתק פקודה']] },
+
+{ name:'כללי עיצוב קבועים לפרויקט', orig:'Prompting for frontend aesthetics', types:['unique','skill'], ok:true, status:'מקור רשמי, עם דוגמאות לפני ואחרי',
+  good:'למנוע את המראה הרגיל של AI: גופן משעמם, רקע לבן וסגול ומבנה שחוזר על עצמו. שמים פעם אחת בפרויקט, בלי להתקין כלום.',
+  why:['פורסם בספר המתכונים הרשמי של Anthropic. למאגר יש 57.1 אלף כוכבים.','במקור יש שלוש דוגמאות של אותו דף, לפני ואחרי הפרומפט.','הפרומפט מופיע גם בתיעוד הרשמי של Claude.'],
+  how:[`יוצרים בתיקיית הפרויקט קובץ בשם ${en('CLAUDE.md')}.`,'מדביקים בו את הטקסט ושומרים.','פותחים שיחה חדשה ומבקשים אתר כרגיל. כדאי להוסיף: ״תבחר גופן שתומך בעברית״.'],
+  note:'הפרומפט פורסם באוקטובר 2025. לפי Anthropic, דגמים חדשים יותר כבר צריכים פחות הנחיות כאלה.',
+  author:'Prithvi Rajasekaran, Anthropic', lic:'MIT',
+  src:[['https://platform.claude.com/cookbook/coding-prompting-for-frontend-aesthetics','המדריך הרשמי'],['https://github.com/anthropics/claude-cookbooks/blob/main/coding/prompting_for_frontend_aesthetics.ipynb','GitHub']],
+  boxes:[['הפרומפט המלא',AESTHETICS]] },
+
+{ name:'ארבעה כיוונים לפני שבונים', orig:'Propose 4 distinct visual directions', types:['landing','unique'], ok:true, status:'מקור רשמי',
+  good:'כשעוד לא ברור איך האתר צריך להיראות. Claude מציע ארבעה סגנונות עם צבעים וגופן, ובונה רק את הסגנון שנבחר.',
+  why:['מופיע בתיעוד הרשמי של Anthropic.','לפי Anthropic, השיטה נותנת כיוונים שונים באמת בכל הרצה.','ההמלצה נכתבה עבור Claude Opus 4.8. לא מצאתי מדידה לדגמים חדשים יותר.'],
+  how:['כותבים קודם כמה משפטים על העסק ועל מי שייכנס לאתר.','מדביקים מתחת את הפרומפט ושולחים.','עונים עם מספר הכיוון שמוצא חן בעיניך.'],
+  note:`באותו עמוד יש גם דוגמה ארוכה לדף נחיתה עם הוראות מדויקות לצבעים ולמבנה.`,
+  author:'Anthropic', lic:'לא מצוין רישיון פתוח. זהו ציטוט קצר של דוגמה רשמית',
+  src:[['https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-4-8','התיעוד הרשמי']],
+  boxes:[['הפרומפט המלא','Before building, propose 4 distinct visual directions tailored to this brief (each as: bg hex / accent hex / typeface — one-line rationale). Ask the user to pick one, then implement only that direction.']] },
+
+{ name:'תיאור קצר וברור לדף נחיתה', orig:'Tidewell landing page brief', types:['landing'], ok:true, status:'נבדק בהשוואה מתועדת',
+  good:'דוגמה טובה לאיך מתארים עסק ל־Claude: מה הוא עושה, כמה זה עולה, מי הלקוח ומה הלקוח צריך לעשות בדף.',
+  why:['אותו טקסט בדיוק שימש לבניית שמונה דפי נחיתה במבחן ההשוואה של Founden.','בכל שמונת הדפים לא נמצאו סימני AI מוכרים. לפי הכותבים, רוב התוכן הגיע מהתיאור עצמו.','המבחן השווה בין כלים. הוא לא הוכיח שהתיאור הזה טוב יותר מתיאורים אחרים.'],
+  how:['מעתיקים את הטקסט.','מחליפים את Tidewell, השירות, המחיר והקהל בפרטים של הלקוח שלך.','מדביקים ב־Claude Code, רצוי אחרי התקנת התוסף מכרטיס 1.'],
+  author:'צוות Founden, ‏26.12.2026', lic:'CC BY 4.0 למאגר שבו נמצאים התיאורים. צריך לתת קרדיט',
+  src:[[FOUNDEN,'המבחן המלא'],['https://github.com/founden-bot/ai-app-builder-benchmarks-2027/tree/main/claude-code-design-skills','GitHub']],
+  boxes:[['הפרומפט המלא',`Make the landing page for Tidewell, software that lets small boat-rental shops take bookings online. What it does: customers pick a boat and a time on the shop's own page and pay a deposit by card; the shop sees every boat's day on one calendar; when the wind is too strong, the shop messages everyone booked that day and offers a new date with one button. Price: $29 a month for up to 10 boats, first month free, no card needed. The visitor owns or runs a rental shop and should start the free month.`]] },
+
+{ name:'ביקורת ושיפור לאתר קיים', orig:'Impeccable', types:['redesign','landing','unique','skill'], ok:true, status:'מקום ראשון במבחן חיצוני',
+  good:'לקחת אתר שכבר בנית ולשפר אותו צעד אחרי צעד: ביקורת, עיצוב רגוע יותר או ליטוש אחרון.',
+  why:['134.5 אלף כוכבים ב־GitHub.',`${a(FOUNDEN,'במבחן העיוור')} הגיע ראשון בדף נחיתה בכל שלושת סבבי הדירוג.`,'המבחן בדק בניית דף חדש ולא שיפור אתר קיים. במסך של מערכת ניהול הוא הגיע רק למקום 6.'],
+  how:[`כותבים ${en('/plugins')}, פותחים את Marketplaces ומוסיפים ${en('pbakaus/impeccable')}. אחר כך מתקינים מהלשונית Plugins.`,`פותחים את פרויקט האתר וכותבים ${en('/impeccable init')}.`,'מעתיקים אחת מהפקודות ומחליפים את שם החלק באתר.'],
+  warn:'דורש התקנה ומריץ בדיקה אוטומטית אחרי עריכת קבצים. הוא עשוי להוריד תוכנת עזר ולשלוח נתוני שימוש אנונימיים. כדאי לגבות את האתר ולקרוא את דף המקור לפני ההתקנה.',
+  author:'Paul Bakaus', lic:'Apache 2.0',
+  src:[['https://github.com/pbakaus/impeccable','GitHub'],['https://impeccable.style/docs','מדריך']],
+  boxes:[['ביקורת על כרטיסי המחירים','/impeccable critique the pricing cards','העתק פקודה'],['דף נחיתה רגוע ונקי יותר','/impeccable quieter the landing page','העתק פקודה'],['ליטוש של דף ההגדרות','/impeccable polish settings','העתק פקודה']] },
+
+{ name:'בנייה מחדש של אתר ישן', orig:'Claude Website Rebuilder', types:['redesign','landing','skill'], ok:false, status:'התוצאות לא אומתו',
+  good:'לקחת כתובת של אתר ישן, לבנות גרסה חדשה של ארבעה עמודים ולקבל תמונת לפני ואחרי להצגה ללקוח.',
+  why:['מתאים במיוחד לסטודיו שמציע אתרים חדשים לעסקים קטנים.','119 כוכבים ב־GitHub ורישיון פתוח.','לא מצאתי בעמוד דוגמאות לתוצאות, ולכן אין לי הוכחה לאיכות.'],
+  how:['מתקינים Python 3, ואז מדביקים את פקודות ההתקנה בטרמינל של VS Code.','פותחים שיחה חדשה ב־Claude Code.','מדביקים את הפרומפט ומחליפים את הכתובת באתר של הלקוח.'],
+  warn:'מתקין דפדפן וחבילות, מריץ שישה סקריפטים ומוריד תוכן מאתרים. כדאי לעבוד על אתר שיש לך רשות להשתמש בתוכן שלו, ולקבל אישור לפני שמפרסמים תמונה של האתר הישן.',
+  author:'Jonny West / The AI CEOs', lic:'MIT',
+  src:[['https://github.com/pantheonmarketing/claude-website-rebuilder','GitHub']],
+  boxes:[['הפרומפט מהמקור','Use the website-rebuilder skill on https://their-old-site.com'],['פקודות התקנה ל־Windows',`git clone https://github.com/pantheonmarketing/claude-website-rebuilder.git
+cd claude-website-rebuilder
+pip install playwright pillow
+playwright install chromium
+New-Item -ItemType Directory -Force "$HOME\\.claude\\skills" | Out-Null
+Copy-Item -Recurse skills\\website-rebuilder "$HOME\\.claude\\skills\\"`,'העתק פקודות']] },
+
+{ name:'הסקילים הרשמיים של GSAP', orig:'GSAP Skills', types:['scroll','skill'], ok:true, status:'מקור רשמי, בלי מבחן תוצאות',
+  good:'אנימציות שזזות עם הגלילה: חלק שנשאר במקום, תמונות שנכנסות וטקסט שמופיע בהדרגה.',
+  why:['נכתב על ידי GreenSock, הצוות שמאחורי ספריית האנימציה GSAP.','20.8 אלף כוכבים ב־GitHub.','כולל שמונה סקילים. אחד מהם מוקדש לאנימציות גלילה.'],
+  how:[`כותבים ${en('/plugins')}, פותחים את Marketplaces ומוסיפים ${en('greensock/gsap-skills')}.`,'מתקינים את gsap-skills מהלשונית Plugins ופותחים שיחה חדשה.','מבקשים בעברית: ״תוסיף אנימציית גלילה עדינה עם GSAP, ותבדוק שהיא עובדת חלק בטלפון״.'],
+  warn:'דורש התקנה. הסקילים הם קובצי הוראות, ו־Claude יכתוב לפיהם קוד באתר שלך.',
+  note:'במקור אין פרומפט מוכן, ולכן יש כאן רק פקודות התקנה.',
+  author:'GreenSock', lic:'MIT',
+  src:[['https://github.com/greensock/gsap-skills','GitHub הרשמי']],
+  boxes:[['שלב 1 בטרמינל: הוספת המקור','/plugin marketplace add greensock/gsap-skills','העתק פקודה'],['שלב 2 בטרמינל: התקנה','/plugin install gsap-skills@gsap-skills','העתק פקודה']] },
+
+{ name:'אתר מוצר תלת־ממדי בגלילה', orig:'The No Slop Website Prompt', types:['scroll','three','unique','landing'], ok:false, status:'יש הדגמות של הכותב, בלי אימות חיצוני',
+  good:'דף מרשים למוצר אחד. המוצר מסתובב, מתפרק ומשנה צבע בזמן הגלילה.',
+  why:['הכותב פרסם שתי הדגמות עם הפרומפט, ועוד אחת בלי הפרומפט להשוואה.','הפרומפט כולל בדיקות לטלפון ולמחשב, וגרסה פשוטה למכשיר שלא תומך בתלת־ממד.','ראיתי שדף הפטיפון נטען, אבל לא יכולתי לבדוק את האנימציה עצמה.'],
+  how:['פותחים את המאמר ומעתיקים משם את הפרומפט.','בשורה האחרונה כותבים איזה מוצר רוצים להציג.','מדביקים ב־Claude Code. לפי הכותב הבנייה לוקחת 25 עד 45 דקות.'],
+  warn:'לפי הכותב, כל בנייה משתמשת בערך ב־500 אלף טוקנים. זה הרבה, ולכן כדאי לבדוק כמה נשאר במנוי לפני שמתחילים.',
+  author:'DariusM, ‏13.11.2026', lic:'© 2026 DariusM. לא מצוין רישיון פתוח',
+  src:[['https://dariusmirza88.substack.com/p/the-no-slop-website-prompt-how-i','המאמר המלא']],
+  link:{url:'https://dariusmirza88.substack.com/p/the-no-slop-website-prompt-how-i',text:'הפרומפט ארוך ואין לו רישיון פתוח, לכן הוא לא הועתק לכאן. הכותב מזמין את הקוראים להעתיק אותו מהמאמר.',
+    demos:[['https://dx-media-noslop.vercel.app/record-player','הדגמה: פטיפון, עם הפרומפט'],['https://dx-media-noslop.vercel.app/desk-lamp','הדגמה: מנורה, עם הפרומפט'],['https://dx-media-noslop.vercel.app/without-prompt','להשוואה: פטיפון, בלי הפרומפט']]} },
+
+{ name:'תוכנית בית שהופכת לסיור', orig:'Lintel / Casa Serra starter prompt', types:['scroll','three','landing'], ok:false, status:'יש הדגמה של הכותב, בלי אימות חיצוני',
+  good:'אדריכלים, קבלנים, צימרים ומלונות. מתחילים משרטוט שטוח, ובגלילה הקירות עולים והמצלמה נכנסת לבית.',
+  why:['למאגר של ההדגמה המקורית יש 537 כוכבים.','הכותב בדק את הפרומפט פעם אחת בשיחה חדשה ב־Claude Code ופרסם את התוצאה.','הפרומפט מבקש מ־Claude להציע תוכנית ולחכות לאישור לפני הקוד.'],
+  how:['פותחים את דף הפרומפט ומעתיקים אותו.','מחליפים את מה שבסוגריים המרובעים בסוג המקום ובחדרים.','מדביקים ב־Claude Code, בוחרים תוכנית ומתקדמים שלב אחרי שלב.'],
+  note:'השלב הראשון לקח לכותב בערך שעה. ההדגמה המקורית והמלאה יותר דרשה כ־70 פרומפטים בשבועיים.',
+  author:'Sam Aing', lic:'לא מצוין רישיון',
+  src:[['https://sam1983aing.github.io/casa-serra/prompt/','דף הפרומפט'],['https://github.com/sam1983aing/casa-serra','GitHub']],
+  link:{url:'https://sam1983aing.github.io/casa-serra/prompt/',text:'לא מצאתי אישור להעתיק את הפרומפט למקום אחר, לכן יש כאן קישור ישיר לדף של הכותב.',
+    demos:[['https://sam1983aing.github.io/casa-larga/','התוצאה של הפרומפט: Casa Larga'],['https://sam1983aing.github.io/casa-serra/','ההדגמה המקורית: Casa Serra']]} },
+
+{ name:'שעון תלת־ממדי שזז בגלילה', orig:'Luxury smartwatch Three.js landing page', types:['three','scroll','landing'], ok:false, status:'התוצאות לא אומתו ב־Claude',
+  good:'דף למוצר אחד, כמו שעון, תכשיט או בקבוק. המוצר נשאר על המסך ומסתובב כשהטקסט מתחלף.',
+  why:['נמצא באוסף פתוח של פרומפטים עם 530 כוכבים ב־GitHub.','בנוי משלושה שלבים: דף ראשון, שיפור המראה ואז הוספת גלילה.','נכתב עבור Gemini 3 Pro. לא מצאתי בדיקה שלו ב־Claude.'],
+  how:['מעתיקים לקובץ זמני ומחליפים כל סוגריים מסולסלים במוצר שלך. המילה אחרי default היא הדוגמה של הכותב.','שולחים ל־Claude Code את הפסקה הראשונה ובודקים את התוצאה.','ממשיכים לפסקה השנייה, ואז לשלישית.'],
+  warn:'דף תלת־ממדי יכול להיות כבד בטלפון. חשוב לבדוק אותו במכשיר אמיתי לפני שמוסרים ללקוח.',
+  note:'השורה האחרונה נראית קטועה כבר במקור. אפשר לא לשלוח אותה.',
+  author:'Harshith (@HarshithLucky3), ‏20.11.2025', lic:'CC BY 4.0 לאוסף. צריך לתת קרדיט',
+  src:[['https://github.com/YouMind-OpenLab/awesome-gemini-3-prompts','האוסף ב־GitHub, מספר 6'],['https://x.com/HarshithLucky3/status/1991474311916580881','הפוסט המקורי ב־X']],
+  boxes:[['הפרומפט כמו שהוא מופיע באוסף',WATCH]] }
+];
+
+const ICON = {
+  copy:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',
+  ok:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+  warn:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.8 20h18.4L12 4Z"/><path d="M12 10v4M12 17h.01"/></svg>'
+};
+const $ = s => document.querySelector(s);
+
+/* copy */
+let toastTimer;
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+function legacyCopy(text){
+  const back = document.activeElement, ta = document.createElement('textarea');
+  ta.value = text; ta.setAttribute('readonly',''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+  document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+  let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+  ta.remove(); if (back) back.focus({preventScroll:true});
+  return ok;
+}
+async function copyText(text){
+  if (navigator.clipboard && window.isSecureContext) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+  }
+  return legacyCopy(text);
+}
+function fillBox(box, caption, text, label = 'העתק פרומפט'){
+  const cap = document.createElement('div'); cap.className = 'cap'; cap.textContent = caption;
+  const pre = document.createElement('pre'); pre.textContent = text; pre.lang = 'en'; pre.tabIndex = 0;
+  pre.setAttribute('aria-label', caption);
+  const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'copy';
+  const idle = ICON.copy + '<span>' + label + '</span>';
+  btn.innerHTML = idle;
+  let timer;
+  btn.addEventListener('click', async () => {
+    if (await copyText(pre.textContent)) {
+      btn.classList.add('done'); btn.innerHTML = ICON.ok + '<span>הועתק</span>'; toast('הועתק. עכשיו אפשר להדביק');
+      clearTimeout(timer); timer = setTimeout(() => { btn.classList.remove('done'); btn.innerHTML = idle; }, 2200);
+    } else {
+      const r = document.createRange(); r.selectNodeContents(pre);
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      toast('הטקסט סומן. לחץ Ctrl+C כדי להעתיק');
+    }
+  });
+  box.append(cap, pre, btn);
+  return pre;
+}
+
+/* cards */
+const li = arr => arr.map(x => `<li>${x}</li>`).join('');
+ITEMS.forEach((it, i) => {
+  const el = document.createElement('article');
+  el.className = 'card'; el.id = 'c' + (i + 1); el.dataset.types = it.types.join(' ');
+  el.innerHTML = `<div>
+    <h2>${i + 1}. ${it.name}</h2>
+    <p class="orig"><bdi dir="ltr" lang="en">${it.orig}</bdi></p>
+    <div class="tags"><span class="status ${it.ok ? 'good' : 'warn'}">${it.ok ? ICON.ok : ICON.warn}${it.status}</span></div>
+    <div class="block"><h3>למה זה טוב</h3><p>${it.good}</p></div>
+    <div class="block"><h3>למה בחרתי בו</h3><ul>${li(it.why)}</ul></div>
+    <div class="block"><h3>איך משתמשים</h3><ol>${li(it.how)}</ol></div>
+    ${it.note ? `<div class="block"><h3>כדאי לדעת</h3><p>${it.note}</p></div>` : ''}
+    ${it.warn ? `<div class="alert">${ICON.warn}<p><strong>שים לב:</strong> ${it.warn}</p></div>` : ''}
+    <dl class="meta">
+      <div><dt>מאת:</dt><dd>${it.author}</dd></div>
+      <div><dt>רישיון:</dt><dd>${it.lic}</dd></div>
+      <div><dt>מקור:</dt><dd>${it.src.map(s => a(s[0], s[1])).join(', ')}</dd></div>
+    </dl></div><div class="side"></div>`;
+  const side = el.querySelector('.side');
+  (it.boxes || []).forEach(b => {
+    const box = document.createElement('div'); box.className = 'box';
+    fillBox(box, b[0], b[1], b[2]); side.append(box);
+  });
+  if (it.link) {
+    const d = document.createElement('div'); d.className = 'linkbox';
+    d.innerHTML = `<h3>הפרומפט נמצא אצל הכותב</h3><p>${it.link.text}</p>
+      <a class="open" href="${it.link.url}" target="_blank" rel="noopener">פתח את דף הפרומפט</a>
+      <ul>${it.link.demos.map(x => `<li>${a(x[0], x[1])}</li>`).join('')}</ul>`;
+    side.append(d);
+  }
+  $('#list').append(el);
+});
+
+/* filters */
+function setFilter(type){
+  let n = 0;
+  document.querySelectorAll('.card').forEach(c => {
+    const show = type === 'all' || c.dataset.types.split(' ').includes(type);
+    c.hidden = !show; if (show) n++;
+  });
+  document.querySelectorAll('#filters button').forEach(b => b.setAttribute('aria-pressed', b.dataset.type === type));
+  $('#count').textContent = type === 'all' ? `מוצגים כל ${n} הפרומפטים והכלים` : `${TYPES[type]}: ${n} מתאימים`;
+}
+Object.entries(TYPES).forEach(([key, label]) => {
+  const b = document.createElement('button'); b.type = 'button'; b.dataset.type = key; b.textContent = label;
+  b.addEventListener('click', () => {
+    setFilter(key);
+    const top = $('#count').getBoundingClientRect().top + scrollY - $('.filters').offsetHeight;
+    if (scrollY > top) scrollTo({top});
+  });
+  $('#filters').append(b);
+});
+setFilter('all');
+$('.go').addEventListener('click', () => setFilter('all'));
+
+/* Jarvis prompt */
+const ownPrompt = v => `Build a complete, polished website for a small business in Israel.
+
+BUSINESS
+- Business name: ${v.name || '[BUSINESS NAME]'}
+- Field: ${v.field || '[FIELD]'}
+- City / service area: ${v.city || '[CITY]'}
+- Phone: ${v.phone || '[PHONE]'}
+- Brand colours: ${v.colors || '[COLOURS]'}
+
+GOAL
+Visitors mostly arrive on a phone. Within a few seconds they should understand what the business offers, trust it, and call or send a WhatsApp message.
+
+STEP 1: DIRECTIONS FIRST
+Before writing code, propose 3 clearly different visual directions for this specific business. For each one give a short name, the palette, the Hebrew Google Font, the layout idea, and one sentence on why it fits. Write this in simple Hebrew, recommend one, and wait for my choice.
+
+STEP 2: BUILD THE CHOSEN DIRECTION
+- Create one self-contained index.html with plain HTML, CSS and JavaScript. No build step.
+- Use lang="he" and dir="rtl". Use CSS logical properties. Keep phone numbers, prices and English text in the correct reading direction.
+- Write all visible text in natural, everyday Hebrew. Use short sentences and specific details, not marketing cliches.
+- Use a font that fully supports Hebrew.
+- Include: a header with the business name and phone, a strong opening section, services, how it works, about, a gallery area, common questions, service area and contact details.
+- Add a tap-to-call link and a WhatsApp link with a short Hebrew message already filled in. Convert the phone number to the +972 format in both links.
+- Add a short contact form that opens WhatsApp with the details the visitor typed. Validate the fields and show clear errors in Hebrew.
+
+DESIGN
+- Take the visual ideas from the real world of this business: its materials, tools, products and place.
+- Use the brand colours with one clear accent. Keep text easy to read.
+- Avoid the generic AI look: purple gradients, a row of identical rounded cards, emoji used as icons, and an animation on every section.
+- Use one memorable visual idea and keep the rest calm. Respect prefers-reduced-motion.
+
+HONESTY
+- Do not invent reviews, customer numbers, prices, awards, opening hours, addresses or years of experience.
+- Where information or a photo is missing, add a clearly marked Hebrew placeholder. List every placeholder for me at the end.
+
+QUALITY
+- Make it work well at 360, 768 and 1440 pixels wide, with no sideways scrolling.
+- Aim for WCAG 2.2 AA: good contrast, keyboard navigation, visible focus, labels on form fields and alt text on images.
+- Add a Hebrew page title, a meta description, and LocalBusiness structured data that uses only the facts I gave you.
+- Keep the page fast and compress large images.
+
+BEFORE YOU FINISH
+Open the page in a browser if you can. Check every link, button and form at phone and desktop sizes, and fix what is broken. Then tell me in simple Hebrew what you built, what you checked, what you could not check, and what information is still missing.`;
+
+const form = $('#form'), KEY = 'tomi-site-prompt';
+const ownPre = fillBox($('#ownBox'), 'פרומפט מאת ג׳רוויס', ownPrompt({}));
+ownPre.style.maxHeight = '560px';
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {};
+  [...form.elements].forEach(f => { if (f.name && typeof saved[f.name] === 'string') f.value = saved[f.name]; });
+} catch (e) {}
+function refresh(){
+  const v = {}; new FormData(form).forEach((val, k) => v[k] = val.trim());
+  ownPre.textContent = ownPrompt(v);
+  try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {}
+}
+form.addEventListener('input', refresh);
+form.addEventListener('reset', () => setTimeout(refresh));
+form.addEventListener('submit', e => e.preventDefault());
+refresh();
+</script>
+</body>
+</html>
